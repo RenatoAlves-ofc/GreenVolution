@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -19,6 +20,16 @@ type PlantOfTheDay = {
   scientificName: string;
   message: string;
 };
+
+// Helper function to format text (bold, italic, underline)
+function formatText(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
+    .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>')
+    .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
+}
+
 
 // Sample Data (Enhanced and expanded)
 const allCuriositiesData: Curiosity[] = [
