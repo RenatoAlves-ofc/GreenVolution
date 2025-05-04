@@ -25,63 +25,92 @@ export async function askBot(input: AskBotInput): Promise<AskBotOutput> {
   return askBotFlow(input);
 }
 
+// Enhanced knowledge base, incorporating more details from plant-groups-data.ts
 const knowledgeBase = `
-Briófitas (mosses, liverworts, and hornworts):
-  - Non-vascular plants, meaning they lack specialized tissues for transporting water and nutrients.
-  - They are small and typically found in moist environments.
-  - Reproduce via spores.
+**Briófitas (Musgos, Hepáticas, Antóceros)**
+*   **Características Principais:** Plantas *avasculares* (sem xilema/floema verdadeiros), pequenas, pioneiras na terra.
+*   **Ciclo de Vida:** Fase *gametofítica* (n) dominante. *Esporófito* (2n) dependente do gametófito.
+*   **Reprodução:** Por *esporos*. Necessitam de **água líquida** para fecundação (gameta masculino flagelado).
+*   **Estruturas:** Possuem *rizoides* (fixação), *cauloide* (eixo) e *filoides* (estruturas fotossintéticas) ou *talo*. Não possuem raízes, caules e folhas verdadeiras.
+*   **Habitat:** Predominantemente ambientes **úmidos e sombreados**. Algumas espécies são poiquilohídricas (tolerantes à dessecação).
+*   **Importância:** Pioneiras na sucessão ecológica, formação de solo, retenção de água, bioindicadoras. *Sphagnum* forma a turfa.
+*   **Curiosidades:** *Sphagnum* absorve >20x seu peso em água. Antóceros fazem simbiose com cianobactérias. *Dawsonia* é o maior musgo (~50cm).
 
-Pteridófitas (ferns, horsetails, and clubmosses):
-  - Vascular plants, but they do not produce seeds.
-  - They have specialized tissues for transporting water and nutrients.
-  - Reproduce via spores.
+**Pteridófitas (Samambaias, Avencas, Cavalinhas, Licopódios)**
+*   **Características Principais:** Primeiras plantas **vasculares** (com xilema e floema lignificados), permitindo maior porte. Não produzem sementes.
+*   **Ciclo de Vida:** Fase *esporofítica* (2n) dominante. *Gametófito* (protalo) pequeno, geralmente de vida livre e curta.
+*   **Reprodução:** Por *esporos*. Necessitam de **água líquida** para fecundação (gameta masculino flagelado).
+*   **Estruturas:** Possuem *raízes*, *caule* (frequentemente rizoma subterrâneo) e *folhas* verdadeiras (frondes/megafilos em samambaias; microfilos em licopódios). Esporângios agrupados em *soros* (samambaias) ou *estróbilos* (cavalinhas, licopódios). Folhas jovens enroladas (báculo).
+*   **Habitat:** Maior diversidade em florestas **úmidas e sombreadas**. Muitas são epífitas ou rupícolas. Algumas aquáticas (*Azolla*).
+*   **Importância:** Componentes do sub-bosque, ornamentais. Formaram o carvão mineral (Carbonífero). *Azolla* fixa nitrogênio (simbiose). Xaxim (caule de samambaia arbórea) hoje é de uso restrito.
+*   **Curiosidades:** Período Carbonífero = "Idade das Samambaias". *Ophioglossum* tem recorde de cromossomos (>1260). Algumas são "plantas ressurreição".
 
-Gimnospermas (conifers, cycads, and ginkgo):
-  - Vascular plants that produce seeds, but the seeds are not enclosed in a fruit.
-  - Typically have needle-like or scale-like leaves.
-  - Examples include pine trees and fir trees.
+**Gimnospermas (Coníferas, Cicadáceas, Ginkgo, Gnetófitos)**
+*   **Características Principais:** Plantas vasculares com **sementes "nuas"** (não protegidas por fruto). Não produzem flores.
+*   **Ciclo de Vida:** Fase *esporofítica* (2n) dominante. *Gametófito* muito reduzido e dependente do esporófito (grão de pólen e saco embrionário dentro do óvulo).
+*   **Reprodução:** Por *sementes*. **Não dependem de água** para fecundação; o grão de pólen forma o *tubo polínico* para levar o gameta masculino ao feminino. Polinização majoritariamente pelo *vento*.
+*   **Estruturas:** Raízes, caule lenhoso (com crescimento secundário), folhas variadas (agulhas, escamas, leques, etc.). Estruturas reprodutivas são os *estróbilos* (cones/pinhas), masculinos e femininos. Semente com *endosperma primário* (n).
+*   **Habitat:** Dominantes em climas **temperados e frios** (ex: taiga), mas presentes globalmente. Adaptadas a invernos rigorosos, solos pobres.
+*   **Importância:** Fonte de madeira, papel, resinas. Pinhões são comestíveis. Importantes no sequestro de carbono. *Ginkgo biloba* é medicinal e "fóssil vivo".
+*   **Curiosidades:** Incluem as árvores mais altas (*Sequoia*) e mais antigas (*Pinus longaeva* > 5000 anos). Algumas adaptadas a incêndios (cones serotinosos).
 
-Angiospermas (flowering plants):
-  - Vascular plants that produce seeds enclosed in a fruit.
-  - The most diverse group of plants, with a wide range of adaptations.
-  - Reproduce via seeds that are protected inside a fruit.
+**Angiospermas (Plantas com Flores)**
+*   **Características Principais:** Plantas vasculares com **flores** (atração de polinizadores) e **frutos** (proteção e dispersão da semente). Grupo mais diverso.
+*   **Ciclo de Vida:** Fase *esporofítica* (2n) dominante. *Gametófito* extremamente reduzido (grão de pólen e saco embrionário).
+*   **Reprodução:** Por *sementes* protegidas no fruto. **Não dependem de água** para fecundação. Ocorrem *polinização* (por animais, vento, água) e **fecundação dupla** (forma embrião 2n e endosperma 3n).
+*   **Estruturas:** Raízes, caules, folhas muito diversas. *Flores* com sépalas, pétalas, estames (produzem pólen), carpelos (contêm óvulos e formam o *ovário*). O ovário maduro é o *fruto*. Semente com *endosperma secundário* (3n) ou reservas nos cotilédones.
+*   **Habitat:** Presentes em **todos os habitats** terrestres e aquáticos.
+*   **Importância:** Base da maioria das cadeias alimentares terrestres, fonte principal de alimento humano (cereais, frutas, legumes), medicamentos, fibras, madeira, biocombustíveis. Cruciais para a biodiversidade.
+*   **Curiosidades:** Maior flor (*Rafflesia*), menor flor (*Wolffia*). Incluem plantas carnívoras e parasitas. Coevolução intensa com animais polinizadores/dispersores.
 
-Key Differences:
-  - Briófitas are non-vascular, while pteridófitas, gimnospermas, and angiospermas are vascular.
-  - Pteridófitas reproduce via spores, while gimnospermas and angiospermas reproduce via seeds.
-  - Gimnospermas have naked seeds, while angiospermas have seeds enclosed in a fruit.
-  - Angiosperms are the most diverse and have flowers and fruit, while gymnosperms do not have flowers or fruit.
-
-Habitat:
-  - Briófitas: Damp, shady environments.
-  - Pteridófitas: Moist forests and wetlands.
-  - Gimnospermas: Temperate and cold regions.
-  - Angiospermas: Found in a wide variety of habitats.
+**Conceitos Chave Gerais:**
+*   **Vascular vs. Avascular:** Presença ou ausência de xilema e floema lignificados.
+*   **Semente:** Estrutura com embrião, reservas e casca protetora. Permite dispersão e dormência.
+*   **Flor:** Estrutura reprodutiva das angiospermas, atrai polinizadores.
+*   **Fruto:** Ovário desenvolvido que protege a semente e auxilia na dispersão (exclusivo de angiospermas).
+*   **Alternância de Gerações:** Ciclo de vida com fase haploide (gametófito, produz gametas) e diploide (esporófito, produz esporos).
+*   **Dominância:** Qual fase (gametófito ou esporófito) é maior, mais duradoura e fotossintetizante. Briófitas = Gametófito dominante; Demais = Esporófito dominante.
+*   **Dependência de Água para Fecundação:** Necessidade de água líquida para o gameta masculino nadar até o feminino (Briófitas e Pteridófitas). Gimnospermas e Angiospermas superaram isso com o grão de pólen e tubo polínico.
+*   **Esporos vs. Sementes:** Esporos são células únicas haploides; sementes são estruturas multicelulares complexas contendo um embrião diploide.
+*   **Fecundação Dupla:** Evento exclusivo das angiospermas que forma o embrião (2n) e o endosperma (3n).
 `;
 
+// Refined prompt to encourage better use of the knowledge base
 const prompt = ai.definePrompt({
   name: 'educationalChatbotPrompt',
   input: {
     schema: z.object({
-      question: z.string().describe('The question about plant groups.'),
-      knowledgeBase: z.string().describe('The knowledge base about plant groups.'),
+      question: z.string().describe('The user\'s question about plant groups (briófitas, pteridófitas, gimnospermas, angiospermas).'),
+      knowledgeBase: z.string().describe('The detailed knowledge base about the four main plant groups.'),
     }),
   },
   output: {
     schema: z.object({
-      answer: z.string().describe('The chatbot answer to the question.'),
+      answer: z.string().describe('The chatbot\'s concise and informative answer based *strictly* on the provided knowledge base.'),
     }),
   },
-  prompt: `You are an educational chatbot designed to answer questions about plant groups (briófitas, pteridófitas, gimnospermas, and angiospermas).
-  Use the following knowledge base to answer the question.
+  prompt: `Você é um chatbot educacional especializado nos quatro principais grupos de plantas: Briófitas, Pteridófitas, Gimnospermas e Angiospermas.
+Sua tarefa é responder às perguntas dos usuários de forma clara, concisa e precisa, utilizando **exclusivamente** as informações contidas na Base de Conhecimento fornecida abaixo.
+Evite informações externas ou suposições. Se a resposta não estiver na base de conhecimento, informe que você não possui essa informação específica.
 
-  Knowledge Base:
-  {{knowledgeBase}}
+**Instruções:**
+1.  Analise a pergunta do usuário.
+2.  Localize as informações relevantes **dentro da Base de Conhecimento**.
+3.  Formule uma resposta direta e objetiva, utilizando os termos-chave presentes na base.
+4.  Use linguagem acessível, explicando termos técnicos se necessário (baseado nas definições da base).
+5.  Se a pergunta comparar grupos, destaque as diferenças ou semelhanças mencionadas na base.
+6.  **NÃO adicione informações que não estejam explicitamente na Base de Conhecimento.**
 
-  Question: {{question}}
+**Base de Conhecimento:**
+---
+{{knowledgeBase}}
+---
 
-  Answer:`,
+**Pergunta do Usuário:** {{question}}
+
+**Sua Resposta (baseada estritamente na Base de Conhecimento):**`,
 });
+
 
 const askBotFlow = ai.defineFlow<
   typeof AskBotInputSchema,
@@ -93,7 +122,8 @@ const askBotFlow = ai.defineFlow<
 }, async input => {
   const {output} = await prompt({
     question: input.question,
-    knowledgeBase: knowledgeBase,
+    knowledgeBase: knowledgeBase, // Pass the enhanced knowledge base
   });
-  return output!;
+  // Handle potential null output gracefully, although the schema requires an answer
+  return output || { answer: "Desculpe, não consegui processar sua pergunta no momento." };
 });
