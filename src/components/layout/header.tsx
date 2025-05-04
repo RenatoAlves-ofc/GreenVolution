@@ -1,49 +1,52 @@
-
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useTransition } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowDown } from 'lucide-react';
 
 export function Header() {
   const [isAnimating, setIsAnimating] = useState(false);
+  const [pending, startTransition] = useTransition();
 
   const handleExploreClick = () => {
-    setIsAnimating(true);
+    startTransition(() => {
+      setIsAnimating(true);
 
-    // Sequence of scrolls with pauses
-    const sequence = [
-      { id: '#plant-groups', delay: 1000 }, // Scroll to Plant Groups after 1s
-      { id: '#evolution', delay: 1500 },    // Scroll to Evolution after 1.5s
-      { id: '#curiosities', delay: 1500 }, // Scroll to Curiosities after 1.5s
-      { id: '#games', delay: 1000 },       // Scroll to Games after 1s
-      { id: '#chatbot', delay: 1000 },     // Scroll to Chatbot after 1s
-      { id: '#introduction', delay: 1500 } // Scroll back to top after 1.5s
-    ];
+      // Sequence of scrolls with pauses
+      const sequence = [
+        { id: '#plant-groups', delay: 700 }, // Scroll to Plant Groups after .7s
+        { id: '#evolution', delay: 900 },    // Scroll to Evolution after .9s
+        { id: '#curiosities', delay: 900 }, // Scroll to Curiosities after .9s
+        { id: '#games', delay: 700 },       // Scroll to Games after .7s
+        { id: '#chatbot', delay: 700 },     // Scroll to Chatbot after .7s
+        { id: '#introduction', delay: 900 } // Scroll back to top after .9s
+      ];
 
-    let cumulativeDelay = 0;
+      let cumulativeDelay = 0;
 
-    sequence.forEach(item => {
-      cumulativeDelay += item.delay;
-      setTimeout(() => {
-        const element = document.querySelector(item.id);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        // Reset animation state after the last scroll
-        if (item.id === '#introduction') {
-           setTimeout(() => setIsAnimating(false), 500); // Small delay before removing animation class
-        }
-      }, cumulativeDelay);
+      sequence.forEach(item => {
+        cumulativeDelay += item.delay;
+        setTimeout(() => {
+          const element = document.querySelector(item.id);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          // Reset animation state after the last scroll
+          if (item.id === '#introduction') {
+             setTimeout(() => setIsAnimating(false), 300); // Small delay before removing animation class
+          }
+        }, cumulativeDelay);
+      });
+
+      // Optionally, remove the animation class after the animation duration + last scroll delay
+       const totalAnimationTime = sequence.reduce((sum, item) => sum + item.delay, 0) + 5000; // 5s for CSS animation + delays
+       setTimeout(() => {
+         // It might be better to let the last scroll finish and then reset
+         // setIsAnimating(false); // Already handled in the loop
+       }, totalAnimationTime);
     });
-
-    // Optionally, remove the animation class after the animation duration + last scroll delay
-     const totalAnimationTime = sequence.reduce((sum, item) => sum + item.delay, 0) + 5000; // 5s for CSS animation + delays
-     setTimeout(() => {
-       // It might be better to let the last scroll finish and then reset
-       // setIsAnimating(false); // Already handled in the loop
-     }, totalAnimationTime);
   };
 
 
@@ -104,4 +107,3 @@ function LeafIcon(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
-

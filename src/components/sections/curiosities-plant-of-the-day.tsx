@@ -17,9 +17,8 @@ type Curiosity = {
 
 type PlantOfTheDay = {
   name: string;
-  fact: string;
-  image: string;
-  imageHint: string;
+  scientificName: string;
+  message: string;
 };
 
 // Sample Data (Replace with actual data fetching or CMS integration later)
@@ -44,26 +43,73 @@ const curiositiesData: Curiosity[] = [
     fact: '<strong class="font-semibold">Cactos</strong> armazenam água em seus caules e possuem <i class="text-foreground/90">espinhos</i> (folhas modificadas) para <u class="decoration-accent decoration-1 underline-offset-2">reduzir a perda de água</u> e proteger contra herbívoros.',
     icon: Droplet, // Can reuse or find a more specific one
   },
+  {
+    title: 'Plantas Resilientes',
+    fact: 'Algumas plantas sobrevivem a incêndios, rebrotando de raízes protegidas. A <strong class="font-semibold">resiliência</strong> é chave para a vida.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Plantas Noturnas',
+    fact: 'Certas flores abrem à noite, <strong class="font-semibold">atraindo polinizadores noturnos</strong>. Oportunidades surgem quando menos esperamos.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Plantas e Comunicação',
+    fact: 'Plantas comunicam-se por <strong class="font-semibold">sinais químicos</strong>, alertando umas às outras. A união faz a força.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Adaptações Extremas',
+    fact: 'No deserto, plantas armazenam água, <strong class="font-semibold">maximizando recursos</strong>. Use o que você tem ao máximo.',
+    icon: Lightbulb,
+  },
 ];
 
 const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
   {
     name: 'Girassol (Helianthus annuus)',
-    fact: 'Segue o movimento do sol durante o dia (<strong class="font-semibold">heliotropismo</strong>) para <u class="decoration-accent decoration-1 underline-offset-2">maximizar a fotossíntese</u>.',
-    image: 'https://picsum.photos/seed/sunflower/600/400',
-    imageHint: 'sunflower field sun',
+    scientificName: 'Helianthus annuus',
+    message: 'Como o girassol, siga a luz, mesmo que o dia esteja nublado. Acredite no seu potencial e floresça!',
   },
    {
     name: 'Orquídea Fantasma (Dendrophylax lindenii)',
-    fact: '<strong class="font-semibold">Não possui folhas</strong> e realiza fotossíntese através de suas <i class="text-foreground/90">raízes verdes achatadas</i>.',
-    image: 'https://picsum.photos/seed/ghostorchid/600/400',
-    imageHint: 'ghost orchid flower',
+    scientificName: 'Dendrophylax lindenii',
+    message: 'A beleza pode surgir nos lugares mais inesperados, mesmo sem raízes aparentes. Confie na sua singularidade!',
    },
     {
     name: 'Baobá (Adansonia)',
-    fact: 'Conhecido como "<i class="text-foreground/90">árvore da vida</i>", armazena grandes quantidades de água em seu <strong class="font-semibold">tronco espesso</strong> para sobreviver em climas áridos.',
-    image: 'https://picsum.photos/seed/baobab/600/400',
-    imageHint: 'baobab tree africa sunset',
+    scientificName: 'Adansonia',
+    message: 'Seja como o Baobá, armazene sua força interior. Em tempos difíceis, você terá reservas para prosperar.',
+   },
+   {
+    name: 'Vitória-Régia (Victoria amazonica)',
+    scientificName: 'Victoria amazonica',
+    message: 'Expanda-se e mostre sua força, como a Vitória-Régia que suporta tanto peso. Acredite na sua capacidade!',
+   },
+   {
+    name: 'Sequoia (Sequoia sempervirens)',
+    scientificName: 'Sequoia sempervirens',
+    message: 'Busque o alto, como a Sequoia. Mesmo que a jornada seja longa, sua persistência trará grandes resultados.',
+   },
+    {
+    name: 'Flor-Cadáver (Amorphophallus titanum)',
+    scientificName: 'Amorphophallus titanum',
+    message: 'Abrace sua individualidade, mesmo que você se sinta diferente. Sua singularidade é o que te destaca!',
+   },
+   {
+    name: 'Dente-de-Leão (Taraxacum officinale)',
+    scientificName: 'Taraxacum officinale',
+    message: 'Como o Dente-de-Leão, espalhe suas ideias e sonhos. Deixe sua marca no mundo!',
+   },
+    {
+    name: 'Bromélia (Bromeliaceae)',
+    scientificName: 'Bromeliaceae',
+    message: 'Adapte-se ao seu ambiente, como a Bromélia que encontra água nas alturas. Use sua inteligência para superar desafios!',
+   },
+    {
+    name: 'Cacto (Cactaceae)',
+    scientificName: 'Cactaceae',
+    message: 'Conserve sua energia, como o Cacto no deserto. Use seus recursos com sabedoria!',
    },
 ];
 
@@ -109,36 +155,25 @@ export function CuriositiesPlantOfTheDay() {
             <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Destaques</span> do Reino Vegetal
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e conheça a <i className="text-foreground/90">planta em destaque</i> hoje!
+            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
         <div className="mb-16">
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
-             <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta do Dia</strong>
+             <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
             <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
-              <div className="grid md:grid-cols-2 items-center">
-                <div className="relative aspect-video md:aspect-auto md:h-full overflow-hidden">
-                  <Image
-                    src={currentPlant.image}
-                    alt={`Imagem da Planta do Dia: ${currentPlant.name}`}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    data-ai-hint={currentPlant.imageHint}
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    priority // Prioritize loading the main image
-                    className="transition-transform duration-500 ease-in-out hover:scale-105"
-                  />
-                </div>
-                <div className="p-6">
+              <div className="grid md:grid-cols-1 items-center">
+                 <div className="p-6">
                   <CardTitle className="text-xl font-bold mb-2 text-primary">{currentPlant.name}</CardTitle>
-                  <CardDescription className="text-base text-foreground/90" dangerouslySetInnerHTML={{ __html: currentPlant.fact }} />
+                     <CardDescription className="text-base italic text-muted-foreground">{currentPlant.scientificName}</CardDescription>
+                  <CardDescription className="text-base text-foreground/90 mt-4">{currentPlant.message}</CardDescription>
                    {/* "Editor Update" info - purely illustrative */}
                    <p className="text-xs text-muted-foreground mt-4 italic">
-                      Atualizado manualmente pelo editor.
+                      Inspiração diária do editor.
                    </p>
                 </div>
               </div>
@@ -146,8 +181,7 @@ export function CuriositiesPlantOfTheDay() {
           ) : (
              /* Loading state or placeholder */
              <Card className="max-w-3xl mx-auto animate-pulse">
-                <div className="grid md:grid-cols-2 items-center">
-                    <div className="bg-muted aspect-video md:aspect-auto md:h-64"></div>
+                <div className="grid md:grid-cols-1 items-center">
                     <div className="p-6 space-y-3">
                         <div className="h-6 bg-muted rounded w-3/4"></div>
                         <div className="h-4 bg-muted rounded w-full"></div>
