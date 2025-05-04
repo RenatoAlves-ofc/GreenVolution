@@ -160,8 +160,8 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                                 // Active state: Slightly larger scale, full opacity, strong border
                                 index === visibleStep
                                     ? 'scale-105 opacity-100 shadow-lg border-primary/90'
-                                    // Inactive state: Slightly smaller scale, reduced opacity, subtle border, full opacity on hover
-                                    : 'scale-98 opacity-85 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40',
+                                    // Inactive state: Normal scale, reduced opacity, subtle border, full opacity on hover
+                                    : 'scale-100 opacity-90 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40', // Changed scale-98 to scale-100, opacity-85 to opacity-90
                                 // Change cursor only on non-active steps to indicate clickability
                                 index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
                             )}
