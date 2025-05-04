@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, Scaling, LandPlot, Droplets, Network, Dna, Package, Wind, Flower, Apple, Bug, Milestone, Sparkles, Leaf } from 'lucide-react'; // Added Milestone, Sparkles, Leaf removed others
+import { Waves, Scaling, LandPlot, Network, Dna, Package, Wind, Flower, Apple, Bug, Milestone, Sparkles, Leaf } from 'lucide-react'; // Added Milestone, Sparkles, Leaf removed others
 import { cn } from '@/lib/utils';
 
 // Helper function to format text (bold, italic, underline)
@@ -131,11 +131,11 @@ export function EvolutionTimeline() {
     <section id="evolution" className="py-16 md:py-24 bg-muted/40" ref={sectionRef}>
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">
-           <Dna className="w-12 h-12 mx-auto text-primary mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}>
-            A Jornada <span className="underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
+           <Dna className="w-12 h-12 mx-auto text-primary mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '50ms' : '0ms' }}/>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '150ms' : '0ms' }}> {/* Ensure this uses foreground color */}
+            A Jornada <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}>
+          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}>
             Visualize os marcos cruciais que moldaram o reino vegetal, desde as algas ancestrais até a diversidade atual.
           </p>
         </div>

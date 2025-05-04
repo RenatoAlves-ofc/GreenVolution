@@ -246,8 +246,8 @@ export function CuriositiesPlantOfTheDay() {
         <div className="max-w-3xl mx-auto text-center mb-12">
            {/* Simplified Heading */}
            <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display heading-primary animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}>
-            <span className="underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Ensure this uses foreground color */}
+            <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
           <p className="mt-4 text-lg text-foreground/80 dark:text-foreground/85 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}>
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/75">inspiração</i> na planta do dia!
@@ -256,7 +256,7 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Plant of the Day */}
         <div className={cn("mb-16 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay */}
-          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2 heading-primary">
+          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Ensure this uses foreground color */}
              <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
@@ -285,8 +285,8 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Curiosities Grid */}
         <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay */}
-          <div className="flex items-baseline justify-center gap-2 mb-8"> {/* Changed items-center to items-baseline */}
-            <h3 className="text-2xl font-semibold tracking-tight text-center heading-primary">
+          <div className="flex items-baseline justify-center gap-2 mb-8"> {/* Use items-baseline for alignment */}
+            <h3 className="text-2xl font-semibold tracking-tight text-center text-foreground"> {/* Ensure this uses foreground color */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
              <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors" aria-label="Recarregar Curiosidades" disabled={isRefreshing}>
