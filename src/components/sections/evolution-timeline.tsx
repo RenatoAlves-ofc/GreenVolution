@@ -1,8 +1,9 @@
+
 'use client';
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, Scaling, LandPlot, Droplets, GitBranch, Layers, Network, Dna } from 'lucide-react'; // Updated icons
+import { Waves, Scaling, LandPlot, Droplets, GitBranch, Layers, Network, Dna, Package, Wind, Flower, Apple, Sparkles, Bug } from 'lucide-react'; // Added new icons: Package, Wind, Flower, Apple, Sparkles, Bug
 import { cn } from '@/lib/utils';
 
 // Helper function to format text (bold, italic, underline)
@@ -15,13 +16,13 @@ function formatText(text: string): string {
 }
 
 
-// Updated timeline events focusing on early evolution and Briófitas, with refined descriptions
+// Updated timeline events including Gymnosperms and Angiosperms
 const timelineEvents = [
   {
     id: 1,
     title: 'Vida Aquática Ancestral',
     group: 'Algas Verdes',
-    description: `Ancestrais das plantas terrestres, as algas verdes viviam na __água__, com estrutura simples e sem tecidos especializados.`,
+    description: `Ancestrais das plantas terrestres, as *algas verdes* viviam na __água__, com estrutura simples e sem tecidos especializados.`,
     icon: Waves,
     color: 'text-cyan-600',
   },
@@ -30,7 +31,7 @@ const timelineEvents = [
     title: 'Pressão Seletiva: Ambiente Terrestre',
     group: 'Transição',
     description: `Mudanças climáticas e competição na água criaram __pressões seletivas__, favorecendo organismos capazes de sobreviver em terra firme.`,
-    icon: Scaling, // Icon representing pressure/balance/change
+    icon: Scaling,
     color: 'text-orange-600',
   },
   {
@@ -38,7 +39,7 @@ const timelineEvents = [
     title: 'Aparecimento das Briófitas',
     group: 'Briófitas',
     description: `As primeiras plantas terrestres surgem, ainda **avasculares**, mas com __cutícula__ rudimentar e __embrião protegido__ - adaptações cruciais à vida fora d'água.`,
-    icon: LandPlot, // Icon representing land colonization
+    icon: LandPlot,
     color: 'text-green-600',
   },
   {
@@ -46,32 +47,56 @@ const timelineEvents = [
     title: 'Alta Dependência da Água (Reprodução)',
     group: 'Briófitas - Limitação',
     description: `Apesar de terrestres, a fecundação ainda exige __água líquida__ para que os gametas masculinos flagelados alcancem o feminino, limitando sua distribuição.`,
-    icon: Droplets, // Icon representing water dependence
+    icon: Droplets,
     color: 'text-blue-500',
   },
-  {
+   {
     id: 5,
-    title: 'Diversificação dos Grupos',
-    group: 'Briófitas - Evolução Interna',
-    description: `As briófitas diversificam-se nas linhagens de **musgos**, **hepáticas** e **antóceros**, cada uma com adaptações e características próprias.`,
-    icon: GitBranch, // Icon representing diversification
-    color: 'text-purple-600',
+    title: 'Surgimento das Pteridófitas',
+    group: 'Pteridófitas - Inovação',
+    description: `Surge o __tecido vascular__ (*xilema* e *floema*), permitindo maior **porte**, **eficiência no transporte** de água e superando limitações das briófitas.`,
+    icon: Network,
+    color: 'text-emerald-600',
   },
    {
     id: 6,
-    title: 'Papel Ecológico e Formação do Solo',
-    group: 'Briófitas - Impacto',
-    description: `Como pioneiras, ajudam a __degradar rochas__ e acumular matéria orgânica, iniciando a __formação dos primeiros solos__ e retendo umidade.`,
-    icon: Layers, // Icon representing soil layers/formation
-    color: 'text-yellow-700', // Brown/Yellow for soil
+    title: 'Evolução da Semente: Gimnospermas',
+    group: 'Gimnospermas - Inovação',
+    description: `Desenvolvimento da **semente "nua"**, uma estrutura protetora para o embrião, e do **grão de pólen**, eliminando a __dependência da água__ para a fecundação. Polinização principalmente pelo *vento*.`,
+    icon: Package, // Icon for seed/package
+    color: 'text-yellow-700', // Brown/Yellow for seed/cone
+  },
+  {
+    id: 7,
+    title: 'Conquista de Ambientes Mais Secos',
+    group: 'Gimnospermas - Expansão',
+    description: `A semente e o pólen permitem a colonização de ambientes __mais frios e secos__, onde as gimnospermas (como *coníferas*) se tornam dominantes.`,
+    icon: Wind, // Icon representing wind/dry environments
+    color: 'text-sky-600',
   },
    {
-    id: 7,
-    title: 'Surgimento das Pteridófitas',
-    group: 'Pteridófitas - Inovação',
-    description: `Surge o __tecido vascular__ (xilema e floema), permitindo maior **porte**, **eficiência no transporte** de água e superando limitações das briófitas.`,
-    icon: Network, // Icon representing vascular network
-    color: 'text-emerald-600',
+    id: 8,
+    title: 'Aparecimento das Flores: Angiospermas',
+    group: 'Angiospermas - Inovação',
+    description: `Surge a **flor**, estrutura reprodutiva complexa que atrai **polinizadores** (insetos, aves), aumentando a eficiência da reprodução. Ocorre a __fecundação dupla__.`,
+    icon: Flower, // Icon for flower
+    color: 'text-pink-500',
+  },
+   {
+    id: 9,
+    title: 'Evolução do Fruto',
+    group: 'Angiospermas - Inovação',
+    description: `Desenvolvimento do **fruto** a partir do ovário da flor, que __protege a semente__ e, crucialmente, auxilia na sua **dispersão** por animais e outros agentes.`,
+    icon: Apple, // Icon for fruit
+    color: 'text-red-600',
+  },
+  {
+    id: 10,
+    title: 'Coevolução e Domínio Atual',
+    group: 'Angiospermas - Diversificação',
+    description: `Intensa **coevolução** com animais (polinizadores, dispersores) leva a uma __explosão de diversidade__. As angiospermas se tornam o grupo **dominante** na maioria dos ecossistemas terrestres atuais.`,
+    icon: Bug, // Icon representing insects/coevolution
+    color: 'text-purple-600',
   },
 ];
 
@@ -114,7 +139,7 @@ export function EvolutionTimeline() {
             A Jornada <span className="underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Visualize os marcos cruciais que moldaram o reino vegetal ao longo de milhões de anos, começando com as primeiras adaptações terrestres.
+            Visualize os marcos cruciais que moldaram o reino vegetal ao longo de milhões de anos, desde as algas ancestrais até a diversidade atual.
           </p>
         </div>
 
@@ -135,8 +160,8 @@ export function EvolutionTimeline() {
                         isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
                          // Alternating alignment for md+ screens
                          // Default is flex-col, md+: becomes flex-row or flex-row-reverse
-                         "flex-col md:flex-row", // Keep flex-row base for structure
-                         !isLeft && "md:flex-row-reverse" // Apply reverse only for right-side elements
+                         "flex-col md:items-stretch", // Use items-stretch for consistent height on desktop
+                          isLeft ? "md:flex-row" : "md:flex-row-reverse" // Correctly apply row/row-reverse
                       )}
                       style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
                     >
@@ -146,17 +171,18 @@ export function EvolutionTimeline() {
                              isLeft ? "md:pr-8" : "md:pl-8", // Padding to separate from center line on desktop
                              // Text alignment for the card content on desktop
                              "text-center", // Default center (mobile)
-                             isLeft ? "md:text-left" : "md:text-right" // Align left/right on desktop
+                             isLeft ? "md:text-right" : "md:text-left" // Align card container side text (opposite of content)
                          )}>
                             <Card className={cn(
-                               "shadow-md hover:shadow-lg border group inline-block w-full", // Ensure card takes width
+                               "shadow-md hover:shadow-lg border group inline-block w-full h-full", // Ensure card takes width and full height
                                `border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-[1.02]`, // General hover effect
+                               "flex flex-col" // Ensure card content can fill height
                             )}>
                                 <CardHeader className={cn(
                                     "pb-3 pt-4 flex-col items-center gap-2", // Default column center align
                                      // Desktop alignment: row, potentially reversed
                                     "md:flex-row",
-                                     !isLeft && "md:flex-row-reverse" // Reverse icon/title order on the right side on desktop
+                                     isLeft && "md:flex-row-reverse" // Reverse icon/title order on the LEFT side on desktop
                                     )}>
                                     <div className={cn("p-2 rounded-full bg-muted inline-block", event.color)}>
                                         <event.icon className="w-6 h-6" />
@@ -164,13 +190,16 @@ export function EvolutionTimeline() {
                                     {/* Adjust text alignment within the header text div */}
                                     <div className={cn(
                                         "flex-grow text-center", // Default center align text
-                                        isLeft ? "md:text-left" : "md:text-right" // Align text left/right on desktop
+                                        isLeft ? "md:text-right" : "md:text-left" // Align text left/right on desktop
                                         )}>
                                         <CardTitle as="h4" className="text-lg font-semibold">{event.title}</CardTitle>
                                         <CardDescription className="text-sm italic">{event.group}</CardDescription>
                                     </div>
                                 </CardHeader>
-                                <CardContent className="pt-0">
+                                <CardContent className={cn(
+                                     "pt-0 flex-grow", // Allow content to grow
+                                      isLeft ? "md:text-right" : "md:text-left" // Align content text
+                                )}>
                                     {/* Use dangerouslySetInnerHTML to render formatted text */}
                                     <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/>
                                 </CardContent>
