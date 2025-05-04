@@ -3,11 +3,10 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, LandPlot, Network, Trees, Package, Flower, ArrowRight, Dna } from 'lucide-react'; // Added Network and Dna, replaced Seedling with Package
-import { Separator } from '@/components/ui/separator';
+import { Waves, LandPlot, Network, Package, Flower, ArrowRight, ArrowDown, Dna } from 'lucide-react'; // Added Dna, ArrowDown
 import { cn } from '@/lib/utils';
 
-// Helper function to format text (moved outside the component)
+// Helper function to format text (bold, italic, underline)
 function formatText(text: string): string {
   if (!text) return ''; // Added check for empty or null text
   return text
@@ -15,6 +14,7 @@ function formatText(text: string): string {
     .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>')
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
+
 
 // Define timeline events using the formatText helper
 const timelineEvents = [
@@ -75,7 +75,7 @@ export function EvolutionTimeline() {
                     }
                 });
             },
-            { threshold: 0.2 } // Trigger when 20% of the section is visible
+            { threshold: 0.1 } // Trigger when 10% of the section is visible
         );
 
         if (sectionRef.current) {
@@ -102,24 +102,24 @@ export function EvolutionTimeline() {
           </p>
         </div>
 
-        {/* Timeline visualization */}
-        <div className="relative w-full max-w-5xl mx-auto overflow-hidden">
-           {/* Central Line (optional visual guide) */}
-           {/* <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2 hidden md:block"></div> */}
+        {/* Timeline visualization - Modified for vertical layout */}
+        <div className="relative w-full max-w-3xl mx-auto"> {/* Centered content */}
+           {/* Optional: Vertical Line visual guide */}
+           {/* <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2"></div> */}
 
-           <div className="flex flex-col md:flex-row items-stretch justify-between space-y-8 md:space-y-0 md:space-x-4">
+           <div className="flex flex-col items-center space-y-8"> {/* Always column, centered items */}
             {timelineEvents.map((event, index) => (
                 <React.Fragment key={event.id}>
                 <div
                   className={cn(
-                    "flex-1 flex flex-col items-center transition-all duration-700 ease-out",
+                    "w-full flex flex-col items-center transition-all duration-700 ease-out",
                      // Staggered animation based on visibility
                     isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5'
                   )}
                   style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
                 >
                     <Card className={cn(
-                       "w-full h-full flex flex-col text-center shadow-md hover:shadow-lg border",
+                       "w-full max-w-xl flex flex-col text-center shadow-md hover:shadow-lg border", // Max width for cards
                         `border-${event.color.replace('text-','').split('-')[0]}-200 dark:border-${event.color.replace('text-','').split('-')[0]}-800/50`,
                         'hover:border-primary/50 transition-colors duration-300'
                     )}>
@@ -135,18 +135,16 @@ export function EvolutionTimeline() {
                         </CardContent>
                     </Card>
                 </div>
-                 {/* Arrow Connector - only visible between items */}
+                 {/* Arrow Connector - Vertical */}
                 {index < timelineEvents.length - 1 && (
                     <div className={cn(
-                         "flex-none flex items-center justify-center transition-opacity duration-500 ease-in-out",
-                         isVisible ? `opacity-100` : 'opacity-0',
-                         "my-4 md:my-0" // Margin for mobile, none for desktop
+                         "flex-none flex items-center justify-center transition-opacity duration-500 ease-in-out h-8", // Fixed height for arrow container
+                         isVisible ? `opacity-100` : 'opacity-0'
                         )}
                         style={{ transitionDelay: isVisible ? `${(index * 150) + 100}ms` : '0ms' }} // Delay arrow slightly
                         >
-                        <ArrowRight className="w-6 h-6 text-accent hidden md:block" />
-                        {/* Optional: Vertical Arrow for mobile? Or just rely on vertical spacing */}
-                         {/* <ArrowDown className="w-6 h-6 text-accent md:hidden" /> */}
+                        {/* Use ArrowDown consistently */}
+                        <ArrowDown className="w-6 h-6 text-accent" />
                     </div>
                 )}
               </React.Fragment>
