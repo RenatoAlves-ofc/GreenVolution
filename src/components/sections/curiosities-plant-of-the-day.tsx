@@ -78,51 +78,51 @@ const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
 export function CuriositiesPlantOfTheDay() {
     // State for the current Plant of the Day
     const [currentPlantIndex, setCurrentPlantIndex] = useState(0);
-    const [currentPlant, setCurrentPlant] = useState&lt;PlantOfTheDay | null&gt;(null);
+    const [currentPlant, setCurrentPlant] = useState<PlantOfTheDay | null>(null);
 
     // Effect to handle client-side randomization/selection
-    useEffect(() =&gt; {
+    useEffect(() => {
         // Select a random plant on initial client load to avoid hydration mismatch
         const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
         setCurrentPlantIndex(randomIndex);
         setCurrentPlant(plantOfTheDayData[randomIndex]);
 
         // Optional: Implement rotation logic here (e.g., using setInterval)
-        // const intervalId = setInterval(() =&gt; {
-        //     setCurrentPlantIndex(prevIndex =&gt; (prevIndex + 1) % plantOfTheDayData.length);
+        // const intervalId = setInterval(() => {
+        //     setCurrentPlantIndex(prevIndex => (prevIndex + 1) % plantOfTheDayData.length);
         // }, 24 * 60 * 60 * 1000); // Change daily
-        // return () =&gt; clearInterval(intervalId);
+        // return () => clearInterval(intervalId);
 
     }, []); // Empty dependency array ensures this runs once on mount (client-side)
 
     // Update currentPlant when index changes (needed if using interval rotation)
-    useEffect(() =&gt; {
+    useEffect(() => {
         setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
     }, [currentPlantIndex]);
 
 
   return (
-    &lt;section id="curiosities" className="py-16 md:py-24 bg-background"&gt;
-      &lt;div className="container px-4 md:px-6"&gt;
-        &lt;div className="max-w-3xl mx-auto text-center mb-12"&gt;
-          &lt;h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary"&gt;
+    <section id="curiosities" className="py-16 md:py-24 bg-background">
+      <div className="container px-4 md:px-6">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
             Curiosidades e Destaques do Reino Vegetal
-          &lt;/h2&gt;
-          &lt;p className="mt-4 text-lg text-foreground/80"&gt;
+          </h2>
+          <p className="mt-4 text-lg text-foreground/80">
             Descubra fatos incríveis e conheça a planta em destaque hoje!
-          &lt;/p&gt;
-        &lt;/div&gt;
+          </p>
+        </div>
 
-        &lt;!-- Plant of the Day --&gt;
-        &lt;div className="mb-16"&gt;
-          &lt;h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2"&gt;
-             &lt;CalendarHeart className="w-7 h-7 text-accent"/&gt; Planta do Dia
-          &lt;/h3&gt;
+        {/* Plant of the Day */}
+        <div className="mb-16">
+          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
+             <CalendarHeart className="w-7 h-7 text-accent"/> Planta do Dia
+          </h3>
           {currentPlant ? (
-            &lt;Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10"&gt;
-              &lt;div className="grid md:grid-cols-2 items-center"&gt;
-                &lt;div className="relative aspect-video md:aspect-auto md:h-full"&gt;
-                  &lt;Image
+            <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10">
+              <div className="grid md:grid-cols-2 items-center">
+                <div className="relative aspect-video md:aspect-auto md:h-full">
+                  <Image
                     src={currentPlant.image}
                     alt={`Imagem da Planta do Dia: ${currentPlant.name}`}
                     fill
@@ -130,67 +130,67 @@ export function CuriositiesPlantOfTheDay() {
                     data-ai-hint={currentPlant.imageHint}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority // Prioritize loading the main image
-                  /&gt;
-                &lt;/div&gt;
-                &lt;div className="p-6"&gt;
-                  &lt;CardTitle className="text-xl font-bold mb-2 text-primary"&gt;{currentPlant.name}&lt;/CardTitle&gt;
-                  &lt;CardDescription className="text-base text-foreground/90"&gt;
+                  />
+                </div>
+                <div className="p-6">
+                  <CardTitle className="text-xl font-bold mb-2 text-primary">{currentPlant.name}</CardTitle>
+                  <CardDescription className="text-base text-foreground/90">
                     {currentPlant.fact}
-                  &lt;/CardDescription&gt;
-                   &lt;!-- "Editor Update" info - purely illustrative --&gt;
-                   &lt;p className="text-xs text-muted-foreground mt-4 italic"&gt;
+                  </CardDescription>
+                   {/* "Editor Update" info - purely illustrative */}
+                   <p className="text-xs text-muted-foreground mt-4 italic">
                       Atualizado manualmente pelo editor.
-                   &lt;/p&gt;
-                &lt;/div&gt;
-              &lt;/div&gt;
-            &lt;/Card&gt;
+                   </p>
+                </div>
+              </div>
+            </Card>
           ) : (
-             &lt;!-- Loading state or placeholder --&gt;
-             &lt;Card className="max-w-3xl mx-auto animate-pulse"&gt;
-                &lt;div className="grid md:grid-cols-2 items-center"&gt;
-                    &lt;div className="bg-muted aspect-video md:aspect-auto md:h-64"&gt;&lt;/div&gt;
-                    &lt;div className="p-6 space-y-3"&gt;
-                        &lt;div className="h-6 bg-muted rounded w-3/4"&gt;&lt;/div&gt;
-                        &lt;div className="h-4 bg-muted rounded w-full"&gt;&lt;/div&gt;
-                        &lt;div className="h-4 bg-muted rounded w-5/6"&gt;&lt;/div&gt;
-                    &lt;/div&gt;
-                &lt;/div&gt;
-             &lt;/Card&gt;
+             /* Loading state or placeholder */
+             <Card className="max-w-3xl mx-auto animate-pulse">
+                <div className="grid md:grid-cols-2 items-center">
+                    <div className="bg-muted aspect-video md:aspect-auto md:h-64"></div>
+                    <div className="p-6 space-y-3">
+                        <div className="h-6 bg-muted rounded w-3/4"></div>
+                        <div className="h-4 bg-muted rounded w-full"></div>
+                        <div className="h-4 bg-muted rounded w-5/6"></div>
+                    </div>
+                </div>
+             </Card>
           )}
-        &lt;/div&gt;
+        </div>
 
-        &lt;!-- Curiosities Grid/Carousel --&gt;
-        &lt;div&gt;
-          &lt;h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2"&gt;
-            &lt;Lightbulb className="w-7 h-7 text-accent"/&gt; Fatos Curiosos
-          &lt;/h3&gt;
-          &lt;div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"&gt;
-            {curiositiesData.map((curiosity, index) =&gt; (
-              &lt;Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col"&gt;
-                &lt;div className="relative aspect-video"&gt;
-                  &lt;Image
+        {/* Curiosities Grid/Carousel */}
+        <div>
+          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
+            <Lightbulb className="w-7 h-7 text-accent"/> Fatos Curiosos
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {curiositiesData.map((curiosity, index) => (
+              <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col">
+                <div className="relative aspect-video">
+                  <Image
                     src={curiosity.image}
                     alt={`Imagem sobre ${curiosity.title}`}
                     fill
                     style={{ objectFit: 'cover' }}
                     data-ai-hint={curiosity.imageHint}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  /&gt;
-                &lt;/div&gt;
-                &lt;CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2"&gt;
-                   &lt;curiosity.icon className="w-5 h-5 text-primary" /&gt;
-                  &lt;CardTitle className="text-lg font-semibold"&gt;{curiosity.title}&lt;/CardTitle&gt;
-                &lt;/CardHeader&gt;
-                &lt;CardContent className="flex-grow"&gt;
-                  &lt;p className="text-sm text-foreground/90"&gt;{curiosity.fact}&lt;/p&gt;
-                &lt;/CardContent&gt;
-              &lt;/Card&gt;
+                  />
+                </div>
+                <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
+                   <curiosity.icon className="w-5 h-5 text-primary" />
+                  <CardTitle className="text-lg font-semibold">{curiosity.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <p className="text-sm text-foreground/90">{curiosity.fact}</p>
+                </CardContent>
+              </Card>
             ))}
-          &lt;/div&gt;
-            &lt;!-- Optional: Add Carousel controls if using a carousel library --&gt;
-        &lt;/div&gt;
+          </div>
+            {/* Optional: Add Carousel controls if using a carousel library */}
+        </div>
 
-      &lt;/div&gt;
-    &lt;/section&gt;
+      </div>
+    </section>
   );
 }

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Milestone, Waves, LandPlot, Trees, Seedling, Flower } from 'lucide-react';
+import { Milestone, Waves, LandPlot, Trees, Sprout, Flower } from 'lucide-react'; // Replaced Seedling with Sprout
 import { Separator } from '@/components/ui/separator';
 
 const timelineEvents = [
@@ -35,7 +35,7 @@ const timelineEvents = [
     group: 'Gimnospermas',
     description: 'Surgimento da semente ("nua"), uma estrutura protetora e nutritiva para o embrião, liberando a dependência da água para fecundação.',
     era: '~360 milhões de anos atrás (Devoniano)',
-    icon: Seedling,
+    icon: Sprout, // Replaced Seedling with Sprout
     color: 'text-amber-700 dark:text-amber-600', // Marrom Tronco reference
   },
   {
