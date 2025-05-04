@@ -33,6 +33,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     const [isDragging, setIsDragging] = useState(false);
     const [startX, setStartX] = useState(0);
     const [scrollLeftStart, setScrollLeftStart] = useState(0);
+    const [hasDragged, setHasDragged] = useState(false); // Track if a drag occurred since last mousedown
 
     // Initialize or update refs array when steps change
     useEffect(() => {
@@ -41,11 +42,18 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
 
     // Scroll to the clicked step
     const handleStepClick = (index: number) => {
+        // Prevent click action if a drag just ended
+        if (hasDragged) {
+            // console.log("Ignoring click after drag");
+            return;
+        }
+        // console.log("Handling step click:", index);
         const stepElement = stepRefs.current[index];
         const container = scrollContainerRef.current;
-        if (stepElement && container && !isDragging) { // Prevent scroll if dragging just ended
+        if (stepElement && container) {
             const containerRect = container.getBoundingClientRect();
             const stepRect = stepElement.getBoundingClientRect();
+            // Calculate scroll position to center the clicked element
             const scrollLeft = stepElement.offsetLeft - container.offsetLeft + (stepRect.width / 2) - (containerRect.width / 2);
 
             container.scrollTo({
@@ -53,7 +61,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                 behavior: 'smooth',
             });
             // Directly set visible step for immediate visual feedback
-            setVisibleStep(index);
+             setVisibleStep(index);
         }
     };
 
@@ -73,22 +81,18 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                     }
                 });
 
-                if (mostVisibleEntry && maxRatio > 0.2) { // Require at least 20% visibility
+                 // Update visible step if a valid entry is found and visibility is significant
+                 if (mostVisibleEntry && maxRatio > 0.4) { // Require 40% visibility threshold
                      const stepIndex = parseInt(mostVisibleEntry.target.getAttribute('data-step-index') || '0', 10);
-                     setVisibleStep(prev => {
-                          // Update only if index changes to prevent unnecessary re-renders
-                          if (prev !== stepIndex) {
-                               // console.log("Observer visible:", stepIndex);
-                          }
-                          return stepIndex;
-                     });
-                }
+                     setVisibleStep(prev => prev !== stepIndex ? stepIndex : prev);
+                 }
             },
             {
-                threshold: [0.2, 0.5, 0.8], // Check visibility at multiple points
-                root: scrollContainerRef.current,
-                 // Slightly wider margin to catch elements earlier/later near the edges
-                rootMargin: "0px -25% 0px -25%"
+                 // Increased threshold array for more granular visibility checks
+                 threshold: [0.4, 0.6, 0.8, 1.0],
+                 root: scrollContainerRef.current,
+                 // Reduced rootMargin slightly to ensure focus is more central
+                 rootMargin: "0px -30% 0px -30%"
             }
         );
 
@@ -107,19 +111,24 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     // --- Dragging Logic ---
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!scrollContainerRef.current) return;
+        // e.preventDefault(); // Prevent default drag behavior ONLY if needed, might interfere with selection
         setIsDragging(true);
+        setHasDragged(false); // Reset drag tracker on new mousedown
         setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
         setScrollLeftStart(scrollContainerRef.current.scrollLeft);
         scrollContainerRef.current.style.cursor = 'grabbing';
         scrollContainerRef.current.style.userSelect = 'none'; // Prevent text selection
+        // console.log("Mouse Down");
     };
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!isDragging || !scrollContainerRef.current) return;
-        e.preventDefault();
+        e.preventDefault(); // Prevent default during move to avoid text selection etc.
+        setHasDragged(true); // Mark that a drag is happening
         const x = e.pageX - scrollContainerRef.current.offsetLeft;
         const walk = (x - startX) * 1.5; // Adjust multiplier for scroll speed
         scrollContainerRef.current.scrollLeft = scrollLeftStart - walk;
+        // console.log("Mouse Move, scrollLeft:", scrollContainerRef.current.scrollLeft);
     };
 
     const handleMouseUpOrLeave = () => {
@@ -128,8 +137,9 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
              setIsDragging(false);
              scrollContainerRef.current.style.cursor = 'grab';
              scrollContainerRef.current.style.userSelect = ''; // Re-enable text selection
-             // Slight delay to prevent immediate click after drag ends
-             setTimeout(() => {}, 50);
+             // console.log("Mouse Up/Leave");
+             // Reset hasDragged slightly later to ensure click event checks the correct value
+             setTimeout(() => setHasDragged(false), 50);
          }
     };
     // --- End Dragging Logic ---
@@ -137,17 +147,14 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     return (
         <div
             ref={scrollContainerRef}
-            className="w-full overflow-x-auto pb-4 scroll-smooth cursor-grab" // Added cursor-grab
-            style={{
-                scrollbarWidth: 'thin',
-                scrollbarColor: 'hsl(var(--muted-foreground)/0.4) transparent', // Use transparent track
-            }}
+            className="w-full overflow-x-auto pb-4 scroll-smooth cursor-grab thin-scrollbar" // Use thin-scrollbar class from globals.css
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUpOrLeave}
             onMouseLeave={handleMouseUpOrLeave} // Stop dragging if mouse leaves container
         >
-            <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8 select-none"> {/* Disable text selection during drag */}
+             {/* Inner container prevents text selection issues, applies padding */}
+             <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8 select-none">
                 {steps.map((step, index) => (
                     <React.Fragment key={`${groupId}-${step.stepNumber}`}>
                         <div
@@ -155,24 +162,20 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                             id={`step-${groupId}-${index}`}
                             className={cn(
                                 `life-cycle-step-${groupId}`,
-                                // Consistent sizing and padding
                                 "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
-                                // Clearer active state with scale and border emphasis
+                                // Active state: Slightly larger scale, full opacity, strong border
                                 index === visibleStep
                                     ? 'scale-105 opacity-100 shadow-lg border-primary/90'
-                                    : 'scale-95 opacity-70 border-border/50 hover:opacity-90 hover:shadow-md hover:border-primary/30',
+                                    // Inactive state: Slightly smaller scale, reduced opacity, subtle border, full opacity on hover
+                                    : 'scale-98 opacity-85 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40',
                                 // Change cursor only on non-active steps to indicate clickability
                                 index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
-                                isDragging && 'pointer-events-none' // Prevent clicks while dragging
+                                // Prevent pointer events during drag to avoid issues
+                                // isDragging && 'pointer-events-none' // Re-evaluate if needed, might block observer
                             )}
                             data-step-index={index}
-                             // Use onMouseDown on step itself to prevent drag initiation, but allow click propagation
-                             // Use onClick directly
-                             onClick={(e) => {
-                                // Prevent click if a drag was just completed
-                                // A small timeout might be needed if clicks still register after drag
-                                if (!isDragging) handleStepClick(index);
-                             }}
+                             // Use onClick for click handling
+                             onClick={() => handleStepClick(index)}
                         >
                             <step.icon className={cn(
                                 "w-8 h-8 mb-2.5 transition-colors duration-300",
@@ -184,18 +187,16 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                             )}>{step.title}</p>
                             <p className={cn(
                                 "text-xs transition-colors duration-300",
-                                index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/70'
+                                index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/80' // Slightly lighter for inactive
                             )}>{step.description}</p>
                         </div>
-                        {/* Arrow animation based on visibility */}
+                        {/* Arrow animation */}
                         {index < steps.length - 1 && (
                             <div className="flex items-center justify-center flex-shrink-0 px-1">
                                 <ArrowRight className={cn(
                                     "w-5 h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out",
-                                     // Arrow highlights if the step it points *from* is active
+                                    // Arrow highlights if the step it points *from* is active
                                     index === visibleStep ? 'opacity-100 scale-110 text-accent animate-subtle-pulse' : 'opacity-40 scale-100',
-                                    // Slightly different style if the step it points *to* is active
-                                    // index + 1 === visibleStep ? 'opacity-70 text-accent/90' : ''
                                 )}
                                 />
                             </div>
