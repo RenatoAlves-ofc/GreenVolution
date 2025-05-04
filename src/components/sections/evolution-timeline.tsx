@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, LandPlot, Network, Package, Flower, Dna } from 'lucide-react'; // Added Dna, replaced ArrowDown
+import { Waves, Scaling, LandPlot, Droplets, GitBranch, Layers, Network, Dna } from 'lucide-react'; // Updated icons
 import { cn } from '@/lib/utils';
 
 // Helper function to format text (bold, italic, underline)
@@ -16,47 +16,63 @@ function formatText(text: string): string {
 }
 
 
-// Define timeline events using the formatText helper and add icons
+// Updated timeline events focusing on early evolution and Briófitas
 const timelineEvents = [
   {
     id: 1,
-    title: 'Origem Aquática',
+    title: 'Vida Aquática Ancestral',
     group: 'Algas Verdes',
-    description: `Ancestrais aquáticas ${formatText('* (algas verdes)*')} das plantas terrestres, vivendo em ${formatText('**água doce**')}.`,
+    description: `Pequenas algas verdes viviam exclusivamente na água, sem tecidos especializados.`,
     icon: Waves,
     color: 'text-cyan-600',
   },
   {
     id: 2,
-    title: 'Colonização Terrestre',
-    group: 'Briófitas',
-    description: `Primeiras plantas a habitar o ambiente terrestre firme (${formatText('**briófitas**')}). Ainda dependentes de ${formatText('__água__')} para reprodução.`,
-    icon: LandPlot,
-    color: 'text-green-600',
+    title: 'Pressão Seletiva: Ambiente Terrestre',
+    group: 'Transição',
+    description: `Mudanças ambientais e competição estimularam a migração para o ambiente terrestre.`,
+    icon: Scaling, // Icon representing pressure/balance/change
+    color: 'text-orange-600',
   },
   {
     id: 3,
-    title: 'Surgimento Vascular',
-    group: 'Pteridófitas',
-    description: `Desenvolvimento de ${formatText('**tecidos condutores')} (xilema e floema) nas ${formatText('*pteridófitas*')}, permitindo ${formatText('__maior porte__')}.`,
-    icon: Network, // Changed from Trees to Network
-    color: 'text-emerald-600',
+    title: 'Aparecimento das Briófitas',
+    group: 'Briófitas',
+    description: `Primeiras plantas terrestres – sem vasos condutores, mas com estruturas adaptadas à vida fora d'água.`,
+    icon: LandPlot, // Icon representing land colonization
+    color: 'text-green-600',
   },
   {
     id: 4,
-    title: 'Evolução da Semente',
-    group: 'Gimnospermas',
-    description: `Surgimento da ${formatText('**semente "nua"**')} nas ${formatText('*gimnospermas*')}, protegendo o embrião e ${formatText('__independência da água__')} para fecundação.`,
-    icon: Package, // Changed from Seedling to Package
-    color: 'text-amber-700',
+    title: 'Alta Dependência da Água',
+    group: 'Briófitas - Reprodução',
+    description: `Mesmo terrestres, ainda precisam de água para reprodução (gametas masculinos flagelados).`,
+    icon: Droplets, // Icon representing water dependence
+    color: 'text-blue-500',
   },
   {
     id: 5,
-    title: 'Flores e Frutos',
-    group: 'Angiospermas',
-    description: `Desenvolvimento de ${formatText('**flores')} (atração de polinizadores) e ${formatText('**frutos')} (proteção/dispersão) nas ${formatText('*angiospermas*')}, levando à ${formatText('__grande diversificação__')}.`,
-    icon: Flower,
-    color: 'text-pink-600',
+    title: 'Diversificação dos Grupos',
+    group: 'Briófitas - Evolução',
+    description: `Evolução de diferentes linhagens: musgos, hepáticas e antóceros.`,
+    icon: GitBranch, // Icon representing diversification
+    color: 'text-purple-600',
+  },
+   {
+    id: 6,
+    title: 'Papel Ecológico e Solo',
+    group: 'Briófitas - Ecologia',
+    description: `Ajudaram a formar os primeiros solos e a reter umidade — preparando terreno para outras plantas.`,
+    icon: Layers, // Icon representing soil layers/formation
+    color: 'text-yellow-700', // Brown/Yellow for soil
+  },
+   {
+    id: 7,
+    title: 'Surgimento das Pteridófitas',
+    group: 'Pteridófitas',
+    description: `Com tecidos vasculares, as próximas plantas evolutivamente superam as limitações das briófitas.`,
+    icon: Network, // Icon representing vascular network
+    color: 'text-emerald-600',
   },
 ];
 
@@ -119,34 +135,37 @@ export function EvolutionTimeline() {
                         // Staggered animation based on visibility
                         isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
                          // Alternating alignment for md+ screens
-                         // If isLeft, default flex-row is used. If !isLeft, apply flex-row-reverse.
-                         isLeft ? "md:flex-row" : "md:flex-row-reverse", // Apply row-reverse for odd indices (right side)
-                         // Mobile: always vertical column
-                         "flex-col md:flex-row"
+                         // Default is flex-col, md+: becomes flex-row or flex-row-reverse
+                         "flex-col", // Mobile first: always column
+                         isLeft ? "md:flex-row" : "md:flex-row-reverse" // Desktop: Apply row or row-reverse
                       )}
                       style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
                     >
                         {/* Card Container */}
                         <div className={cn(
                             "w-full md:w-1/2",
-                             isLeft ? "md:pr-8" : "md:pl-8", // Padding to separate from center line
-                             !isLeft && "md:text-right" // Align text to right for right-side cards
+                             isLeft ? "md:pr-8" : "md:pl-8", // Padding to separate from center line on desktop
+                             // Text alignment for the card content on desktop
+                             "text-center md:text-left", // Default center (mobile), left for left cards on desktop
+                             !isLeft && "md:text-right" // Right align text for right-side cards on desktop
                          )}>
                             <Card className={cn(
-                               "shadow-md hover:shadow-lg border group", // Removed specific color border here
+                               "shadow-md hover:shadow-lg border group inline-block w-full", // Ensure card takes width
                                `border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-[1.02]`, // General hover effect
                             )}>
                                 <CardHeader className={cn(
-                                    "pb-3 pt-4 flex-row items-center gap-3",
-                                     !isLeft && "md:flex-row-reverse" // Reverse icon/title order on the right side
+                                    "pb-3 pt-4 flex-col items-center gap-2", // Default column center align
+                                     // Desktop alignment: row, potentially reversed
+                                    "md:flex-row",
+                                     !isLeft && "md:flex-row-reverse" // Reverse icon/title order on the right side on desktop
                                     )}>
                                     <div className={cn("p-2 rounded-full bg-muted inline-block", event.color)}>
                                         <event.icon className="w-6 h-6" />
                                     </div>
                                     {/* Adjust text alignment within the header text div */}
                                     <div className={cn(
-                                        "flex-grow",
-                                         // Text alignment is handled by the parent container's md:text-right
+                                        "flex-grow text-center", // Default center align text
+                                        isLeft ? "md:text-left" : "md:text-right" // Align text left/right on desktop
                                         )}>
                                         <CardTitle as="h4" className="text-lg font-semibold">{event.title}</CardTitle>
                                         <CardDescription className="text-sm italic">{event.group}</CardDescription>
@@ -161,10 +180,15 @@ export function EvolutionTimeline() {
 
                          {/* Central Icon/Dot on the line (visible on md+) */}
                         <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block z-10" aria-hidden="true"></div>
-                        {/* Vertical line for mobile */}
-                        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-border/30 md:hidden" aria-hidden="true"></div>
-                         {/* Connector point for mobile */}
+
+                         {/* Vertical line elements for mobile */}
+                         {/* Connector line segment above the dot (for all but the first item) */}
+                         {index > 0 && <div className="absolute left-1/2 -translate-x-1/2 h-6 w-0.5 bg-border/30 top-[-1.5rem] md:hidden" aria-hidden="true"></div>}
+                         {/* Dot on the line for mobile */}
                          <div className="absolute left-1/2 top-0 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background md:hidden" aria-hidden="true"></div>
+                         {/* Connector line segment below the dot (for all but the last item) */}
+                          {index < timelineEvents.length - 1 && <div className="absolute left-1/2 -translate-x-1/2 h-6 w-0.5 bg-border/30 top-[0.75rem] md:hidden" aria-hidden="true"></div>}
+
                           {/* Space element for mobile layout */}
                           <div className="h-8 md:hidden"></div>
 
@@ -177,3 +201,5 @@ export function EvolutionTimeline() {
     </section>
   );
 }
+
+    
