@@ -3,15 +3,8 @@
 
 import * as React from 'react';
 import Link from 'next/link';
-import { useTheme } from 'next-themes';
 import { Button } from '@/components/ui/button';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { Moon, Sun, Menu, Leaf } from 'lucide-react';
+import { Menu, Leaf } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
 
@@ -105,12 +98,12 @@ export function MainNavbar() {
               {item.label}
             </Link>
           ))}
-          <ThemeToggle />
+          {/* Removed ThemeToggle from here */}
         </div>
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex items-center">
-           <ThemeToggle />
+           {/* Removed ThemeToggle from here */}
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="ml-2 hover:bg-accent/10 rounded-full transition-colors">
@@ -155,31 +148,6 @@ export function MainNavbar() {
     </nav>
   );
 }
-
-function ThemeToggle() {
-  const { setTheme, theme } = useTheme();
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full hover:bg-accent/10 transition-colors duration-300 focus-visible:ring-1 focus-visible:ring-ring">
-          <Sun className="h-[1.3rem] w-[1.3rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.3rem] w-[1.3rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme('light')} className={cn("cursor-pointer", theme === 'light' && 'font-semibold text-primary bg-muted/50')}>
-          Claro
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')} className={cn("cursor-pointer", theme === 'dark' && 'font-semibold text-primary bg-muted/50')}>
-          Escuro
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  );
-}
-
 
 // Helper function for smooth scrolling with offset - Updated to accept navbarHeight
 export const scrollToSection = (
