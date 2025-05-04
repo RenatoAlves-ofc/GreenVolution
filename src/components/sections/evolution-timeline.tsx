@@ -119,7 +119,7 @@ export function EvolutionTimeline() {
                         // Staggered animation based on visibility
                         isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
                          // Alternating alignment for md+ screens
-                         "md:justify-start", // Base alignment
+                         // If isLeft, default flex-row is used. If !isLeft, apply flex-row-reverse.
                          isLeft ? "md:flex-row" : "md:flex-row-reverse", // Apply row-reverse for odd indices (right side)
                          // Mobile: always vertical column
                          "flex-col md:flex-row"
@@ -129,24 +129,32 @@ export function EvolutionTimeline() {
                         {/* Card Container */}
                         <div className={cn(
                             "w-full md:w-1/2",
-                             isLeft ? "md:pr-8" : "md:pl-8" // Padding to separate from center line
+                             isLeft ? "md:pr-8" : "md:pl-8", // Padding to separate from center line
+                             !isLeft && "md:text-right" // Align text to right for right-side cards
                          )}>
                             <Card className={cn(
                                "shadow-md hover:shadow-lg border group", // Removed specific color border here
                                `border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-[1.02]`, // General hover effect
                             )}>
-                                <CardHeader className="pb-3 pt-4 flex-row items-center gap-3"> {/* Use flex-row for header */}
+                                <CardHeader className={cn(
+                                    "pb-3 pt-4 flex-row items-center gap-3",
+                                     !isLeft && "md:flex-row-reverse" // Reverse icon/title order on the right side
+                                    )}>
                                     <div className={cn("p-2 rounded-full bg-muted inline-block", event.color)}>
                                         <event.icon className="w-6 h-6" />
                                     </div>
-                                    <div className="flex-grow">
+                                    {/* Adjust text alignment within the header text div */}
+                                    <div className={cn(
+                                        "flex-grow",
+                                         // Text alignment is handled by the parent container's md:text-right
+                                        )}>
                                         <CardTitle as="h4" className="text-lg font-semibold">{event.title}</CardTitle>
                                         <CardDescription className="text-sm italic">{event.group}</CardDescription>
                                     </div>
                                 </CardHeader>
                                 <CardContent className="pt-0">
                                     {/* Use dangerouslySetInnerHTML to render formatted text */}
-                                    <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: event.description }}/>
+                                    <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/>
                                 </CardContent>
                             </Card>
                         </div>
@@ -169,4 +177,3 @@ export function EvolutionTimeline() {
     </section>
   );
 }
-

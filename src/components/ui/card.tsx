@@ -32,7 +32,7 @@ CardHeader.displayName = "CardHeader"
 const CardTitle = React.forwardRef<
   HTMLHeadingElement, // Changed to HTMLHeadingElement
   React.HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }
->(({ className, as: Tag = 'h4', ...props }, ref) => ( // Default to h4
+>(({ className, as: Tag = 'h3', ...props }, ref) => ( // Default to h3
   <Tag // Use the specified or default tag
     ref={ref}
     className={cn(
