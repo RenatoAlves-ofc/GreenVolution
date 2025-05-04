@@ -10,17 +10,15 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 export function Footer() {
-  const [currentUrl, setCurrentUrl] = useState('');
+  // Set the URL directly to the hardcoded link
+  const [currentUrl, setCurrentUrl] = useState('https://9000-idx-studio-1746356218109.cluster-vpxjqdstfzgs6qeiaf7rdlsqrc.cloudworkstations.dev');
   const [copied, setCopied] = useState(false);
   const [isQrVisible, setIsQrVisible] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
   const { toast } = useToast();
   const currentYear = new Date().getFullYear();
 
-  useEffect(() => {
-    // Ensure this runs only on the client
-    setCurrentUrl(window.location.href);
-  }, []);
+  // Removed useEffect hook that used window.location.href
 
   const handleCopyLink = async () => {
     if (!currentUrl) return;
