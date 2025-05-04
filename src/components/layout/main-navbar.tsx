@@ -1,11 +1,10 @@
-
 'use client';
 
 import * as React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Menu, Leaf, Sun, Moon } from 'lucide-react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Menu, Leaf, Sun, Moon, XCircle } from 'lucide-react'; // Added XCircle
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from '@/components/ui/sheet'; // Added SheetClose
 import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 
@@ -46,16 +45,21 @@ function ThemeToggleButton() {
       size="icon"
       onClick={toggleTheme}
       className={cn(
-          "rounded-full h-8 w-8 sm:h-9 sm:w-9", // Consistent size
+          "rounded-full h-8 w-8 sm:h-9 sm:w-9 relative overflow-hidden", // Consistent size, relative positioning for absolute icons
           "hover:bg-accent/10 transition-colors duration-200" // Hover effect
       )}
       aria-label={`Mudar para tema ${theme === 'light' ? 'escuro' : 'claro'}`}
     >
-      {theme === 'light' ? (
-        <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-primary transition-transform duration-300 rotate-0 scale-100" />
-      ) : (
-        <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-primary transition-transform duration-300 rotate-0 scale-100" />
-      )}
+      {/* Animated Sun Icon */}
+       <Sun className={cn(
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute
+          theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0' // Animate in/out
+       )}/>
+       {/* Animated Moon Icon */}
+       <Moon className={cn(
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute
+          theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0' // Animate in/out
+        )}/>
       <span className="sr-only">Toggle theme</span>
     </Button>
   );
@@ -153,17 +157,24 @@ export function MainNavbar() {
            <ThemeToggleButton />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="ml-2 hover:bg-accent/10 rounded-full transition-colors">
-                <Menu className="h-6 w-6" />
+              <Button variant="ghost" size="icon" className="ml-2 hover:bg-accent/10 rounded-full transition-colors h-8 w-8 sm:h-9 sm:w-9"> {/* Responsive size */}
+                <Menu className="h-5 w-5 sm:h-6 sm:w-6" /> {/* Responsive icon size */}
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[80vw] max-w-[320px] bg-background p-0 flex flex-col"> {/* Adjusted width and max-width */}
-               <div className="p-4 sm:p-6 border-b"> {/* Responsive padding */}
+               <div className="p-4 sm:p-6 border-b flex justify-between items-center"> {/* Responsive padding, flex layout */}
                   <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary" onClick={() => setIsSheetOpen(false)}>
                      <Leaf className="h-6 w-6 text-primary" />
                      <span className="font-display tracking-tight">GreenVolution.bio</span>
                   </Link>
+                  {/* Explicit Close Button */}
+                  <SheetClose asChild>
+                    <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
+                      <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
+                      <span className="sr-only">Fechar</span>
+                    </Button>
+                  </SheetClose>
                </div>
               <nav className="flex-grow space-y-1.5 sm:space-y-2 p-3 sm:p-4"> {/* Responsive spacing and padding */}
                 {navItems.map((item) => (
