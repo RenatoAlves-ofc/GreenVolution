@@ -36,7 +36,34 @@ export function EducationalChatbot() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null); // Ref for the viewport
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = React.useRef<HTMLDivElement>(null);
 
+
+  useEffect(() => {
+      const observer = new IntersectionObserver(
+          (entries) => {
+              entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                      setIsVisible(true);
+                      observer.unobserve(entry.target);
+                  }
+              });
+          },
+          { threshold: 0.1 } // Trigger when 10% is visible
+      );
+
+      const currentRef = sectionRef.current;
+      if (currentRef) {
+          observer.observe(currentRef);
+      }
+
+      return () => {
+          if (currentRef) {
+              observer.unobserve(currentRef);
+          }
+      };
+  }, []);
 
   // Scroll to bottom when messages change or chat opens/loads
   useEffect(() => {
@@ -101,7 +128,15 @@ export function EducationalChatbot() {
   }
 
   return (
-    <section id="chatbot" className="py-16 md:py-24 bg-background relative">
+    <section
+       id="chatbot"
+       ref={sectionRef}
+       className={cn(
+           "py-16 md:py-24 bg-background relative transition-opacity duration-1000 ease-out",
+           isVisible ? "opacity-100" : "opacity-0"
+       )}
+       style={{ transitionDelay: isVisible ? '900ms' : '0ms' }} // Adjust delay as needed
+    >
         {/* Chat Toggle Button */}
         <Button
             variant="default"
@@ -138,7 +173,7 @@ export function EducationalChatbot() {
 
             {/* Chat Content & Messages - Scrollable */}
             <CardContent className="p-0 flex-grow overflow-hidden"> {/* Allow content to grow and hide overflow */}
-              <ScrollArea className="h-full" viewportRef={viewportRef}> {/* ScrollArea takes full height of parent */}
+              <ScrollArea className="h-full" viewportRef={viewportRef}> {/* Pass viewportRef here */}
                 <div className="space-y-4 px-4 py-4"> {/* Padding inside the scrollable area */}
                   {/* Initial Bot Message */}
                   {messages.length === 0 && (
@@ -178,7 +213,7 @@ export function EducationalChatbot() {
                       >
                         {/* Use dangerouslySetInnerHTML for bot messages */}
                         {message.sender === 'bot' ? (
-                            <p className="text-sm" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} />
+                            <div className="text-sm prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} />
                         ) : (
                             <p className="text-sm">{message.text}</p> // User messages as plain text
                         )}
@@ -227,7 +262,7 @@ export function EducationalChatbot() {
        </div>
 
         {/* Section Content (Visible when chat is closed/background) */}
-         <div className="container px-4 md:px-6 text-center animate-fade-in" style={{animationDelay: '400ms'}}> {/* Delayed fade-in for main content */}
+         <div className="container px-4 md:px-6 text-center">
              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary mb-4">
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>
              </h2>

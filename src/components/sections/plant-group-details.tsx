@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -24,6 +25,7 @@ function formatText(text: string): string {
 // Component for the Life Cycle Timeline
 function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
     const [visibleStep, setVisibleStep] = useState(0);
+    const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
     React.useEffect(() => {
         const observer = new IntersectionObserver(
@@ -31,7 +33,19 @@ function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         const stepIndex = parseInt(entry.target.getAttribute('data-step-index') || '0', 10);
-                        setTimeout(() => setVisibleStep(stepIndex), 50); // Shorter delay
+                        setVisibleStep(stepIndex);
+                        // Scroll the corresponding step into view if needed
+                        const targetElement = entry.target as HTMLElement;
+                        if (scrollContainerRef.current && targetElement) {
+                           const container = scrollContainerRef.current;
+                           const containerRect = container.getBoundingClientRect();
+                           const targetRect = targetElement.getBoundingClientRect();
+
+                           // Calculate scroll position to center the target element
+                           const scrollLeft = targetElement.offsetLeft - container.offsetLeft + (targetRect.width / 2) - (containerRect.width / 2);
+
+                           container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+                        }
                     }
                 });
             },
@@ -48,12 +62,16 @@ function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
     }, [steps]);
 
     return (
-      <div className="w-full overflow-x-auto pb-4 scroll-smooth" // Added scroll-smooth
-           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)) hsl(var(--muted))' }}>
+      <div
+           ref={scrollContainerRef}
+           className="w-full overflow-x-auto pb-4 scroll-smooth" // Added scroll-smooth
+           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.3) hsl(var(--muted))' }} // Adjusted scrollbar color visibility
+        >
          <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-1"> {/* Ensure min-width for scrolling */}
             {steps.map((step, index) => (
             <React.Fragment key={step.stepNumber}>
                 <div
+                  id={`step-${group.id}-${index}`} // Add unique ID for potential scrolling targets
                   className={cn(
                     "life-cycle-step flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[160px] transition-all duration-300 ease-in-out transform flex-shrink-0", // Added flex-shrink-0
                     index === visibleStep ? 'scale-105 opacity-100 shadow-md border-primary/70' : 'scale-95 opacity-70 border-border/50'
@@ -68,8 +86,10 @@ function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
                    <div className="flex items-center justify-center flex-shrink-0"> {/* Wrapper for arrow */}
                       <ArrowRight className={cn(
                          "w-5 h-5 text-accent/80 shrink-0 transition-opacity duration-300 ease-in-out",
-                          index < visibleStep ? 'opacity-100' : 'opacity-40'
-                        )}/>
+                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-40' // Added pulse animation to active arrows
+                        )}
+                        style={{ animationDuration: '1.5s' }}
+                      />
                    </div>
                 )}
             </React.Fragment>
@@ -129,7 +149,12 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
 
   const currentQuestion = group.details.quiz[currentQuestionIndex];
-  const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
+  const isCorrect = selectedAnswer === currentQuestion?.correctAnswer; // Add safe navigation
+
+   if (!group || !group.details || !currentQuestion) {
+     // Handle loading state or error if group/details/question is not available yet
+     return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8 text-primary" /></div>;
+   }
 
   return (
     <div className="space-y-6 p-1 md:p-2">
@@ -147,7 +172,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Introduction */}
         <TabsContent value="introducao">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle> {/* Changed Icon */}
                 <CardDescription><i className="text-muted-foreground">{group.scientificName}</i></CardDescription>
@@ -162,7 +187,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Reproduction & Life Cycle */}
         <TabsContent value="reproducao">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
                 <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}.</CardDescription>
@@ -183,7 +208,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Morphology */}
         <TabsContent value="morfologia">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
             <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
             </CardHeader>
@@ -197,7 +222,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Ecology */}
         <TabsContent value="ecologia">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
              </CardHeader>
@@ -220,7 +245,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
          {/* Importance */}
         <TabsContent value="importancia">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                  <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
              </CardHeader>
@@ -234,7 +259,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Curiosities */}
         <TabsContent value="curiosidades">
-          <Card className="border-primary/30 bg-card">
+          <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                  <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
              </CardHeader>
@@ -250,7 +275,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
         {/* Quiz */}
         <TabsContent value="quiz">
-          <Card className="border-accent/50 bg-card">
+          <Card className="border-accent/50 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
                 <CardDescription>Teste seus conhecimentos sobre <strong className="font-semibold">{group.commonName}</strong>!</CardDescription>
