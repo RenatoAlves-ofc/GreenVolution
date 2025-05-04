@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -67,7 +68,12 @@ export function Header() {
       <div className="absolute inset-0 opacity-[3%] dark:opacity-[2%] bg-[url('/images/leaf-pattern.svg')] bg-repeat mix-blend-overlay"></div>
 
       <div className="z-10 space-y-8 max-w-4xl"> {/* Increased max-width and spacing */}
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display leading-tight md:leading-tight text-primary dark:text-primary-foreground animate-fade-in" style={{ animationDelay: '50ms' }}> {/* Slightly faster initial delay */}
+        <h1
+          className={cn(
+              "text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display leading-tight md:leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode color to foreground
+          )}
+          style={{ animationDelay: '50ms' }} // Slightly faster initial delay
+        >
           Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
