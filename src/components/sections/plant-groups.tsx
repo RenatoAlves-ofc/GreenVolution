@@ -126,11 +126,11 @@ export function PlantGroups() {
             <Card
               key={group.id}
               className={cn(
-                  "flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/60 hover:-translate-y-1.5 group bg-card",
+                  "flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/60 hover:-translate-y-1.5 group bg-card hover:scale-[1.02]", // Added hover:scale
                   // Apply staggered fade-in to cards once section is visible
                   isVisible ? "animate-fade-in" : "opacity-0"
               )}
-              style={{ animationDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger card animation
+              style={{ animationDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
             >
               <CardHeader className="pb-4 pt-5"> {/* Adjusted padding */}
                 <CardTitle className="text-2xl font-bold text-primary">{group.commonName}</CardTitle>
@@ -198,7 +198,7 @@ export function PlantGroups() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-sm text-muted-foreground mt-12 max-w-3xl mx-auto"> {/* Increased margin-top */}
+         <p className="text-center text-sm text-muted-foreground mt-12 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: `${150 + plantGroupsData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in */}
              Cada grupo apresenta uma vasta <i className="text-foreground/90">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
          </p>
       </div>

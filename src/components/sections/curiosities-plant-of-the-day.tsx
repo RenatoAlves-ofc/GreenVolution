@@ -219,13 +219,15 @@ export function CuriositiesPlantOfTheDay() {
 
 
     useEffect(() => {
-        const randomPlantIndex = Math.floor(Math.random() * plantOfTheDayData.length);
-        setCurrentPlantIndex(randomPlantIndex);
-        setCurrentPlant(plantOfTheDayData[randomPlantIndex]);
+        // Select a random plant on initial client load to avoid hydration mismatch
+        const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
+        setCurrentPlantIndex(randomIndex);
+        setCurrentPlant(plantOfTheDayData[randomIndex]);
         refreshCuriosities(); // Initial shuffle
     }, []);
 
     useEffect(() => {
+        // Update currentPlant when index changes (useful if we add next/prev plant functionality later)
         setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
     }, [currentPlantIndex]);
 
@@ -242,22 +244,22 @@ export function CuriositiesPlantOfTheDay() {
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
            {/* Simplified Heading */}
-           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3 animate-fade-in" />
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '100ms' }}>
+           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3 animate-fade-in" style={{ animationDelay: '50ms' }}/>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}>
             <span className="underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '200ms' }}>
+          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}>
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-16 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' }}>
+        <div className={cn("mb-16 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '350ms' : '0ms' }}> {/* Adjusted delay */}
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
              <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
-            <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
+            <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]"> {/* Added hover scale */}
               <div className="p-6 md:p-8"> {/* Increased padding */}
                 <CardTitle className="text-xl md:text-2xl font-bold mb-1.5 text-primary">{currentPlant.name}</CardTitle>
                 <CardDescription className="text-sm italic text-muted-foreground mb-4">{currentPlant.scientificName}</CardDescription>
@@ -281,7 +283,7 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Curiosities Grid */}
-        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '500ms' : '0ms' }}>
+        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '550ms' : '0ms' }}> {/* Adjusted delay */}
           <div className="flex items-center justify-center gap-3 mb-8">
             <h3 className="text-2xl font-semibold tracking-tight text-center">
               <strong className="font-semibold text-primary">Fatos Curiosos</strong>
@@ -294,15 +296,15 @@ export function CuriositiesPlantOfTheDay() {
             {visibleCuriosities.length > 0 ? (
                 visibleCuriosities.map((curiosity, index) => (
                 <Card key={`${curiosity.title}-${index}`} className={cn(
-                    "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card", // Ensure bg-card
+                    "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card hover:scale-[1.03]", // Added hover scale
                      // Apply staggered fade-in to curiosity cards once section is visible
                     isVisible ? "animate-fade-in" : "opacity-0"
                    )}
-                   style={{ animationDelay: isVisible ? `${500 + index * 100}ms` : '0ms' }} // Stagger animation delay relative to section
+                   style={{ animationDelay: isVisible ? `${600 + index * 120}ms` : '0ms' }} // Adjusted stagger animation delay
                 >
                     <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3"> {/* Increased gap */}
                       <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
-                      <CardTitle as="h4" className="text-base font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle> {/* Use h5 */}
+                      <CardTitle as="h4" className="text-base font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle> {/* Use h4 */}
                     </CardHeader>
                     <CardContent className="flex-grow pt-0"> {/* Remove top padding */}
                       {/* Use prose for better text formatting */}

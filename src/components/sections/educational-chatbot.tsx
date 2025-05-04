@@ -106,7 +106,7 @@ export function EducationalChatbot() {
         <Button
             variant="default"
             size="lg"
-            className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg w-16 h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90 transition-transform duration-300 ease-in-out hover:scale-110 active:scale-100"
+            className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg w-16 h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90 transition-transform duration-300 ease-in-out hover:scale-110 active:scale-100 animate-subtle-pulse" // Added pulse animation
             onClick={toggleChat}
             aria-label={isChatOpen ? "Fechar Chatbot" : "Abrir Chatbot"}
             aria-expanded={isChatOpen}
@@ -156,10 +156,10 @@ export function EducationalChatbot() {
                     <div
                       key={message.id}
                       className={cn(
-                        'flex items-end gap-2.5 animate-fade-in',
+                        'flex items-end gap-2.5 animate-fade-in', // Use standard fade-in
                         message.sender === 'user' ? 'justify-end' : 'justify-start'
                       )}
-                      style={{ animationDuration: '300ms' }}
+                      style={{ animationDuration: '350ms' }} // Slightly longer message fade-in
                     >
                       {/* Bot Avatar */}
                       {message.sender === 'bot' && (
@@ -227,7 +227,7 @@ export function EducationalChatbot() {
        </div>
 
         {/* Section Content (Visible when chat is closed/background) */}
-         <div className="container px-4 md:px-6 text-center">
+         <div className="container px-4 md:px-6 text-center animate-fade-in" style={{animationDelay: '400ms'}}> {/* Delayed fade-in for main content */}
              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary mb-4">
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>
              </h2>
@@ -241,5 +241,3 @@ export function EducationalChatbot() {
     </section>
   );
 }
-
-    

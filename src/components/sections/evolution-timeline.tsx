@@ -131,11 +131,11 @@ export function EvolutionTimeline() {
     <section id="evolution" className="py-16 md:py-24 bg-muted/40" ref={sectionRef}>
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">
-           <Dna className="w-12 h-12 mx-auto text-primary mb-4 animate-fade-in" />
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '100ms' }}>
+           <Dna className="w-12 h-12 mx-auto text-primary mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}>
             A Jornada <span className="underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '200ms' }}>
+          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}>
             Visualize os marcos cruciais que moldaram o reino vegetal, desde as algas ancestrais até a diversidade atual.
           </p>
         </div>
@@ -162,7 +162,7 @@ export function EvolutionTimeline() {
                          "flex-col md:flex-row",
                          isLeft ? "md:justify-start" : "md:justify-end" // Use justify for positioning card container
                       )}
-                      style={{ transitionDelay: isVisible ? `${index * 200}ms` : '0ms' }} // Increased stagger delay
+                      style={{ transitionDelay: isVisible ? `${250 + index * 200}ms` : '0ms' }} // Adjusted stagger delay
                     >
                         {/* Card Container Wrapper - Needed for correct alternating layout */}
                         <div className={cn(
@@ -211,7 +211,7 @@ export function EvolutionTimeline() {
                              isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                              'transition-all duration-500 ease-out'
                             )}
-                            style={{ transitionDelay: isVisible ? `${index * 200 + 100}ms` : '0ms' }} // Delay slightly after card
+                            style={{ transitionDelay: isVisible ? `${250 + index * 200 + 100}ms` : '0ms' }} // Delay slightly after card
                             aria-hidden="true">
                         </div>
 

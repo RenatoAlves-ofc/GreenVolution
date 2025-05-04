@@ -67,11 +67,11 @@ export function Header() {
       <div className="absolute inset-0 opacity-[3%] dark:opacity-[2%] bg-[url('/images/leaf-pattern.svg')] bg-repeat mix-blend-overlay"></div>
 
       <div className="z-10 space-y-8 max-w-4xl"> {/* Increased max-width and spacing */}
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display leading-tight md:leading-tight text-primary dark:text-primary-foreground animate-fade-in"> {/* Slightly larger base size */}
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display leading-tight md:leading-tight text-primary dark:text-primary-foreground animate-fade-in" style={{ animationDelay: '50ms' }}> {/* Slightly faster initial delay */}
           Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
-        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/70 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '150ms' }}> {/* Larger paragraph text */}
+        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/70 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms' }}> {/* Adjusted delay */}
           Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/80">reino Plantae</i>.
         </p>
         <Button
@@ -82,7 +82,7 @@ export function Header() {
             "shadow-lg hover:shadow-md", // Slightly reduce shadow on hover
             "animate-fade-in"
           )}
-           style={{ animationDelay: '300ms' }}
+           style={{ animationDelay: '350ms' }} // Adjusted delay
           onClick={handleExploreClick}
           disabled={isAnimating || pending}
         >

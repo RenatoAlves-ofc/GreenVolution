@@ -72,6 +72,13 @@ export default {
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)'
       },
+      transitionDuration: { // Add transition durations
+        '250': '250ms',
+        '300': '300ms',
+        '500': '500ms',
+        '700': '700ms',
+        '1000': '1000ms',
+      },
       keyframes: {
         'accordion-down': {
           from: {
@@ -100,27 +107,25 @@ export default {
             animationTimingFunction: 'cubic-bezier(0,0,0.2,1)',
           },
         },
-        // Fade-in animation keyframes
+        // Fade-in animation keyframes - refined
         'fade-in': {
-          from: { opacity: '0', transform: 'translateY(5px)' },
+          from: { opacity: '0', transform: 'translateY(10px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        // Pulse animation
-        'pulse': {
-           '0%, 100%': { opacity: '1' },
-           '50%': { opacity: '.5' },
+        // Subtle pulse animation
+        'subtle-pulse': {
+          '0%, 100%': { transform: 'scale(1)' },
+          '50%': { transform: 'scale(1.02)' },
         },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'bounce': 'bounce 1s infinite', // Add bounce animation utility
-        'fade-in': 'fade-in 0.5s ease-out forwards', // Add fade-in utility
-        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite', // Add pulse utility
+        'fade-in': 'fade-in 0.7s ease-out forwards', // Use refined fade-in
+        'subtle-pulse': 'subtle-pulse 2.5s ease-in-out infinite', // Use subtle pulse
       }
     }
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
-
-    

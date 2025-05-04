@@ -182,7 +182,7 @@ body {
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(8px); /* Slightly more pronounced entry */
+    transform: translateY(10px); /* Slightly more pronounced entry */
   }
   to {
     opacity: 1;
@@ -190,11 +190,21 @@ body {
   }
 }
 
+/* Add a subtle pulse animation */
+@keyframes subtle-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
 .animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards; /* Slightly longer duration */
+  animation: fade-in 0.7s ease-out forwards; /* Slightly longer, smoother easing */
+}
+
+.animate-subtle-pulse {
+   animation: subtle-pulse 2.5s ease-in-out infinite;
 }
 
 /* Smooth transition for general elements */
 button, a, input, select, textarea, .transition-smooth {
-  @apply transition-all duration-200 ease-in-out;
+  @apply transition-all duration-250 ease-in-out; /* Standardized duration */
 }

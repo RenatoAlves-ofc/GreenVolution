@@ -74,11 +74,11 @@ export function InteractiveGames() {
     >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
-           <Gamepad2 className="w-12 h-12 mx-auto text-accent mb-4 animate-fade-in" />
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '100ms' }}>
+           <Gamepad2 className="w-12 h-12 mx-auto text-accent mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}>
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '200ms' }}>
+          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}>
             Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90">desafiadora</i>!
           </p>
         </div>
@@ -89,7 +89,7 @@ export function InteractiveGames() {
               key={index}
               className={cn(
                   "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out group",
-                  "hover:shadow-lg hover:-translate-y-1 hover:border-primary/40 border border-transparent", // Adjusted hover effect
+                  "hover:shadow-lg hover:-translate-y-1 hover:border-primary/40 border border-transparent hover:scale-[1.03]", // Adjusted hover effect
                   // Apply staggered fade-in to game cards once section is visible
                   isVisible ? "animate-fade-in" : "opacity-0"
               )}
@@ -99,11 +99,12 @@ export function InteractiveGames() {
                  <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale */}
                     <game.icon className="w-8 h-8" />
                  </div>
-                <CardTitle as="h4" className="text-xl font-semibold">{game.title}</CardTitle> {/* Use h3 */}
+                <CardTitle as="h4" className="text-xl font-semibold">{game.title}</CardTitle> {/* Use h4 */}
               </CardHeader>
               <CardContent className="flex-grow">
                 {/* Use prose for consistent formatting */}
-                <div className="text-base text-foreground/90 prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/>
+                 {/* Updated to use a div wrapper for dangerouslySetInnerHTML */}
+                 <div className="text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/>
               </CardContent>
 
                {/* Conditional rendering with Dialog */}
@@ -145,7 +146,7 @@ export function InteractiveGames() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-sm text-muted-foreground mt-8"> {/* Increased margin */}
+         <p className="text-center text-sm text-muted-foreground mt-8 animate-fade-in" style={{ animationDelay: `${300 + gamesData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>
