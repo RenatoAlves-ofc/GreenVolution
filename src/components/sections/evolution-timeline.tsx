@@ -1,0 +1,136 @@
+'use client';
+
+import React from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Milestone, Waves, LandPlot, Trees, Seedling, Flower } from 'lucide-react';
+import { Separator } from '@/components/ui/separator';
+
+const timelineEvents = [
+  {
+    title: 'Origem Aquática',
+    group: 'Algas Verdes',
+    description: 'Ancestrais das plantas terrestres, vivendo em ambientes aquáticos. Desenvolveram clorofila a e b.',
+    era: '~1 bilhão de anos atrás',
+    icon: Waves,
+    color: 'text-blue-500 dark:text-blue-400', // Azul Natural reference
+  },
+  {
+    title: 'Colonização Terrestre',
+    group: 'Briófitas',
+    description: 'Primeiras plantas a habitar o ambiente terrestre firme. Pequenas, avasculares e dependentes de água para reprodução.',
+    era: '~470 milhões de anos atrás (Ordoviciano)',
+    icon: LandPlot,
+    color: 'text-green-600 dark:text-green-500', // Verde Folha reference
+  },
+  {
+    title: 'Surgimento Vascular',
+    group: 'Pteridófitas',
+    description: 'Desenvolvimento de tecidos condutores (xilema e floema), permitindo maior porte e eficiência no transporte de água.',
+    era: '~425 milhões de anos atrás (Siluriano)',
+    icon: Trees, // Using Trees, can be adjusted
+    color: 'text-emerald-600 dark:text-emerald-500', // Verde Claro reference
+  },
+  {
+    title: 'Evolução da Semente',
+    group: 'Gimnospermas',
+    description: 'Surgimento da semente ("nua"), uma estrutura protetora e nutritiva para o embrião, liberando a dependência da água para fecundação.',
+    era: '~360 milhões de anos atrás (Devoniano)',
+    icon: Seedling,
+    color: 'text-amber-700 dark:text-amber-600', // Marrom Tronco reference
+  },
+  {
+    title: 'Flores e Frutos',
+    group: 'Angiospermas',
+    description: 'Desenvolvimento de flores (atração de polinizadores) e frutos (proteção e dispersão da semente), levando a uma enorme diversificação.',
+    era: '~140 milhões de anos atrás (Cretáceo)',
+    icon: Flower,
+    color: 'text-pink-500 dark:text-pink-400', // Accent (Terracotta) or other suitable color
+  },
+];
+
+export function EvolutionTimeline() {
+    const [visibleItems, setVisibleItems] = React.useState<number[]>([]);
+
+    React.useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const index = parseInt(entry.target.getAttribute('data-index') || '0', 10);
+                        setVisibleItems((prev) => [...new Set([...prev, index])]); // Add index if intersecting
+                    }
+                     // Optional: remove index when not intersecting for exit animations
+                     // else {
+                     //    const index = parseInt(entry.target.getAttribute('data-index') || '0', 10);
+                     //    setVisibleItems((prev) => prev.filter(i => i !== index));
+                     // }
+                });
+            },
+            { threshold: 0.2 } // Trigger when 20% of the item is visible
+        );
+
+        const items = document.querySelectorAll('.timeline-item');
+        items.forEach((item) => observer.observe(item));
+
+        return () => items.forEach((item) => observer.unobserve(item));
+    }, []);
+
+  return (
+    <section id="evolution" className="py-16 md:py-24 bg-gradient-to-b from-background via-secondary/10 to-background">
+      <div className="container px-4 md:px-6">
+        <div className="max-w-3xl mx-auto text-center mb-12">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
+            A Jornada Evolutiva das Plantas
+          </h2>
+          <p className="mt-4 text-lg text-foreground/80">
+            Uma linha do tempo visual mostrando os marcos cruciais na história das plantas.
+          </p>
+        </div>
+
+        <div className="relative max-w-4xl mx-auto">
+           {/* Central Timeline Line */}
+           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border -translate-x-1/2 hidden md:block"></div>
+
+          {timelineEvents.map((event, index) => (
+            <div
+              key={index}
+              className={`timeline-item mb-8 md:mb-12 flex md:items-center w-full ${ index % 2 === 0 ? 'md:flex-row-reverse' : '' } transition-all duration-700 ease-out ${ visibleItems.includes(index) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              data-index={index}
+            >
+              {/* Connector Dot */}
+               <div className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-0">
+                 <div className="w-5 h-5 rounded-full bg-primary border-4 border-background flex items-center justify-center">
+                    <Milestone className="w-3 h-3 text-primary-foreground"/>
+                 </div>
+              </div>
+
+
+              {/* Content Card */}
+              <Card className={`w-full md:w-[calc(50%-2rem)] shadow-md border border-border/50 ${ index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto' }`}>
+                <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
+                   <div className={`p-2 rounded-full bg-muted ${event.color}`}>
+                      <event.icon className="w-6 h-6 text-primary-foreground dark:text-primary" />
+                   </div>
+                  <div className="flex-1">
+                    <CardTitle className={`text-xl font-semibold ${event.color}`}>{event.title}</CardTitle>
+                    <CardDescription className="text-sm text-muted-foreground">{event.era}</CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent className="pt-2">
+                  <p className="font-medium mb-1 text-primary">{event.group}</p>
+                  <p className="text-sm text-foreground/90">{event.description}</p>
+                </CardContent>
+              </Card>
+
+               {/* Spacer for mobile */}
+               <div className="md:hidden w-full my-4">
+                  <Separator />
+               </div>
+
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
