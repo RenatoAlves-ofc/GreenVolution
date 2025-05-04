@@ -18,7 +18,7 @@ const navItems = [
   { href: '#chatbot', label: 'Chatbot' },
 ];
 
-// Theme Toggle Component (Simplified for Navbar integration)
+// Theme Toggle Button Component (Simplified for Navbar integration)
 function ThemeToggleButton() {
   const [mounted, setMounted] = React.useState(false);
   const { theme, setTheme } = useTheme();
@@ -53,12 +53,12 @@ function ThemeToggleButton() {
     >
       {/* Animated Sun Icon */}
        <Sun className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute, duration 500ms
           theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0' // Animate in/out
        )}/>
        {/* Animated Moon Icon */}
        <Moon className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute, duration 500ms
           theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0' // Animate in/out
         )}/>
       <span className="sr-only">Toggle theme</span>
