@@ -3,8 +3,8 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CheckCircle, XCircle, HelpCircle, Brain, Loader2, Milestone, Recycle, ArrowUp, ArrowDown, Shuffle } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card'; // Added CardFooter
+import { CheckCircle, XCircle, HelpCircle, Brain, Loader2, Milestone, Recycle, ArrowUp, ArrowDown, Shuffle, Workflow } from 'lucide-react'; // Imported Workflow
 import { cn } from '@/lib/utils';
 
 // Define the structure for an evolutionary event
@@ -175,17 +175,14 @@ export function EvolutionCycleGame() {
                   </div>
                 </Card>
               ))}
-              {showFeedback && (
+              {showFeedback && !isCorrectOrder && ( // Show feedback only if incorrect here, correct handled by gameComplete state
                 <div className={cn(
                   "text-sm p-3 rounded border mt-4 text-center animate-fade-in",
-                  isCorrectOrder ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
-                                 : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
+                   "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                 )}>
-                  {isCorrectOrder ? (
-                     <p className="font-medium flex items-center justify-center gap-1"><CheckCircle size={16}/> Parabéns! A ordem está correta!</p>
-                  ) : (
+
                      <p className="font-medium flex items-center justify-center gap-1"><XCircle size={16}/> Ordem incorreta. Tente reorganizar!</p>
-                  )}
+
                 </div>
               )}
             </div>
