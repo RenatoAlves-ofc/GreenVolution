@@ -17,6 +17,17 @@ type Message = {
   sender: 'user' | 'bot';
 };
 
+// Helper function to format bot messages with basic markdown
+const formatBotMessage = (text: string): string => {
+    if (!text) return '';
+    return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>') // Bold
+        .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>') // Italic
+        .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>') // Underline
+        .replace(/\n/g, '<br />'); // Newlines
+};
+
+
 export function EducationalChatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -64,9 +75,8 @@ export function EducationalChatbot() {
     try {
       const input: AskBotInput = { question: text };
       const output: AskBotOutput = await askBot(input);
-      // Format bot response for better readability
-      const formattedAnswer = output.answer.replace(/\\n/g, '\n'); // Replace literal '\n' with actual newlines
-      const botMessage: Message = { id: (Date.now() + 1).toString(), text: formattedAnswer, sender: 'bot' };
+      // Use the raw output text here, formatting happens during render
+      const botMessage: Message = { id: (Date.now() + 1).toString(), text: output.answer, sender: 'bot' };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error('Error calling chatbot:', error);
@@ -169,8 +179,12 @@ export function EducationalChatbot() {
                             : 'bg-muted text-muted-foreground'
                         )}
                       >
-                        {/* Use whitespace-pre-wrap to respect newlines */}
-                        <p className="text-sm whitespace-pre-wrap">{message.text}</p>
+                        {/* Use dangerouslySetInnerHTML for bot messages */}
+                        {message.sender === 'bot' ? (
+                            <p className="text-sm" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} />
+                        ) : (
+                            <p className="text-sm">{message.text}</p> // User messages as plain text
+                        )}
                       </div>
                       {/* User Avatar */}
                       {message.sender === 'user' && (
@@ -229,3 +243,4 @@ export function EducationalChatbot() {
     </section>
   );
 }
+
