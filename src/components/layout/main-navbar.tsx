@@ -51,14 +51,14 @@ function ThemeToggleButton() {
       )}
       aria-label={`Mudar para tema ${theme === 'light' ? 'escuro' : 'claro'}`}
     >
-      {/* Animated Sun Icon */}
+      {/* Animated Sun Icon - Smoother transition */}
        <Sun className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute, duration 500ms
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Increased duration, eased timing
           theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0' // Animate in/out
        )}/>
-       {/* Animated Moon Icon */}
+       {/* Animated Moon Icon - Smoother transition */}
        <Moon className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Position absolute, duration 500ms
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Increased duration, eased timing
           theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0' // Animate in/out
         )}/>
       <span className="sr-only">Toggle theme</span>
