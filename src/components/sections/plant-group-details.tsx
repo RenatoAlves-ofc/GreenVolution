@@ -29,6 +29,11 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     const scrollContainerRef = useRef<HTMLDivElement>(null);
     const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+    // Dragging state
+    const [isDragging, setIsDragging] = useState(false);
+    const [startX, setStartX] = useState(0);
+    const [scrollLeftStart, setScrollLeftStart] = useState(0);
+
     // Initialize or update refs array when steps change
     useEffect(() => {
         stepRefs.current = stepRefs.current.slice(0, steps.length);
@@ -38,48 +43,52 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     const handleStepClick = (index: number) => {
         const stepElement = stepRefs.current[index];
         const container = scrollContainerRef.current;
-        if (stepElement && container) {
+        if (stepElement && container && !isDragging) { // Prevent scroll if dragging just ended
             const containerRect = container.getBoundingClientRect();
             const stepRect = stepElement.getBoundingClientRect();
-
-            // Calculate the scroll position to center the clicked element
             const scrollLeft = stepElement.offsetLeft - container.offsetLeft + (stepRect.width / 2) - (containerRect.width / 2);
 
             container.scrollTo({
                 left: scrollLeft,
                 behavior: 'smooth',
             });
-            setVisibleStep(index); // Update visible step on click
+            // Directly set visible step for immediate visual feedback
+            setVisibleStep(index);
         }
     };
 
 
-    // Intersection Observer for highlighting visible step
+    // Intersection Observer for highlighting visible step during scroll/drag
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
+                let mostVisibleEntry: IntersectionObserverEntry | null = null;
+                let maxRatio = 0;
+
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) { // Require 50% visibility
-                        const stepIndex = parseInt(entry.target.getAttribute('data-step-index') || '0', 10);
-                        // Only update if the step is actually different to avoid unnecessary re-renders
-                        // This prevents the scroll jump issue when clicking
-                        // setVisibleStep(stepIndex);
-                        // Instead, we just set the state visually without triggering scroll
-                        setVisibleStep(prev => {
-                            if (prev !== stepIndex) {
-                                // Optional: If you want a subtle visual indication without scroll jump
-                                // console.log("Visible step changed via observer:", stepIndex);
-                            }
-                            return stepIndex; // Keep internal state updated
-                        });
+                    // Prioritize fully visible or most visible entry near center
+                    if (entry.intersectionRatio > maxRatio) {
+                        maxRatio = entry.intersectionRatio;
+                        mostVisibleEntry = entry;
                     }
                 });
+
+                if (mostVisibleEntry && maxRatio > 0.2) { // Require at least 20% visibility
+                     const stepIndex = parseInt(mostVisibleEntry.target.getAttribute('data-step-index') || '0', 10);
+                     setVisibleStep(prev => {
+                          // Update only if index changes to prevent unnecessary re-renders
+                          if (prev !== stepIndex) {
+                               // console.log("Observer visible:", stepIndex);
+                          }
+                          return stepIndex;
+                     });
+                }
             },
             {
-                threshold: 0.5, // Trigger when 50% of the element is visible
+                threshold: [0.2, 0.5, 0.8], // Check visibility at multiple points
                 root: scrollContainerRef.current,
-                // Adjusted rootMargin to look more towards the center
-                rootMargin: "0px -30% 0px -30%"
+                 // Slightly wider margin to catch elements earlier/later near the edges
+                rootMargin: "0px -25% 0px -25%"
             }
         );
 
@@ -95,54 +104,99 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
         }
     }, [groupId, steps]); // Re-run observer setup if groupId or steps change
 
+    // --- Dragging Logic ---
+    const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!scrollContainerRef.current) return;
+        setIsDragging(true);
+        setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
+        setScrollLeftStart(scrollContainerRef.current.scrollLeft);
+        scrollContainerRef.current.style.cursor = 'grabbing';
+        scrollContainerRef.current.style.userSelect = 'none'; // Prevent text selection
+    };
+
+    const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+        if (!isDragging || !scrollContainerRef.current) return;
+        e.preventDefault();
+        const x = e.pageX - scrollContainerRef.current.offsetLeft;
+        const walk = (x - startX) * 1.5; // Adjust multiplier for scroll speed
+        scrollContainerRef.current.scrollLeft = scrollLeftStart - walk;
+    };
+
+    const handleMouseUpOrLeave = () => {
+         if (!scrollContainerRef.current) return;
+         if (isDragging) {
+             setIsDragging(false);
+             scrollContainerRef.current.style.cursor = 'grab';
+             scrollContainerRef.current.style.userSelect = ''; // Re-enable text selection
+             // Slight delay to prevent immediate click after drag ends
+             setTimeout(() => {}, 50);
+         }
+    };
+    // --- End Dragging Logic ---
+
     return (
         <div
             ref={scrollContainerRef}
-            className="w-full overflow-x-auto pb-4 scroll-smooth cursor-grab active:cursor-grabbing" // Smooth scrolling, grab cursor
-            // Minimalist scrollbar styling using Tailwind plugin (defined in globals.css)
-            // Apply custom scrollbar styles directly if plugin isn't used
-             style={{
-                scrollbarWidth: 'thin', // Firefox
-                scrollbarColor: 'hsl(var(--muted-foreground)/0.4) hsl(var(--background))', // Firefox thumb/track
+            className="w-full overflow-x-auto pb-4 scroll-smooth cursor-grab" // Added cursor-grab
+            style={{
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'hsl(var(--muted-foreground)/0.4) transparent', // Use transparent track
             }}
-            // Webkit scrollbar styles (add these classes or use globals.css)
-            // className="scrollbar-thin scrollbar-thumb-muted-foreground/40 scrollbar-track-transparent"
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUpOrLeave}
+            onMouseLeave={handleMouseUpOrLeave} // Stop dragging if mouse leaves container
         >
-            {/* Increased padding for better spacing at edges */}
-            <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8"> {/* Increased horizontal padding */}
+            <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8 select-none"> {/* Disable text selection during drag */}
                 {steps.map((step, index) => (
                     <React.Fragment key={`${groupId}-${step.stepNumber}`}>
                         <div
-                            ref={el => stepRefs.current[index] = el} // Assign ref to array
-                            id={`step-${groupId}-${index}`} // Use groupId in ID
+                            ref={el => stepRefs.current[index] = el}
+                            id={`step-${groupId}-${index}`}
                             className={cn(
-                                `life-cycle-step-${groupId}`, // Use groupId in class
-                                // Adjusted min-width and padding for better spacing
+                                `life-cycle-step-${groupId}`,
+                                // Consistent sizing and padding
                                 "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
-                                // Hover and active states for click feedback
-                                "hover:shadow-md hover:border-primary/50 active:scale-[0.97] active:shadow-inner cursor-pointer",
-                                // Style based on visibility
+                                // Clearer active state with scale and border emphasis
                                 index === visibleStep
-                                    ? 'scale-100 opacity-100 shadow-md border-primary/70'
-                                    : 'scale-95 opacity-70 border-border/50 hover:opacity-90' // Slightly increased hover opacity for non-active
+                                    ? 'scale-105 opacity-100 shadow-lg border-primary/90'
+                                    : 'scale-95 opacity-70 border-border/50 hover:opacity-90 hover:shadow-md hover:border-primary/30',
+                                // Change cursor only on non-active steps to indicate clickability
+                                index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
+                                isDragging && 'pointer-events-none' // Prevent clicks while dragging
                             )}
                             data-step-index={index}
-                            onClick={() => handleStepClick(index)} // Handle click to scroll
+                             // Use onMouseDown on step itself to prevent drag initiation, but allow click propagation
+                             // Use onClick directly
+                             onClick={(e) => {
+                                // Prevent click if a drag was just completed
+                                // A small timeout might be needed if clicks still register after drag
+                                if (!isDragging) handleStepClick(index);
+                             }}
                         >
-                            <step.icon className={cn("w-8 h-8 mb-2.5", step.color || 'text-primary')} />
-                            {/* Title and description don't use formatText as they are simple strings currently */}
-                            <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p>
-                            <p className="text-xs text-muted-foreground">{step.description}</p>
+                            <step.icon className={cn(
+                                "w-8 h-8 mb-2.5 transition-colors duration-300",
+                                index === visibleStep ? step.color || 'text-primary' : 'text-muted-foreground'
+                            )} />
+                            <p className={cn(
+                                "text-sm font-semibold mb-1.5 flex-grow transition-colors duration-300",
+                                index === visibleStep ? 'text-foreground' : 'text-muted-foreground'
+                            )}>{step.title}</p>
+                            <p className={cn(
+                                "text-xs transition-colors duration-300",
+                                index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/70'
+                            )}>{step.description}</p>
                         </div>
                         {/* Arrow animation based on visibility */}
                         {index < steps.length - 1 && (
-                            <div className="flex items-center justify-center flex-shrink-0 px-1"> {/* Added padding */}
+                            <div className="flex items-center justify-center flex-shrink-0 px-1">
                                 <ArrowRight className={cn(
-                                    "w-5 h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out", // Increased duration
-                                    // Arrow "lights up" if the step it points *from* is the visible one
-                                    index === visibleStep ? 'opacity-100 scale-110 text-accent' : 'opacity-40 scale-100' // Reduced inactive opacity
+                                    "w-5 h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out",
+                                     // Arrow highlights if the step it points *from* is active
+                                    index === visibleStep ? 'opacity-100 scale-110 text-accent animate-subtle-pulse' : 'opacity-40 scale-100',
+                                    // Slightly different style if the step it points *to* is active
+                                    // index + 1 === visibleStep ? 'opacity-70 text-accent/90' : ''
                                 )}
-                                    style={{ animation: index === visibleStep ? 'subtle-pulse 1.8s infinite ease-in-out' : 'none' }} // Pulse if active
                                 />
                             </div>
                         )}
@@ -242,7 +296,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
-                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Clique ou use scroll horizontal para navegar.</CardDescription> {/* Updated description */}
+                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Clique, arraste ou use scroll horizontal para navegar.</CardDescription> {/* Updated description */}
              </CardHeader>
              <CardContent>
                 <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
