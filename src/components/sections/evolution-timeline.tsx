@@ -92,8 +92,8 @@ export function EvolutionTimeline() {
   return (
     <section id="evolution" className="py-16 md:py-24 bg-muted/30" ref={sectionRef}>
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-           <Dna className="w-12 h-12 mx-auto text-primary mb-4" /> {/* Changed icon */}
+        <div className="max-w-3xl mx-auto text-center mb-16"> {/* Increased bottom margin */}
+           <Dna className="w-12 h-12 mx-auto text-primary mb-4" />
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
             A Jornada <span className="underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
@@ -102,53 +102,65 @@ export function EvolutionTimeline() {
           </p>
         </div>
 
-        {/* Timeline visualization - Modified for vertical layout */}
-        <div className="relative w-full max-w-3xl mx-auto"> {/* Centered content */}
-           {/* Optional: Vertical Line visual guide */}
-           {/* <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-border -translate-x-1/2"></div> */}
+        {/* Timeline visualization - Alternating Left/Right */}
+        <div className="relative w-full max-w-4xl mx-auto py-8"> {/* Added padding */}
+           {/* Central Vertical Line */}
+           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border/50 rounded-full -translate-x-1/2 hidden md:block"></div>
 
-           <div className="flex flex-col items-center space-y-8"> {/* Always column, centered items */}
-            {timelineEvents.map((event, index) => (
-                <React.Fragment key={event.id}>
-                <div
-                  className={cn(
-                    "w-full flex flex-col items-center transition-all duration-700 ease-out",
-                     // Staggered animation based on visibility
-                    isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5'
-                  )}
-                  style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
-                >
-                    <Card className={cn(
-                       "w-full max-w-xl flex flex-col text-center shadow-md hover:shadow-lg border", // Max width for cards
-                        `border-${event.color.replace('text-','').split('-')[0]}-200 dark:border-${event.color.replace('text-','').split('-')[0]}-800/50`,
-                        'hover:border-primary/50 transition-colors duration-300'
-                    )}>
-                        <CardHeader className="pb-3 pt-4">
-                        <div className={`mx-auto p-2 rounded-full bg-muted inline-block mb-2 ${event.color}`}>
-                            <event.icon className="w-7 h-7" />
+           <div className="space-y-12 md:space-y-0"> {/* Increased spacing for vertical */}
+            {timelineEvents.map((event, index) => {
+                const isLeft = index % 2 === 0;
+                return (
+                    <div
+                      key={event.id}
+                      className={cn(
+                        "relative flex items-center w-full transition-all duration-700 ease-out",
+                        // Staggered animation based on visibility
+                        isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
+                         // Alternating alignment for md+ screens
+                         "md:justify-start", // Base alignment
+                         isLeft ? "md:flex-row" : "md:flex-row-reverse",
+                         // Mobile: always vertical column
+                         "flex-col md:flex-row"
+                      )}
+                      style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
+                    >
+                        {/* Card Container */}
+                        <div className={cn(
+                            "w-full md:w-1/2",
+                             isLeft ? "md:pr-8" : "md:pl-8" // Padding to separate from center line
+                         )}>
+                            <Card className={cn(
+                               "shadow-md hover:shadow-lg border group", // Removed specific color border here
+                               `border-border/50 hover:border-primary/50 transition-all duration-300 hover:scale-[1.02]`, // General hover effect
+                            )}>
+                                <CardHeader className="pb-3 pt-4 flex-row items-center gap-3"> {/* Use flex-row for header */}
+                                    <div className={cn("p-2 rounded-full bg-muted inline-block", event.color)}>
+                                        <event.icon className="w-6 h-6" />
+                                    </div>
+                                    <div className="flex-grow">
+                                        <CardTitle as="h4" className="text-lg font-semibold">{event.title}</CardTitle>
+                                        <CardDescription className="text-sm italic">{event.group}</CardDescription>
+                                    </div>
+                                </CardHeader>
+                                <CardContent className="pt-0">
+                                    <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: event.description }}/>
+                                </CardContent>
+                            </Card>
                         </div>
-                        <CardTitle as="h4" className="text-lg font-semibold">{event.title}</CardTitle>
-                        <CardDescription className="text-sm italic">{event.group}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="flex-grow pt-0">
-                        <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: event.description }}/>
-                        </CardContent>
-                    </Card>
-                </div>
-                 {/* Arrow Connector - Vertical */}
-                {index < timelineEvents.length - 1 && (
-                    <div className={cn(
-                         "flex-none flex items-center justify-center transition-opacity duration-500 ease-in-out h-8", // Fixed height for arrow container
-                         isVisible ? `opacity-100` : 'opacity-0'
-                        )}
-                        style={{ transitionDelay: isVisible ? `${(index * 150) + 100}ms` : '0ms' }} // Delay arrow slightly
-                        >
-                        {/* Use ArrowDown consistently */}
-                        <ArrowDown className="w-6 h-6 text-accent" />
+
+                         {/* Central Icon/Dot on the line (visible on md+) */}
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block z-10"></div>
+                        {/* Vertical line for mobile */}
+                        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-border/30 md:hidden"></div>
+                         {/* Connector point for mobile */}
+                         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background md:hidden"></div>
+                          {/* Space element for mobile layout */}
+                          <div className="h-8 md:hidden"></div>
+
                     </div>
-                )}
-              </React.Fragment>
-            ))}
+                );
+            })}
           </div>
         </div>
       </div>
