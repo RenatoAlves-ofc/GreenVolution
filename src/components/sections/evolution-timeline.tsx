@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -16,13 +15,13 @@ function formatText(text: string): string {
 }
 
 
-// Updated timeline events focusing on early evolution and Briófitas
+// Updated timeline events focusing on early evolution and Briófitas, with refined descriptions
 const timelineEvents = [
   {
     id: 1,
     title: 'Vida Aquática Ancestral',
     group: 'Algas Verdes',
-    description: `Pequenas algas verdes viviam exclusivamente na água, sem tecidos especializados.`,
+    description: `Ancestrais das plantas terrestres, as algas verdes viviam na __água__, com estrutura simples e sem tecidos especializados.`,
     icon: Waves,
     color: 'text-cyan-600',
   },
@@ -30,7 +29,7 @@ const timelineEvents = [
     id: 2,
     title: 'Pressão Seletiva: Ambiente Terrestre',
     group: 'Transição',
-    description: `Mudanças ambientais e competição estimularam a migração para o ambiente terrestre.`,
+    description: `Mudanças climáticas e competição na água criaram __pressões seletivas__, favorecendo organismos capazes de sobreviver em terra firme.`,
     icon: Scaling, // Icon representing pressure/balance/change
     color: 'text-orange-600',
   },
@@ -38,39 +37,39 @@ const timelineEvents = [
     id: 3,
     title: 'Aparecimento das Briófitas',
     group: 'Briófitas',
-    description: `Primeiras plantas terrestres – sem vasos condutores, mas com estruturas adaptadas à vida fora d'água.`,
+    description: `As primeiras plantas terrestres surgem, ainda **avasculares**, mas com __cutícula__ rudimentar e __embrião protegido__ - adaptações cruciais à vida fora d'água.`,
     icon: LandPlot, // Icon representing land colonization
     color: 'text-green-600',
   },
   {
     id: 4,
-    title: 'Alta Dependência da Água',
-    group: 'Briófitas - Reprodução',
-    description: `Mesmo terrestres, ainda precisam de água para reprodução (gametas masculinos flagelados).`,
+    title: 'Alta Dependência da Água (Reprodução)',
+    group: 'Briófitas - Limitação',
+    description: `Apesar de terrestres, a fecundação ainda exige __água líquida__ para que os gametas masculinos flagelados alcancem o feminino, limitando sua distribuição.`,
     icon: Droplets, // Icon representing water dependence
     color: 'text-blue-500',
   },
   {
     id: 5,
     title: 'Diversificação dos Grupos',
-    group: 'Briófitas - Evolução',
-    description: `Evolução de diferentes linhagens: musgos, hepáticas e antóceros.`,
+    group: 'Briófitas - Evolução Interna',
+    description: `As briófitas diversificam-se nas linhagens de **musgos**, **hepáticas** e **antóceros**, cada uma com adaptações e características próprias.`,
     icon: GitBranch, // Icon representing diversification
     color: 'text-purple-600',
   },
    {
     id: 6,
-    title: 'Papel Ecológico e Solo',
-    group: 'Briófitas - Ecologia',
-    description: `Ajudaram a formar os primeiros solos e a reter umidade — preparando terreno para outras plantas.`,
+    title: 'Papel Ecológico e Formação do Solo',
+    group: 'Briófitas - Impacto',
+    description: `Como pioneiras, ajudam a __degradar rochas__ e acumular matéria orgânica, iniciando a __formação dos primeiros solos__ e retendo umidade.`,
     icon: Layers, // Icon representing soil layers/formation
     color: 'text-yellow-700', // Brown/Yellow for soil
   },
    {
     id: 7,
     title: 'Surgimento das Pteridófitas',
-    group: 'Pteridófitas',
-    description: `Com tecidos vasculares, as próximas plantas evolutivamente superam as limitações das briófitas.`,
+    group: 'Pteridófitas - Inovação',
+    description: `Surge o __tecido vascular__ (xilema e floema), permitindo maior **porte**, **eficiência no transporte** de água e superando limitações das briófitas.`,
     icon: Network, // Icon representing vascular network
     color: 'text-emerald-600',
   },
@@ -115,7 +114,7 @@ export function EvolutionTimeline() {
             A Jornada <span className="underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Visualize os marcos que moldaram o reino vegetal ao longo de milhões de anos.
+            Visualize os marcos cruciais que moldaram o reino vegetal ao longo de milhões de anos, começando com as primeiras adaptações terrestres.
           </p>
         </div>
 
@@ -136,8 +135,8 @@ export function EvolutionTimeline() {
                         isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
                          // Alternating alignment for md+ screens
                          // Default is flex-col, md+: becomes flex-row or flex-row-reverse
-                         "flex-col", // Mobile first: always column
-                         isLeft ? "md:flex-row" : "md:flex-row-reverse" // Desktop: Apply row or row-reverse
+                         "flex-col md:flex-row", // Keep flex-row base for structure
+                         !isLeft && "md:flex-row-reverse" // Apply reverse only for right-side elements
                       )}
                       style={{ transitionDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger delay
                     >
@@ -146,8 +145,8 @@ export function EvolutionTimeline() {
                             "w-full md:w-1/2",
                              isLeft ? "md:pr-8" : "md:pl-8", // Padding to separate from center line on desktop
                              // Text alignment for the card content on desktop
-                             "text-center md:text-left", // Default center (mobile), left for left cards on desktop
-                             !isLeft && "md:text-right" // Right align text for right-side cards on desktop
+                             "text-center", // Default center (mobile)
+                             isLeft ? "md:text-left" : "md:text-right" // Align left/right on desktop
                          )}>
                             <Card className={cn(
                                "shadow-md hover:shadow-lg border group inline-block w-full", // Ensure card takes width
@@ -201,5 +200,3 @@ export function EvolutionTimeline() {
     </section>
   );
 }
-
-    
