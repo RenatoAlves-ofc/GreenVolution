@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Trees } from 'lucide-react';
-import { MainNavbar, scrollToSection } from '@/components/layout/main-navbar'; // Import scrollToSection
+import { scrollToSection } from '@/components/layout/main-navbar'; // Import scrollToSection
 
 export function Header() {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -15,14 +15,14 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, with increased delays for slower animation
+      // Sequence of sections to scroll to, with further increased delays for slower animation
       const sequence = [
-        { id: '#plant-groups', delay: 1800 }, // Increased delay
-        { id: '#evolution', delay: 2000 }, // Increased delay
-        { id: '#curiosities', delay: 2000 }, // Increased delay
-        { id: '#games', delay: 1800 }, // Increased delay
-        { id: '#chatbot', delay: 1800 }, // Increased delay
-        { id: '#introduction', delay: 2000 } // Increased delay back to top
+        { id: '#plant-groups', delay: 2200 }, // Further Increased delay
+        { id: '#evolution', delay: 2400 }, // Further Increased delay
+        { id: '#curiosities', delay: 2400 }, // Further Increased delay
+        { id: '#games', delay: 2200 }, // Further Increased delay
+        { id: '#chatbot', delay: 2200 }, // Further Increased delay
+        { id: '#introduction', delay: 2400 } // Further Increased delay back to top
       ];
 
       let cumulativeDelay = 0;
@@ -33,7 +33,8 @@ export function Header() {
           scrollToSection(item.id); // Use the imported helper function
           // Reset animation state after the last scroll animation is likely finished
           if (item.id === '#introduction') {
-             setTimeout(() => setIsAnimating(false), 800); // Slightly longer timeout after last scroll
+             // Slightly longer timeout after last scroll, increased from 800 to 1000
+             setTimeout(() => setIsAnimating(false), 1000);
           }
         }, cumulativeDelay);
         cumulativeDelay += item.delay; // Accumulate delay for next step
@@ -41,6 +42,7 @@ export function Header() {
 
        // Timeout to force reset animation state if something goes wrong
        // Set this longer than the total cumulative delay + reasonable scroll time
+       // Increased buffer from 2000 to 2500
       setTimeout(() => {
          setIsAnimating(current => {
             if (current) {
@@ -49,7 +51,7 @@ export function Header() {
             }
             return current;
           });
-       }, totalScrollDuration + 2000); // Add buffer time
+       }, totalScrollDuration + 2500);
 
     });
   };

@@ -26,7 +26,7 @@ const navItems = [
 
 export function MainNavbar() {
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
-  const [activeSection, setActiveSection] = React.useState<string | null>(null);
+  const [activeSection, setActiveSection] = React.useState<string | null>('#introduction'); // Default to introduction
 
     // Effect to track active section on scroll
   React.useEffect(() => {
@@ -35,14 +35,17 @@ export function MainNavbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio >= 0.5) { // Adjust threshold as needed
+          if (entry.isIntersecting && entry.intersectionRatio > 0) { // Trigger if any part is visible
+             // Prioritize the section that is most visible or entered last
+             // This simple check favors the section currently intersecting
              setActiveSection(`#${entry.target.id}`);
           }
         });
       },
       {
-        rootMargin: '-50% 0px -50% 0px', // Detect when section is in the middle of the viewport
-        threshold: 0.5,
+        // Adjusted rootMargin: top margin slightly less than navbar height to catch section early, bottom margin to detect when scrolling up
+        rootMargin: '-80px 0px -40% 0px',
+        threshold: 0, // Trigger as soon as any part enters/leaves
       }
     );
 
@@ -79,6 +82,7 @@ export function MainNavbar() {
                       : "text-foreground/80 hover:text-primary after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:bg-primary after:scale-x-0 after:origin-left after:transition-transform after:duration-300 hover:after:scale-x-100"
               )}
               onClick={(e) => scrollToSection(item.href, e)}
+              aria-current={activeSection === item.href ? 'page' : undefined}
             >
               {item.label}
             </Link>
@@ -117,6 +121,7 @@ export function MainNavbar() {
                         setIsSheetOpen(false);
                         scrollToSection(item.href, e);
                       }}
+                       aria-current={activeSection === item.href ? 'page' : undefined}
                     >
                       {item.label}
                     </Link>
@@ -172,13 +177,12 @@ export const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorE
   if (element) {
      const navbarHeight = document.querySelector('nav')?.offsetHeight || 64; // Get navbar height or default
      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-     const offsetPosition = elementPosition - navbarHeight - 20; // Adjust offset as needed (e.g., 20px padding)
+     // Increase offset slightly for more space below navbar
+     const offsetPosition = elementPosition - navbarHeight - 24;
 
      window.scrollTo({
         top: offsetPosition,
         behavior: 'smooth'
      });
-     // Optionally update active section immediately for better feedback
-     // setActiveSection(id); // This might cause issues if scrolling fast, rely on observer
   }
 };

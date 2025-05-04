@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Image from 'next/image';
 import {
   Network,
@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog'; // Added DialogClose
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog'; // Removed DialogClose import
 import { PlantGroupDetails } from './plant-group-details';
 import type { PlantGroupData } from '@/types/plant-group-types';
 import { plantGroupsData } from '@/data/plant-groups-data';
@@ -125,10 +125,13 @@ export function PlantGroups() {
                      <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10"> {/* Sticky header */}
                        <DialogTitle className="text-2xl text-primary">{group.commonName}</DialogTitle>
                        <DialogDescription className="italic">{group.scientificName}</DialogDescription>
-                       <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-20"> {/* Ensure close is above sticky header */}
+                       {/* Removed the duplicate DialogClose here */}
+                       {/*
+                       <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-20">
                          <XCircle className="h-5 w-5" />
                          <span className="sr-only">Fechar</span>
                        </DialogClose>
+                       */}
                      </DialogHeader>
                      {/* Scrollable content area */}
                      <div className="flex-grow overflow-y-auto p-6">
