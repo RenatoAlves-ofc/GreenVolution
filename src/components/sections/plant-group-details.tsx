@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CheckCircle, HelpCircle, XCircle, Lightbulb, Atom, Recycle, MapPin, Users, Dna, Info, Milestone, Leaf, Brain, Loader2, ArrowRight, BookOpen } from 'lucide-react'; // Added BookOpen
+import { CheckCircle, HelpCircle, XCircle, Lightbulb, Atom, Recycle, MapPin, Users, Dna, Info, Milestone, Leaf, Brain, Loader2, ArrowRight, BookOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { PlantGroupData, LifeCycleStep } from '@/types/plant-group-types'; // Import types
 
@@ -16,14 +16,15 @@ interface PlantGroupDetailsProps {
 // Helper function to format text
 function formatText(text: string): string {
   if (!text) return '';
+  // Use standard markdown processing for global styles
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>')
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
 // Component for the Life Cycle Timeline
-function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
+function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId: string }) {
     const [visibleStep, setVisibleStep] = useState(0);
     const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
@@ -52,41 +53,43 @@ function LifeCycleTimeline({ steps }: { steps: LifeCycleStep[] }) {
             { threshold: 0.6, rootMargin: "0px -40px 0px -40px" } // Trigger when 60% visible, adjust margins
         );
 
-        const items = document.querySelectorAll('.life-cycle-step');
+        // QuerySelector needs to be specific to the current group's timeline
+        const items = document.querySelectorAll(`.life-cycle-step-${groupId}`);
         items.forEach((item, index) => {
             item.setAttribute('data-step-index', index.toString());
             observer.observe(item);
         });
 
         return () => items.forEach((item) => observer.unobserve(item));
-    }, [steps]);
+    }, [steps, groupId]); // Add groupId dependency
 
     return (
       <div
            ref={scrollContainerRef}
-           className="w-full overflow-x-auto pb-4 scroll-smooth" // Added scroll-smooth
-           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.3) hsl(var(--muted))' }} // Adjusted scrollbar color visibility
+           className="w-full overflow-x-auto pb-4 scroll-smooth"
+           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.3) hsl(var(--muted))' }}
         >
-         <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-1"> {/* Ensure min-width for scrolling */}
+         <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-1">
             {steps.map((step, index) => (
             <React.Fragment key={step.stepNumber}>
                 <div
-                  id={`step-${group.id}-${index}`} // Add unique ID for potential scrolling targets
+                  id={`step-${groupId}-${index}`} // Use groupId in ID
                   className={cn(
-                    "life-cycle-step flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[160px] transition-all duration-300 ease-in-out transform flex-shrink-0", // Added flex-shrink-0
+                    `life-cycle-step-${groupId}`, // Use groupId in class
+                    "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[160px] transition-all duration-300 ease-in-out transform flex-shrink-0",
                     index === visibleStep ? 'scale-105 opacity-100 shadow-md border-primary/70' : 'scale-95 opacity-70 border-border/50'
                   )}
                   data-step-index={index}
                  >
-                    <step.icon className={cn("w-8 h-8 mb-2.5", step.color || 'text-primary')} /> {/* Increased margin */}
-                    <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p> {/* Added flex-grow */}
+                    <step.icon className={cn("w-8 h-8 mb-2.5", step.color || 'text-primary')} />
+                    <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p>
                     <p className="text-xs text-muted-foreground">{step.description}</p>
                 </div>
                 {index < steps.length - 1 && (
-                   <div className="flex items-center justify-center flex-shrink-0"> {/* Wrapper for arrow */}
+                   <div className="flex items-center justify-center flex-shrink-0">
                       <ArrowRight className={cn(
                          "w-5 h-5 text-accent/80 shrink-0 transition-opacity duration-300 ease-in-out",
-                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-40' // Added pulse animation to active arrows
+                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-40'
                         )}
                         style={{ animationDuration: '1.5s' }}
                       />
@@ -145,21 +148,19 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
 
   useEffect(() => {
     resetQuiz();
-  }, [group]);
+  }, [group.id]); // Reset quiz when the group changes
 
 
   const currentQuestion = group.details.quiz[currentQuestionIndex];
-  const isCorrect = selectedAnswer === currentQuestion?.correctAnswer; // Add safe navigation
+  const isCorrect = selectedAnswer === currentQuestion?.correctAnswer;
 
    if (!group || !group.details || !currentQuestion) {
-     // Handle loading state or error if group/details/question is not available yet
      return <div className="flex justify-center items-center h-40"><Loader2 className="animate-spin h-8 w-8 text-primary" /></div>;
    }
 
   return (
     <div className="space-y-6 p-1 md:p-2">
       <Tabs defaultValue="introducao" className="w-full">
-        {/* Adjusted TabsList styling for better wrapping and spacing */}
         <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-6 h-auto flex-wrap justify-center sm:h-10 gap-1.5 bg-muted/70">
           <TabsTrigger value="introducao" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Introdução</TabsTrigger>
           <TabsTrigger value="reproducao" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Reprodução e Ciclo</TabsTrigger>
@@ -174,12 +175,12 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="introducao">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle> {/* Changed Icon */}
-                <CardDescription><i className="text-muted-foreground">{group.scientificName}</i></CardDescription>
+                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle>
+                <CardDescription className="italic">{group.scientificName}</CardDescription>
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
                 {group.details.introduction.split('\n').map((paragraph, index) => (
-                  paragraph.trim() ? <p key={index} className="mb-4 last:mb-0 leading-relaxed" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null // Added leading-relaxed
+                  paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                 ))}
              </CardContent>
           </Card>
@@ -193,12 +194,12 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                 <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}.</CardDescription>
              </CardHeader>
              <CardContent>
-                <LifeCycleTimeline steps={group.details.lifeCycleSteps} />
-                 <details className="mt-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none"> {/* Increased margin */}
+                <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
+                 <details className="mt-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none">
                     <summary className="cursor-pointer text-primary hover:underline font-medium">Ver Descrição Detalhada do Ciclo</summary>
-                    <div className="mt-3 space-y-3 border-l-2 border-border pl-4"> {/* Added border */}
+                    <div className="mt-3 space-y-3 border-l-2 border-border pl-4">
                         {group.details.reproduction.split('\n').map((paragraph, index) => (
-                            paragraph.trim() ? <p key={index} className="mb-3 last:mb-0 leading-relaxed" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                            paragraph.trim() ? <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                          ))}
                     </div>
                  </details>
@@ -212,7 +213,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
             <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
             </CardHeader>
-            <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4 leading-relaxed"> {/* Added leading-relaxed */}
+            <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4">
                  {group.details.anatomy.split('\n').map((paragraph, index) => (
                     paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                  ))}
@@ -226,14 +227,14 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-6 leading-relaxed"> {/* Increased spacing */}
+             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-6">
                  <div>
                     <h5 className="font-semibold text-foreground mb-2 flex items-center gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h5>
                     <p className="ml-1" dangerouslySetInnerHTML={{ __html: formatText(group.details.ecology.distribution) }} />
                  </div>
                 <div>
                     <h5 className="font-semibold text-foreground mb-2 flex items-center gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h5>
-                    <ul className="list-disc list-outside space-y-2 pl-6"> {/* Increased spacing and padding */}
+                    <ul className="list-disc list-outside space-y-2 pl-6">
                         {group.details.ecology.ecologicalFunctions.map((func, index) => (
                              func.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(func) }} /> : null
                         ))}
@@ -249,7 +250,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              <CardHeader>
                  <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4 leading-relaxed">
+             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4">
                   {group.details.importance.split('\n').map((paragraph, index) => (
                     paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                   ))}
@@ -263,8 +264,8 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              <CardHeader>
                  <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed">
-                 <ul className="list-disc list-outside space-y-3 pl-6"> {/* Increased spacing and padding */}
+             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+                 <ul className="list-disc list-outside space-y-3 pl-6">
                     {group.details.curiosities.map((fact, index) => (
                          fact.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(fact) }} /> : null
                     ))}
@@ -282,21 +283,21 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              </CardHeader>
             <CardContent>
               {!quizComplete && currentQuestion ? (
-                <div className="space-y-5"> {/* Increased spacing */}
+                <div className="space-y-5">
                   <p className="font-medium text-base" dangerouslySetInnerHTML={{ __html: `${currentQuestionIndex + 1}. ${formatText(currentQuestion.question)}`}}/>
-                  <div className="space-y-2.5"> {/* Increased spacing */}
+                  <div className="space-y-2.5">
                     {currentQuestion.options.map((option) => (
                       <Button
                         key={option}
-                        variant={"outline"} // Keep outline for base state
+                        variant={"outline"}
                         className={cn(
-                            "w-full justify-start text-left h-auto py-3 px-4 text-sm", // Increased padding
+                            "w-full justify-start text-left h-auto py-3 px-4 text-sm",
                             "transition-all duration-150 ease-in-out",
-                            "border-border hover:border-primary/50 hover:bg-primary/5", // Subtle hover
-                            selectedAnswer === option && !showFeedback && "border-primary bg-primary/10 text-primary ring-1 ring-primary", // Selected state
-                            showFeedback && option === currentQuestion.correctAnswer && "!bg-green-100 !border-green-400 !text-green-900 dark:!bg-green-900/30 dark:!border-green-700 dark:!text-green-300", // Correct answer
-                            showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && "!bg-red-100 !border-red-400 !text-red-900 dark:!bg-red-900/30 dark:!border-red-700 dark:!text-red-300", // Incorrect selection
-                            (showFeedback || isLoading) && "cursor-not-allowed opacity-75" // Disabled/Loading state
+                            "border-border hover:border-primary/50 hover:bg-primary/5",
+                            selectedAnswer === option && !showFeedback && "border-primary bg-primary/10 text-primary ring-1 ring-primary",
+                            showFeedback && option === currentQuestion.correctAnswer && "!bg-green-100 !border-green-400 !text-green-900 dark:!bg-green-900/30 dark:!border-green-700 dark:!text-green-300",
+                            showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && "!bg-red-100 !border-red-400 !text-red-900 dark:!bg-red-900/30 dark:!border-red-700 dark:!text-red-300",
+                            (showFeedback || isLoading) && "cursor-not-allowed opacity-75"
                         )}
                         onClick={() => handleAnswerSelect(option)}
                         disabled={showFeedback || isLoading}
@@ -304,7 +305,6 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                       >
                          {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2.5 h-4 w-4 text-green-700 dark:text-green-400 shrink-0"/>}
                          {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2.5 h-4 w-4 text-red-700 dark:text-red-400 shrink-0"/>}
-                         {/* Add subtle indicator for non-selected, non-feedback state */}
                          {!showFeedback && selectedAnswer !== option && <div className="mr-2.5 h-4 w-4 border border-border rounded-full shrink-0 opacity-50 group-hover:opacity-100"></div>}
                          {!showFeedback && selectedAnswer === option && <Brain className="mr-2.5 h-4 w-4 text-primary/80 shrink-0"/>}
 
@@ -314,30 +314,30 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                   </div>
                   {showFeedback && (
                     <div className={cn(
-                      "text-sm p-3.5 rounded-md border mt-5 flex flex-col gap-1.5 animate-fade-in", // Increased padding/margin
+                      "text-sm p-3.5 rounded-md border mt-5 flex flex-col gap-1.5 animate-fade-in",
                       isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
                                 : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                     )}>
                        <p className="font-medium">
-                           {isCorrect ? <strong className="font-semibold">Correto!</strong> : <> <strong className="font-semibold">Incorreto.</strong> A resposta correta é: <i className="text-current/90 font-medium" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.correctAnswer) }}/></>}
+                           {isCorrect ? <strong className="font-semibold">Correto!</strong> : <> <strong className="font-semibold">Incorreto.</strong> A resposta correta é: <em className="text-current/90 font-medium not-italic" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.correctAnswer) }}/></>} {/* Use <em> with not-italic */}
                        </p>
                        {currentQuestion.explanation && <p className="text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }}/>}
                     </div>
                   )}
                 </div>
               ) : (
-                <div className="text-center space-y-5 py-8 animate-fade-in"> {/* Increased spacing and padding */}
-                  <CheckCircle className="w-14 h-14 text-green-500 mx-auto"/> {/* Larger icon */}
+                <div className="text-center space-y-5 py-8 animate-fade-in">
+                  <CheckCircle className="w-14 h-14 text-green-500 mx-auto"/>
                   <p className="text-xl font-semibold">Quiz Completo!</p>
                   <p className="text-muted-foreground">Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{group.details.quiz.length}</strong> perguntas.</p>
-                  <Button onClick={resetQuiz} variant="outline" size="sm"> {/* Smaller button */}
+                  <Button onClick={resetQuiz} variant="outline" size="sm">
                       <Recycle className="mr-2 h-4 w-4"/>
                       Tentar Novamente
                   </Button>
                 </div>
               )}
             </CardContent>
-             <CardFooter className="flex justify-end border-t pt-4 mt-4 min-h-[60px] bg-muted/30"> {/* Added bg */}
+             <CardFooter className="flex justify-end border-t pt-4 mt-4 min-h-[60px] bg-muted/30">
                 {!quizComplete && !showFeedback && (
                     <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[120px]">
                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <CheckCircle className="mr-2 h-4 w-4"/>}
