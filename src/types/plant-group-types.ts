@@ -1,3 +1,4 @@
+import type { LucideIcon } from 'lucide-react';
 
 export type QuizQuestion = {
   question: string;
@@ -6,10 +7,20 @@ export type QuizQuestion = {
   explanation?: string; // Optional explanation for the answer
 };
 
+// Added type for life cycle steps
+export type LifeCycleStep = {
+  stepNumber: number;
+  icon: LucideIcon; // Lucide icon component
+  title: string;
+  description: string;
+  color?: string; // Optional Tailwind color class (e.g., 'text-green-500')
+};
+
 export type PlantGroupDetailsData = {
   introduction: string; // Expanded summary (2-3 paragraphs)
   anatomy: string; // Description of body structure, vascular tissue, size, form, specializations
-  reproduction: string; // Clear description of the life cycle (gametophyte/sporophyte dominance, water dependency, phases)
+  reproduction: string; // Keep the original text description for reference or alternative view
+  lifeCycleSteps: LifeCycleStep[]; // Array of life cycle steps for the visual timeline
   ecology: {
     distribution: string; // Where they are found and why
     ecologicalFunctions: string[]; // e.g., moisture retention, soil formation
@@ -30,10 +41,9 @@ export type PlantGroupData = {
   seeds: boolean;
   flowers: boolean;
   fruits: boolean;
-  reproductionType: 'Esporos' | 'Sementes'; // Changed from 'reproduction'
+  reproductionType: 'Esporos' | 'Sementes';
   waterForReproduction: boolean;
   dominantPhase: 'Gametófito' | 'Esporófito';
   habitat: string;
-  details: PlantGroupDetailsData; // Added nested details structure
+  details: PlantGroupDetailsData; // Contains nested details including lifeCycleSteps
 };
-

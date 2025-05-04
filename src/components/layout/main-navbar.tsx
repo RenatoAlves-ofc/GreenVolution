@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { href: '#introduction', label: 'Introdução Geral' },
   { href: '#plant-groups', label: 'Grupos Vegetais' },
-  { href: '#evolution', label: 'Evolução' },
+  // { href: '#evolution', label: 'Evolução' }, // Removed Evolution link
   { href: '#curiosities', label: 'Curiosidades' },
   { href: '#games', label: 'Jogos Interativos' },
   { href: '#chatbot', label: 'Chatbot Educativo' },
@@ -35,17 +35,14 @@ export function MainNavbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting && entry.intersectionRatio > 0) { // Trigger if any part is visible
-             // Prioritize the section that is most visible or entered last
-             // This simple check favors the section currently intersecting
+          if (entry.isIntersecting && entry.intersectionRatio > 0) {
              setActiveSection(`#${entry.target.id}`);
           }
         });
       },
       {
-        // Adjusted rootMargin: top margin slightly less than navbar height to catch section early, bottom margin to detect when scrolling up
         rootMargin: '-80px 0px -40% 0px',
-        threshold: 0, // Trigger as soon as any part enters/leaves
+        threshold: 0,
       }
     );
 
@@ -156,12 +153,6 @@ function ThemeToggle() {
         <DropdownMenuItem onClick={() => setTheme('dark')} className={cn("cursor-pointer hover:bg-muted/50", theme === 'dark' && 'font-semibold text-primary')}>
           Escuro
         </DropdownMenuItem>
-        {/* Removed System option */}
-        {/*
-        <DropdownMenuItem onClick={() => setTheme('system')} className="cursor-pointer hover:bg-muted/50">
-          Sistema
-        </DropdownMenuItem>
-         */}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -171,13 +162,12 @@ function ThemeToggle() {
 // Helper function for smooth scrolling with offset - Exported
 export const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
   if (event) {
-    event.preventDefault(); // Prevent default anchor behavior only if event is passed
+    event.preventDefault();
   }
   const element = document.querySelector(id);
   if (element) {
-     const navbarHeight = document.querySelector('nav')?.offsetHeight || 64; // Get navbar height or default
+     const navbarHeight = document.querySelector('nav')?.offsetHeight || 64;
      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-     // Increase offset slightly for more space below navbar
      const offsetPosition = elementPosition - navbarHeight - 24;
 
      window.scrollTo({

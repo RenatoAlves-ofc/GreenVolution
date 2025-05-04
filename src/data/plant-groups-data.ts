@@ -1,5 +1,8 @@
+import type { PlantGroupData, LifeCycleStep } from '@/types/plant-group-types';
+import {
+    Box, Leaf, Droplets, GitCommitHorizontal, Recycle, Sprout, Trees, Flower, Combine, Dna, Package, CircleDot, Bot, Brain, Milestone, Waves, LandPlot, ArrowRight, ArrowDown, RefreshCw, TestTubeDiagonal, Sparkles, Scaling, Wind, Apple, Info, MapPin, Users, Lightbulb, HelpCircle, CheckCircle, XCircle, Loader2
+} from 'lucide-react';
 
-import type { PlantGroupData } from '@/types/plant-group-types';
 
 // Helper function to make adding formatting easier (optional, but keeps data cleaner)
 // You can directly add the markdown-like syntax in the strings as well.
@@ -17,7 +20,7 @@ export const plantGroupsData: PlantGroupData[] = [
     commonName: 'Briófitas',
     scientificName: 'Bryophyta sensu lato (incluindo Bryophyta s.s., Marchantiophyta, Anthocerotophyta)',
     description: `Pequenas plantas ${format.bold('avasculares')}, ${format.bold('pioneiras')} na colonização terrestre. Incluem ${format.italic('musgos, hepáticas e antóceros')}.`,
-    image: 'https://i.ibb.co/1GHg2kQ7/image1-0.png', // Updated image URL
+    image: 'https://i.ibb.co/1GHg2kQ7/image1-0.png',
     imageHint: 'moss close up rocks water',
     vascular: false,
     seeds: false,
@@ -40,22 +43,23 @@ Ecologicamente, as briófitas desempenham papéis vitais em muitos ecossistemas.
 - ${format.bold('Talo (nas hepáticas talosas e antóceros):')} Corpo achatado e não diferenciado em cauloide e filoides, que se fixa ao substrato por rizoides.
 
 A ${format.bold('ausência de tecido vascular lignificado')} (xilema e floema) limita o transporte eficiente de água a longas distâncias e a sustentação mecânica, restringindo o tamanho das briófitas. Algumas espécies possuem células especializadas para condução – ${format.italic('hidroides')} (água) e ${format.italic('leptoides')} (açúcares) – análogas ao xilema e floema, mas que não constituem um verdadeiro sistema vascular. A ${format.underline('cutícula')} (camada cerosa protetora) é geralmente fina ou ausente, facilitando a absorção de água pela superfície, mas também tornando-as vulneráveis à desidratação.`,
-      reproduction: `O ciclo de vida das briófitas é um exemplo clássico de ${format.bold('alternância de gerações heteromórfica')} com ${format.underline('dominância gametofítica')}.
-1.  ${format.bold('Gametófito (n):')} É a planta verde visível e duradoura. Produz gametas em estruturas multicelulares chamadas ${format.italic('gametângios')}:
-    *   ${format.bold('Anterídios:')} Produzem numerosos ${format.bold('anterozoides')} (gametas masculinos) biflagelados e móveis.
-    *   ${format.bold('Arquegônios:')} Estruturas em forma de garrafa, cada uma contendo uma única ${format.bold('oosfera')} (gameta feminino) imóvel na base.
-2.  ${format.bold('Fecundação (')}${format.italic('Oogamia')}${format.bold('):')} Este processo é ${format.underline('dependente da água')}. Os anterozoides liberados nadam em uma película de água (chuva, orvalho) até o arquegônio, atraídos quimicamente. Um anterozoide fecunda a oosfera.
-3.  ${format.bold('Zigoto (2n):')} A célula diploide resultante da fecundação.
-4.  ${format.bold('Desenvolvimento do Esporófito (2n):')} O zigoto se desenvolve ${format.italic('dentro')} do arquegônio, formando o esporófito. O esporófito permanece ${format.bold('ligado e dependente nutricionalmente do gametófito')} ao longo de sua vida. Um esporófito típico de musgo consiste em:
-    *   ${format.bold('Pé:')} Estrutura basal que absorve nutrientes do gametófito.
-    *   ${format.bold('Haste (')}${format.italic('Seta')}${format.bold('):')} Estrutura alongada que eleva a cápsula.
-    *   ${format.bold('Cápsula (')}${format.italic('Esporângio')}${format.bold('):')} Estrutura terminal onde ocorre a meiose.
-5.  ${format.bold('Meiose e Produção de Esporos (n):')} Dentro da cápsula, células diploides sofrem meiose para produzir numerosos ${format.bold('esporos')} haploides.
-6.  ${format.bold('Dispersão dos Esporos:')} A cápsula madura geralmente se abre por mecanismos específicos (como o ${format.italic('peristômio')} nos musgos), liberando os esporos, que são dispersos principalmente pelo vento.
-7.  ${format.bold('Germinação do Esporo:')} Em condições favoráveis de umidade e luz, o esporo germina formando um ${format.bold('protonema')} – uma estrutura filamentosa (nos musgos) ou talosa (em algumas hepáticas) inicial.
-8.  ${format.bold('Formação do Novo Gametófito:')} O protonema desenvolve gemas que crescem e originam novos gametófitos adultos, fechando o ciclo.
-
-As briófitas também se reproduzem assexuadamente por ${format.bold('fragmentação')} (pedaços do gametófito originam novas plantas) ou através de estruturas especializadas como ${format.bold('propágulos')} ou ${format.bold('gemas')} (pequenos agrupamentos de células que se desprendem e formam novas plantas).`,
+      reproduction: `O ciclo de vida das briófitas é um exemplo clássico de ${format.bold('alternância de gerações heteromórfica')} com ${format.underline('dominância gametofítica')}. A reprodução depende da água para a fecundação e envolve as seguintes etapas:
+1.  ${format.bold('Liberação de Esporos (n):')} O esporófito maduro (2n), dependente do gametófito, possui uma cápsula onde ocorre a ${format.underline('meiose')}, produzindo esporos haploides (n). Esses esporos são liberados e dispersos pelo vento.
+2.  ${format.bold('Germinação e Protonema (n):')} Sob condições favoráveis (umidade), o esporo germina formando um filamento verde e ramificado chamado ${format.bold('protonema')} (nos musgos) ou uma estrutura mais simples (em hepáticas e antóceros).
+3.  ${format.bold('Desenvolvimento do Gametófito (n):')} O protonema desenvolve gemas que dão origem aos gametófitos adultos (a "planta" que vemos), que são haploides e fotossintetizantes. Esta é a ${format.underline('fase dominante')}.
+4.  ${format.bold('Produção de Gametas (n):')} O gametófito maduro produz gametas em estruturas especializadas: ${format.bold('anterídios')} (produzem gametas masculinos flagelados – ${format.italic('anterozoides')}) e ${format.bold('arquegônios')} (produzem o gameta feminino – ${format.italic('oosfera')}). Podem estar na mesma planta (${format.italic('monoico')}) ou em plantas separadas (${format.italic('dioico')}).
+5.  ${format.bold('Fecundação (Dependente de Água):')} Na presença de água (chuva, orvalho), os anterozoides nadam até o arquegônio e um deles fecunda a oosfera.
+6.  ${format.bold('Formação do Zigoto (2n):')} A fecundação resulta na formação do zigoto diploide (2n) dentro do arquegônio.
+7.  ${format.bold('Desenvolvimento do Esporófito (2n):')} O zigoto se desenvolve por mitoses, formando o embrião e, posteriormente, o ${format.bold('esporófito')} (2n), que consiste em pé (fixação e absorção no gametófito), haste e cápsula (esporângio). O esporófito ${format.underline('permanece ligado e dependente')} nutricionalmente do gametófito materno. A meiose na cápsula reinicia o ciclo.`,
+      lifeCycleSteps: [
+        { stepNumber: 1, icon: CircleDot, title: 'Esporo (n)', description: 'Liberação e dispersão.', color: 'text-amber-600'},
+        { stepNumber: 2, icon: Sprout, title: 'Protonema (n)', description: 'Germinação do esporo.', color: 'text-lime-600'},
+        { stepNumber: 3, icon: Leaf, title: 'Gametófito (n)', description: 'Fase dominante, produz gametas.', color: 'text-green-600'},
+        { stepNumber: 4, icon: Droplets, title: 'Fecundação (Água)', description: 'Gameta ♂ nada até gameta ♀.', color: 'text-blue-500'},
+        { stepNumber: 5, icon: Combine, title: 'Zigoto (2n)', description: 'Formado no arquegônio.', color: 'text-purple-600'},
+        { stepNumber: 6, icon: GitCommitHorizontal, title: 'Esporófito (2n)', description: 'Cresce dependente do gametófito.', color: 'text-orange-600'},
+        { stepNumber: 7, icon: Recycle, title: 'Meiose', description: 'Na cápsula, produz esporos.', color: 'text-teal-600'},
+      ] as LifeCycleStep[],
       ecology: {
         distribution: `Briófitas são ${format.underline('cosmopolitas')}, encontradas desde regiões polares até desertos e trópicos, mas sua maior diversidade e abundância ocorrem em ${format.bold('ambientes terrestres úmidos e sombreados')}. São comuns em florestas temperadas e tropicais (no solo, sobre rochas – ${format.italic('rupícolas')}, ou sobre troncos e folhas de outras plantas – ${format.italic('epífitas')}), margens de rios e lagos, pântanos e áreas montanhosas com neblina frequente. Sua dependência da água para a fecundação e a estrutura delicada limitam sua presença em locais excessivamente secos ou com alta exposição solar, embora algumas espécies tenham desenvolvido notáveis adaptações à dessecação (${format.bold('poiquiloidria')} – capacidade de secar completamente e reidratar).`,
         ecologicalFunctions: [
@@ -80,21 +84,21 @@ Culturalmente, musgos são frequentemente usados em ${format.bold('arranjos flor
       ],
       quiz: [
         {
-          question: 'Qual é a fase dominante e fotossintetizante no ciclo de vida das briófitas?',
+          question: `Qual é a fase ${format.underline('dominante')} e fotossintetizante no ciclo de vida das briófitas?`,
           options: ['Esporófito (2n)', 'Gametófito (n)', 'Protonema (n)', 'Zigoto (2n)'],
           correctAnswer: 'Gametófito (n)',
           explanation: `Nas briófitas, a planta verde que vemos é o ${format.bold('gametófito')} (haploide), responsável pela fotossíntese e produção de gametas. O ${format.italic('esporófito')} (diploide) é menor e dependente dele.`,
         },
         {
-          question: 'Qual estrutura é primariamente responsável pela fixação da briófita ao substrato, mas tem pouca função na absorção de água?',
+          question: `Qual estrutura é primariamente responsável pela ${format.bold('fixação')} da briófita ao substrato, mas tem pouca função na absorção de água?`,
           options: ['Raiz verdadeira', 'Rizoide', 'Cauloide', 'Filoide'],
           correctAnswer: 'Rizoide',
           explanation: `${format.underline('Rizoides')} são filamentos que ancoram a briófita, mas a absorção de água ocorre principalmente pela ${format.underline('superfície da planta')}, diferentemente das ${format.italic('raízes verdadeiras')} das plantas vasculares.`,
         },
         {
-          question: 'A reprodução sexuada das briófitas depende crucialmente de qual fator ambiental para que o gameta masculino alcance o feminino?',
-          options: ['Vento forte', 'Insetos polinizadores', 'Presença de água líquida', 'Luz solar direta'],
-          correctAnswer: 'Presença de água líquida',
+          question: `A reprodução sexuada das briófitas depende crucialmente de qual fator ambiental para que o gameta masculino alcance o feminino?`,
+          options: ['Vento forte', 'Insetos polinizadores', `Presença de ${format.bold('água líquida')}`, 'Luz solar direta'],
+          correctAnswer: `Presença de ${format.bold('água líquida')}`,
           explanation: `Os ${format.bold('anterozoides')} (gametas masculinos) das briófitas são flagelados e precisam ${format.underline('nadar em uma película de água')} (chuva, orvalho) para chegar até a ${format.italic('oosfera')} (gameta feminino) no ${format.italic('arquegônio')}.`,
         },
       ],
@@ -107,7 +111,7 @@ Culturalmente, musgos são frequentemente usados em ${format.bold('arranjos flor
     commonName: 'Pteridófitas',
     scientificName: 'Pteridophyta / Monilophyta (samambaias e cavalinhas) e Lycopodiophyta (licopódios)',
     description: `Primeiras plantas ${format.bold('vasculares')}, permitindo maior porte. Incluem ${format.italic('samambaias, avencas, cavalinhas e licopódios')}.`,
-    image: 'https://i.ibb.co/jZgXWMDm/image1-0-1.png', // Updated image URL
+    image: 'https://i.ibb.co/jZgXWMDm/image1-0-1.png',
     imageHint: 'fern leaves forest floor sunlight',
     vascular: true,
     seeds: false,
@@ -133,23 +137,24 @@ Essa organização vascular permite o desenvolvimento de ${format.bold('órgãos
 - ${format.bold('Folhas:')} São os principais órgãos fotossintetizantes. Nas samambaias (${format.italic('Monilophyta')}), as folhas são tipicamente grandes e complexas, chamadas ${format.bold('frondes')}, e são consideradas ${format.bold('megafilos')} (evolutivamente originadas de sistemas de ramos achatados e fundidos, com sistema vascular ramificado). As frondes frequentemente apresentam divisões (${format.italic('pinas')}, ${format.italic('pínulas')}). As folhas jovens de muitas samambaias desenvolvem-se enroladas em uma estrutura característica chamada ${format.bold('báculo')} ou ${format.italic('circinação vernal')}. Nos licopódios (${format.italic('Lycopodiophyta')}), as folhas são geralmente pequenas, simples e com uma única nervura, chamadas ${format.bold('microfilos')} (origem evolutiva diferente dos megafilos).
 
 Na face inferior das frondes férteis das samambaias, ou em estruturas especializadas (${format.italic('esporofilos')}), localizam-se os ${format.bold('esporângios')} (estruturas que produzem esporos), frequentemente agrupados em conjuntos chamados ${format.bold('soros')}. A forma e disposição dos soros são importantes características taxonômicas.`,
-      reproduction: `O ciclo de vida das pteridófitas é uma ${format.bold('alternância de gerações heteromórfica')} com ${format.underline('dominância esporofítica')}.
-1.  ${format.bold('Esporófito (2n):')} É a planta vascular visível (samambaia, cavalinha, licopódio), duradoura e fotossintetizante. Produz esporos por meiose.
-2.  ${format.bold('Produção de Esporos (n):')} A meiose ocorre dentro dos ${format.bold('esporângios')}. Os esporângios estão localizados:
-    *   Nos ${format.bold('soros')} na face inferior das frondes (maioria das samambaias).
-    *   Em ${format.bold('estróbilos')} (cones) nas cavalinhas e licopódios.
-    *   A maioria das pteridófitas é ${format.bold('isosporada')}: produz um único tipo de esporo que origina um gametófito bissexuado (com anterídios e arquegônios).
-    *   Algumas (como ${format.italic('Selaginella')} e ${format.italic('Isoetes')}, e samambaias aquáticas) são ${format.underline('heterosporadas')}: produzem ${format.bold('micrósporos')} (originam gametófitos masculinos) e ${format.bold('megásporos')} (originam gametófitos femininos). A ${format.underline('heterosporia')} é um passo evolutivo importante em direção à semente.
-3.  ${format.bold('Dispersão e Germinação dos Esporos:')} Os esporos são liberados e dispersos (geralmente pelo vento). Ao encontrar condições favoráveis (umidade, luz adequada), germinam.
-4.  ${format.bold('Desenvolvimento do Gametófito (')}${format.bold('Protalo')}${format.bold(') (n):')} O esporo germinado desenvolve-se no ${format.bold('protalo')}. Nos grupos isosporados, o protalo é geralmente pequeno (milímetros a poucos centímetros), em forma de coração, verde (fotossintetizante) e de ${format.underline('vida livre')}, fixando-se ao substrato por rizoides. Nos heterosporados, os gametófitos são muito reduzidos e desenvolvem-se dentro da parede do esporo.
-5.  ${format.bold('Produção de Gametas:')} O protalo (nos isosporados) ou os gametófitos separados (nos heterosporados) produzem gametas em gametângios:
-    *   ${format.bold('Anterídios:')} Produzem ${format.bold('anterozoides')} flagelados e móveis.
-    *   ${format.bold('Arquegônios:')} Produzem uma ${format.bold('oosfera')} imóvel.
-6.  ${format.bold('Fecundação (')}${format.italic('Oogamia')}${format.bold('):')} Assim como nas briófitas, a fecundação é ${format.underline('dependente da água')}. Os anterozoides nadam até o arquegônio para fecundar a oosfera.
-7.  ${format.bold('Formação do Zigoto (2n) e Esporófito Jovem:')} O zigoto se desenvolve, ainda ligado ao protalo, formando um ${format.bold('esporófito jovem')}. Inicialmente, o esporófito depende do gametófito para nutrição, mas logo desenvolve suas próprias raízes e folhas, tornando-se independente. O protalo geralmente degenera após o estabelecimento do esporófito.
-8.  ${format.bold('Desenvolvimento do Esporófito Maduro:')} O esporófito jovem cresce e torna-se a planta vascular dominante, completando o ciclo.
-
-A ${format.bold('reprodução assexuada (vegetativa)')} também é comum, principalmente através da fragmentação e crescimento do rizoma, ou pela formação de brotos nas folhas ou raízes em algumas espécies.`,
+      reproduction: `O ciclo de vida das pteridófitas é uma ${format.bold('alternância de gerações heteromórfica')} com ${format.underline('dominância esporofítica')}. A reprodução envolve as seguintes etapas:
+1.  ${format.bold('Esporófito Adulto (2n):')} A planta vascular (samambaia, cavalinha) é o esporófito diploide, a ${format.underline('fase dominante')}. Em estruturas especializadas (geralmente folhas modificadas - ${format.italic('esporofilos')}) ou na face inferior das frondes, localizam-se os ${format.bold('esporângios')}.
+2.  ${format.bold('Meiose e Formação de Esporos (n):')} Dentro dos esporângios, células diploides sofrem ${format.underline('meiose')}, produzindo ${format.bold('esporos haploides (n)')}. A maioria das pteridófitas é ${format.italic('isosporada')} (produz apenas um tipo de esporo), mas algumas (${format.italic('Selaginella, Isoetes')}) são ${format.italic('heterosporadas')} (produzem micrósporos e megásporos).
+3.  ${format.bold('Liberação e Dispersão dos Esporos:')} Os esporângios se abrem (muitas vezes por um mecanismo chamado ${format.italic('anulus')}) e liberam os esporos, que são dispersos pelo vento.
+4.  ${format.bold('Germinação do Esporo e Desenvolvimento do Gametófito (n):')} Sob condições favoráveis (umidade, luz), o esporo germina e se desenvolve no ${format.bold('gametófito')}, chamado ${format.bold('protalo')} (nas espécies isosporadas). O protalo é geralmente pequeno (milímetros a poucos centímetros), de vida livre, fotossintetizante (verde) e tem forma de coração ou irregular. Nas espécies heterosporadas, os micrósporos formam gametófitos masculinos e os megásporos formam gametófitos femininos, ambos muito reduzidos e desenvolvendo-se dentro da parede do esporo.
+5.  ${format.bold('Produção de Gametas (n):')} O protalo (ou os gametófitos micro e macroscópicos nas heterosporadas) produz gametas em gametângios: ${format.bold('anterídios')} (produzem gametas masculinos flagelados – ${format.italic('anterozoides')}) e ${format.bold('arquegônios')} (produzem o gameta feminino – ${format.italic('oosfera')}).
+6.  ${format.bold('Fecundação (Dependente de Água):')} Na presença de ${format.underline('água líquida')}, os anterozoides nadam até o arquegônio e fecundam a oosfera.
+7.  ${format.bold('Formação do Zigoto (2n):')} A fecundação resulta na formação do zigoto diploide (2n) dentro do arquegônio, no protalo.
+8.  ${format.bold('Desenvolvimento do Esporófito Jovem (2n):')} O zigoto se desenvolve por mitoses, formando um embrião que cresce e se diferencia no ${format.bold('esporófito jovem')}, inicialmente dependente do protalo, mas que logo desenvolve suas próprias raízes, caule e folhas, tornando-se independente. O protalo geralmente degenera. O esporófito jovem cresce e se torna a planta adulta, completando o ciclo.`,
+       lifeCycleSteps: [
+        { stepNumber: 1, icon: Trees, title: 'Esporófito (2n)', description: 'Planta vascular, dominante.', color: 'text-emerald-600'},
+        { stepNumber: 2, icon: Recycle, title: 'Meiose', description: 'Nos esporângios, produz esporos.', color: 'text-teal-600'},
+        { stepNumber: 3, icon: CircleDot, title: 'Esporo (n)', description: 'Dispersão e germinação.', color: 'text-amber-600'},
+        { stepNumber: 4, icon: Leaf, title: 'Protalo (n)', description: 'Gametófito pequeno, vida livre.', color: 'text-green-600'},
+        { stepNumber: 5, icon: Droplets, title: 'Fecundação (Água)', description: 'Gameta ♂ nada até gameta ♀.', color: 'text-blue-500'},
+        { stepNumber: 6, icon: Combine, title: 'Zigoto (2n)', description: 'Formado no protalo.', color: 'text-purple-600'},
+        { stepNumber: 7, icon: Sprout, title: 'Esporófito Jovem (2n)', description: 'Cresce independente.', color: 'text-lime-600'},
+      ] as LifeCycleStep[],
       ecology: {
         distribution: `Pteridófitas são encontradas em uma ampla variedade de habitats globalmente, desde regiões árticas até tropicais, mas atingem sua maior diversidade e biomassa em ${format.bold('florestas tropicais e temperadas úmidas e sombreadas')}. Muitas samambaias são componentes importantes do ${format.bold('sub-bosque')} florestal. Um número significativo de espécies é ${format.bold('epífita')} (crescem sobre troncos e galhos de árvores, sem parasitá-las) ou ${format.bold('rupícola')} (crescem sobre rochas). Existem também espécies ${format.underline('aquáticas')} (flutuantes como ${format.italic('Salvinia')} e ${format.italic('Azolla')}, ou submersas como ${format.italic('Isoetes')}) e algumas adaptadas a ambientes mais secos ou expostos, embora a dependência de água para a fecundação limite sua presença em desertos extremos.`,
         ecologicalFunctions: [
@@ -176,21 +181,21 @@ Cientificamente, o estudo das pteridófitas é fundamental para compreender a ${
       ],
       quiz: [
         {
-          question: 'Qual foi a principal inovação evolutiva que permitiu às pteridófitas crescerem mais e colonizarem mais ambientes que as briófitas?',
-          options: ['Produção de sementes', 'Presença de flores e frutos', 'Desenvolvimento de tecido vascular (xilema e floema) lignificado', 'Fase gametofítica dominante'],
-          correctAnswer: 'Desenvolvimento de tecido vascular (xilema e floema) lignificado',
+          question: `Qual foi a principal ${format.bold('inovação evolutiva')} que permitiu às pteridófitas crescerem mais e colonizarem mais ambientes que as briófitas?`,
+          options: ['Produção de sementes', 'Presença de flores e frutos', `Desenvolvimento de ${format.underline('tecido vascular')} (xilema e floema) lignificado`, 'Fase gametofítica dominante'],
+          correctAnswer: `Desenvolvimento de ${format.underline('tecido vascular')} (xilema e floema) lignificado`,
           explanation: `O ${format.bold('tecido vascular')} permitiu transporte eficiente de água e sustentação mecânica, possibilitando maior porte e independência parcial do substrato úmido.`,
         },
         {
-          question: 'Como é chamado o gametófito (fase haploide) das samambaias, que é geralmente pequeno e de vida livre?',
+          question: `Como é chamado o ${format.italic('gametófito')} (fase haploide) das samambaias, que é geralmente pequeno e de vida livre?`,
           options: ['Rizoma', 'Báculo', 'Protalo', 'Esporângio'],
           correctAnswer: 'Protalo',
           explanation: `O ${format.bold('protalo')} é a estrutura haploide que se desenvolve a partir do esporo e produz os gametas (anterozoides e oosfera).`,
         },
         {
-          question: 'Os soros, frequentemente encontrados na face inferior das frondes de samambaias, são agrupamentos de quê?',
-          options: ['Gametas masculinos (anterozoides)', 'Sementes imaturas', 'Esporângios (que produzem esporos)', 'Rizoides para fixação'],
-          correctAnswer: 'Esporângios (que produzem esporos)',
+          question: `Os ${format.bold('soros')}, frequentemente encontrados na face inferior das frondes de samambaias, são agrupamentos de quê?`,
+          options: ['Gametas masculinos (anterozoides)', 'Sementes imaturas', `${format.underline('Esporângios')} (que produzem esporos)`, 'Rizoides para fixação'],
+          correctAnswer: `${format.underline('Esporângios')} (que produzem esporos)`,
           explanation: `Os ${format.bold('esporângios')} são as estruturas onde ocorre a meiose para formar os esporos haploides, e eles geralmente se agrupam formando os ${format.italic('soros')}.`,
         },
       ],
@@ -203,14 +208,14 @@ Cientificamente, o estudo das pteridófitas é fundamental para compreender a ${
     commonName: 'Gimnospermas',
     scientificName: 'Gymnospermae (incluindo Pinophyta, Cycadophyta, Ginkgophyta, Gnetophyta)',
     description: `Plantas vasculares com ${format.bold('sementes "nuas"')} (não protegidas por fruto). Incluem ${format.italic('pinheiros, cicadáceas, ginkgo e gnetófitos')}.`,
-    image: 'https://i.ibb.co/whBVVKKd/image1-0-2.png', // Updated image URL
+    image: 'https://i.ibb.co/whBVVKKd/image1-0-2.png',
     imageHint: 'pine cone branch needles snow',
     vascular: true,
     seeds: true,
     flowers: false,
     fruits: false,
     reproductionType: 'Sementes',
-    waterForReproduction: false, // For fertilization, though pollen might need specific conditions
+    waterForReproduction: false, // For fertilization
     dominantPhase: 'Esporófito',
     habitat: 'Temperado/Frio/Seco',
     details: {
@@ -229,18 +234,32 @@ O ciclo de vida das gimnospermas é fortemente ${format.bold('dominado pela fase
 * ${format.bold('Gnetófitas:')} Variedade de formas foliares, incluindo as folhas coriáceas e alongadas de ${format.italic('Ephedra')}, as folhas largas de ${format.italic('Gnetum')} e as duas únicas folhas basais e persistentes de ${format.italic('Welwitschia mirabilis')}.
 
 A ${format.bold('estrutura reprodutiva')} mais característica das gimnospermas são os ${format.bold('estróbilos')} (cones ou pinhas):
-- ${format.bold('Estóbilos masculinos:')} Geralmente menores e mais efêmeros, produzem os ${format.bold('grãos de pólen')} em microsporângios.
-- ${format.bold('Estóbilos femininos:')} Mais complexos e duradouros, contêm os ${format.bold('óvulos')} (estruturas que contêm o megasporângio, onde se desenvolve o gametófito feminino e a oosfera) sobre as escamas ovulíferas.`,
-      reproduction: `A reprodução das gimnospermas é caracterizada pela independência da água para a fecundação e pela formação da semente. O ciclo é ${format.underline('esporofítico-dominante')} com ${format.underline('heterosporia')}.
-1.  ${format.bold('Esporófito (2n):')} A planta lenhosa (árvore, arbusto) é o esporófito.
-2.  ${format.bold('Formação dos Estróbilos:')} As estruturas reprodutivas são os ${format.bold('estróbilos')} (cones):
-    *   ${format.bold('Estróbilos masculinos (estróbilos polínicos):')} Produzem os ${format.bold('grãos de pólen')}. Em cada microsporângio, células-mãe de micrósporos sofrem meiose para formar ${format.underline('micrósporos')} (n). Cada micrósporo se desenvolve em um ${format.bold('grão de pólen')}, que é o ${format.italic('gametófito masculino')} reduzido, consistindo em poucas células (célula do tubo polínico e célula generativa).
-    *   ${format.bold('Estróbilos femininos (estróbilos ovulíferos):')} Produzem os ${format.bold('óvulos')}. Cada megasporângio (${format.italic('nucelo')}) é envolvido por um ou dois ${format.italic('tegumentos')}, formando o ${format.underline('óvulo')}. Dentro do megasporângio, uma célula-mãe de megásporo sofre meiose para formar quatro ${format.underline('megásporos')} (n). Apenas um megásporo sobrevive e se desenvolve no ${format.bold('gametófito feminino')}, que é multicelular e contém um ou mais ${format.italic('arquegônios')} (estruturas que contêm a oosfera).
-3.  ${format.bold('Polinização:')} O ${format.underline('grão de pólen')} é liberado e transportado pelo vento (principalmente) até o ${format.underline('óvulo')} (localizado no estróbilo feminino). A polinização não é sinônimo de fecundação: o grão de pólen apenas chega perto do óvulo.
-4.  ${format.bold('Formação do Tubo Polínico:')} Após a polinização, o grão de pólen germina e forma o ${format.bold('tubo polínico')}, que cresce através do megasporângio (nucelo) em direção ao arquegônio.
-5.  ${format.bold('Fecundação:')} A ${format.underline('célula generativa')} do grão de pólen se divide e forma dois ${format.italic('espermatozoides')} (gametas masculinos). Um dos espermatozoides fecunda a ${format.underline('oosfera')} (gameta feminino) dentro do arquegônio, formando o ${format.bold('zigoto (2n)')}.
-6.  ${format.bold('Desenvolvimento da Semente:')} O zigoto se desenvolve no ${format.bold('embrião (2n)')}. O megasporângio (nucelo) se desenvolve no ${format.underline('tecido nutritivo')} da semente (${format.bold('endosperma primário')}, n). Os tegumentos do óvulo se desenvolvem no ${format.bold('tegumento da semente')} (casca protetora). Todo o conjunto (embrião + endosperma + tegumento) constitui a ${format.bold('semente')}.
-7.  ${format.bold('Dispersão e Germinação:')} Sob condições ambientais favoráveis (umidade, temperatura, luz), a semente germina. O embrião utiliza as reservas do endosperma primário para crescer e estabelecer-se como um novo esporófito.`,
+- ${format.bold('Estróbilos masculinos:')} Geralmente menores e mais efêmeros, produzem os ${format.bold('grãos de pólen')} em microsporângios.
+- ${format.bold('Estróbilos femininos:')} Mais complexos e duradouros, contêm os ${format.bold('óvulos')} (estruturas que contêm o megasporângio, onde se desenvolve o gametófito feminino e a oosfera) sobre as escamas ovulíferas.`,
+      reproduction: `A reprodução das gimnospermas é caracterizada pela ${format.underline('independência da água para a fecundação')} e pela formação da semente. O ciclo é ${format.underline('esporofítico-dominante')} com ${format.underline('heterosporia')}:
+1.  ${format.bold('Esporófito Adulto (2n):')} A árvore ou arbusto diploide (${format.underline('fase dominante')}) produz ${format.bold('estróbilos')} masculinos e femininos.
+2.  ${format.bold('Formação de Esporos (Meiose):')}
+    *   Nos estróbilos masculinos, células nos microsporângios sofrem ${format.underline('meiose')} para formar ${format.bold('micrósporos (n)')}.
+    *   Nos estróbilos femininos, uma célula no megasporângio (dentro do óvulo) sofre ${format.underline('meiose')} para formar ${format.bold('megásporos (n)')} (geralmente apenas um sobrevive).
+3.  ${format.bold('Desenvolvimento dos Gametófitos (n):')}
+    *   O micrósporo se desenvolve no ${format.bold('grão de pólen')}, que é o gametófito masculino imaturo, contendo poucas células.
+    *   O megásporo se desenvolve dentro do óvulo no ${format.bold('gametófito feminino')} (pluricelular), que contém um ou mais arquegônios, cada um com uma ${format.italic('oosfera')} (gameta feminino). O gametófito feminino também acumula reservas nutritivas (${format.bold('endosperma primário')}, haploide).
+4.  ${format.bold('Polinização:')} O grão de pólen é liberado e transportado (geralmente pelo ${format.underline('vento')} - anemofilia, ou em cicadáceas, por insetos) até o óvulo no estróbilo feminino.
+5.  ${format.bold('Germinação do Grão de Pólen e Tubo Polínico:')} Após a polinização, o grão de pólen germina, formando o ${format.bold('tubo polínico')}. Este tubo cresce através do tecido do óvulo em direção ao arquegônio, um processo que pode levar meses ou até mais de um ano. O tubo polínico transporta os ${format.bold('gametas masculinos')} (formados pela divisão de uma célula geradora no grão de pólen).
+6.  ${format.bold('Fecundação:')} O tubo polínico alcança a oosfera e libera os gametas masculinos. Um gameta masculino se funde com a oosfera, formando o ${format.bold('zigoto (2n)')}. ${format.underline('Não há dupla fecundação')} como nas angiospermas.
+7.  ${format.bold('Formação da Semente:')} O zigoto se desenvolve no ${format.bold('embrião (2n)')} dentro do óvulo. O gametófito feminino serve como tecido nutritivo (${format.italic('endosperma primário')}, n), e o tegumento do óvulo se desenvolve na ${format.bold('casca da semente')}. A estrutura completa (embrião, reservas, casca) é a ${format.bold('semente')}, que está "nua" sobre a escama do estróbilo.
+8.  ${format.bold('Dispersão e Germinação:')} A semente é liberada do estróbilo maduro e dispersa (vento, animais). Sob condições favoráveis, a semente germina, e o embrião cresce, formando um novo esporófito.`,
+       lifeCycleSteps: [
+        { stepNumber: 1, icon: Trees, title: 'Esporófito (2n)', description: 'Árvore/arbusto dominante.', color: 'text-emerald-600'},
+        { stepNumber: 2, icon: Box, title: 'Estróbilos', description: 'Produzem esporos ♂ e ♀.', color: 'text-amber-700'},
+        { stepNumber: 3, icon: Recycle, title: 'Meiose', description: 'Forma micro/megásporos (n).', color: 'text-teal-600'},
+        { stepNumber: 4, icon: Bot, title: 'Gametófitos (n)', description: 'Grão de pólen e óvulo.', color: 'text-cyan-600'},
+        { stepNumber: 5, icon: Wind, title: 'Polinização', description: 'Pólen chega ao óvulo.', color: 'text-gray-500'},
+        { stepNumber: 6, icon: TestTubeDiagonal, title: 'Tubo Polínico', description: 'Leva gameta ♂ ao ♀.', color: 'text-indigo-500'},
+        { stepNumber: 7, icon: Combine, title: 'Fecundação', description: 'Forma zigoto (2n).', color: 'text-purple-600'},
+        { stepNumber: 8, icon: Package, title: 'Semente (nua)', description: 'Embrião + reservas + casca.', color: 'text-yellow-700'},
+        { stepNumber: 9, icon: Sprout, title: 'Germinação', description: 'Novo esporófito cresce.', color: 'text-lime-600'},
+      ] as LifeCycleStep[],
       ecology: {
         distribution: `Gimnospermas têm distribuição global, mas são particularmente dominantes e características de ${format.bold('climas temperados e frios do Hemisfério Norte')}, onde formam extensas florestas boreais (${format.italic('taiga')}) e florestas montanas (${format.italic('pinheiros, abetos, lariços, espruces')}). Muitas coníferas são ${format.underline('extremamente adaptadas')} a invernos rigorosos, neve, ventos fortes e solos pobres ou ácidos. Outros grupos têm distribuições mais restritas: cicadáceas são principalmente tropicais e subtropicais; ${format.italic('Ginkgo')} é nativo da China mas cultivado mundialmente; ${format.italic('Gnetum')} é tropical; ${format.italic('Ephedra')} ocorre em regiões áridas e semi-áridas de ambos os hemisférios; e ${format.italic('Welwitschia')} é endêmica do deserto do Namibe, na África Austral.`,
         ecologicalFunctions: [
@@ -258,7 +277,7 @@ Culturalmente, as gimnospermas, especialmente os pinheiros, possuem diversos sim
 Cientificamente, as gimnospermas são importantes para o estudo da ${format.bold('evolução das plantas terrestres')}, a adaptação a ambientes secos e frios e a biologia da semente.`,
       curiosities: [
         `${format.bold('Longevidade:')} Muitas gimnospermas estão entre as árvores mais ${format.underline('antigas')} do planeta. O pinheiro-de-bristlecone (${format.italic('Pinus longaeva')}) pode viver por mais de 5.000 anos.`,
-        `${format.bold('Maior Árvore:')} A sequoia-gigante (${format.italic('Sequoiadendron giganteum')}) é a ${format.underline('maior árvore em volume')}, atingindo mais de 80 metros de altura e 7 metros de diâmetro.`,
+        `${format.bold('Gigantes e Altas:')} A sequoia-gigante (${format.italic('Sequoiadendron giganteum')}) é a ${format.underline('maior árvore em volume')}, enquanto a sequoia-costeira (${format.italic('Sequoia sempervirens')}) é a ${format.underline('mais alta')}.`,
         `${format.bold('Adaptações a Incêndios:')} Algumas coníferas desenvolveram adaptações para sobreviver e se reproduzir após incêndios florestais, como casca espessa e cones serotinosos (que liberam as sementes apenas após o calor do fogo).`,
         `${format.bold('Veneno e Remédio:')} O teixo (${format.italic('Taxus baccata')}) produz um alcaloide tóxico (taxina), mas dele é extraído o taxol, utilizado no tratamento de câncer.`,
         `${format.bold('Fósseis Vivos:')} O ${format.italic('Ginkgo biloba')} é considerado um "${format.underline('fóssil vivo')}", pois mudou muito pouco nos últimos 200 milhões de anos.`,
@@ -266,21 +285,21 @@ Cientificamente, as gimnospermas são importantes para o estudo da ${format.bold
       ],
       quiz: [
         {
-          question: 'Qual característica reprodutiva distingue as gimnospermas das pteridófitas?',
-          options: ['Dependência da água para a fecundação', 'Presença de tecidos vasculares', 'Produção de sementes', 'Alternância de gerações'],
-          correctAnswer: 'Produção de sementes',
+          question: `Qual característica reprodutiva distingue as gimnospermas das pteridófitas?`,
+          options: ['Dependência da água para a fecundação', 'Presença de tecidos vasculares', `Produção de ${format.bold('sementes')}`, 'Alternância de gerações'],
+          correctAnswer: `Produção de ${format.bold('sementes')}`,
           explanation: `As gimnospermas são ${format.bold('espermatófitas')}, ou seja, produzem sementes, enquanto as pteridófitas são ${format.bold('esporófitas')}, ou seja, reproduzem-se por esporos.`,
         },
         {
-          question: 'O que são os estróbilos (cones) encontrados nas gimnospermas?',
-          options: ['Folhas modificadas para fotossíntese', 'Raízes aéreas para absorção de água', 'Estruturas reprodutivas que contêm os esporângios', 'Gametófitos independentes'],
-          correctAnswer: 'Estruturas reprodutivas que contêm os esporângios',
+          question: `O que são os ${format.bold('estróbilos')} (cones) encontrados nas gimnospermas?`,
+          options: ['Folhas modificadas para fotossíntese', 'Raízes aéreas para absorção de água', `Estruturas reprodutivas que contêm os ${format.underline('esporângios')}`, 'Gametófitos independentes'],
+          correctAnswer: `Estruturas reprodutivas que contêm os ${format.underline('esporângios')}`,
           explanation: `Os ${format.bold('estróbilos')} são cones que abrigam os ${format.underline('esporângios')} (estruturas produtoras de esporos) e os ${format.underline('óvulos')}, relacionados à reprodução sexuada.`,
         },
         {
-          question: 'O termo "semente nua" nas gimnospermas se refere a quê?',
-          options: ['Ausência de endosperma na semente', 'Semente não protegida por um fruto', 'Semente dispersa pela água', 'Ausência de embrião na semente'],
-          correctAnswer: 'Semente não protegida por um fruto',
+          question: `O termo "${format.underline('semente nua')}" nas gimnospermas se refere a quê?`,
+          options: ['Ausência de endosperma na semente', `Semente ${format.bold('não protegida')} por um fruto`, 'Semente dispersa pela água', 'Ausência de embrião na semente'],
+          correctAnswer: `Semente ${format.bold('não protegida')} por um fruto`,
           explanation: `As gimnospermas possuem sementes que ${format.underline('não são envolvidas por um ovário (fruto)')}, diferentemente das angiospermas. A semente fica exposta nas escamas do estróbilo.`,
         },
       ],
@@ -291,7 +310,7 @@ Cientificamente, as gimnospermas são importantes para o estudo da ${format.bold
     commonName: 'Angiospermas',
     scientificName: 'Angiospermae / Magnoliophyta',
     description: `Plantas vasculares com ${format.bold('flores e frutos')} (protegendo a semente). O grupo de plantas mais diverso.`,
-    image: 'https://i.ibb.co/Wvjp4fLp/image1-0-3.png', // Updated image URL
+    image: 'https://i.ibb.co/Wvjp4fLp/image1-0-3.png',
     imageHint: 'colorful wildflowers meadow spring',
     vascular: true,
     seeds: true,
@@ -309,24 +328,46 @@ A ${format.bold('flor')} é uma estrutura complexa especializada na reprodução
 O ciclo de vida das angiospermas é dominado pela fase ${format.bold('esporofítica (diploide, 2n)')}. O ${format.underline('gametófito (haploide, n)')} é muito reduzido e depende nutricionalmente do esporófito. Assim como nas gimnospermas, as angiospermas apresentam ${format.underline('heterosporia')}: micrósporos se desenvolvem em grãos de pólen (gametófitos masculinos) e megásporos se desenvolvem em sacos embrionários (gametófitos femininos) dentro dos óvulos. A ${format.bold('dupla fecundação')} é um evento único nas angiospermas.`,
       anatomy: `As angiospermas apresentam uma grande diversidade de estruturas vegetativas e reprodutivas, mas compartilham algumas características anatômicas fundamentais:
 - ${format.bold('Raízes:')} Sistemas radiculares variados, desde raízes pivotantes profundas até sistemas fasciculados fibrosos. Podem apresentar adaptações para armazenamento de reservas (raízes tuberosas), fixação (raízes grampiformes) ou respiração (pneumatóforos).
-- ${format.bold('Caule:')} Variados em forma, tamanho e estrutura. Podem ser herbáceos (flexíveis e não lenhosos) ou lenhosos (rígidos e com crescimento secundário). O ${format.bold('crescimento secundário')}, a partir do ${format.underline('câmbio vascular')}, permite o aumento em diâmetro e a formação de árvores de grande porte.
+- ${format.bold('Caule:')} Variados em forma, tamanho e estrutura. Podem ser herbáceos (flexíveis e não lenhosos) ou lenhosos (rígidos e com crescimento secundário). O ${format.bold('crescimento secundário')}, a partir do ${format.underline('câmbio vascular')}, permite o aumento em diâmetro e a formação de árvores de grande porte. O xilema das angiospermas é mais complexo, contendo, além de traqueídes, os ${format.bold('elementos de vaso')}, que são mais eficientes na condução de água.
 - ${format.bold('Folhas:')} Apresentam uma enorme diversidade de formas, tamanhos, texturas e padrões de nervação. A morfologia foliar é altamente influenciada pelo ambiente.
-- ${format.bold('Flor:')} A estrutura reprodutiva característica. Tipicamente, uma flor completa consiste em:
-*   ${format.bold('Sépalas:')} Protegem o botão floral.
-*   ${format.bold('Pétalas:')} Atração de polinizadores.
-*   ${format.bold('Estames:')} Órgãos masculinos (produzem o pólen).
-*   ${format.bold('Carpelos:')} Órgãos femininos (contêm os óvulos). O ovário do carpelo se desenvolve no fruto.
+- ${format.bold('Flor:')} A estrutura reprodutiva característica. Tipicamente, uma flor completa consiste em quatro verticilos de folhas modificadas (${format.italic('antófilos')}), inseridos em um receptáculo:
+* ${format.bold('Cálice:')} Formado pelas ${format.bold('sépalas')}, geralmente verdes, que protegem o botão floral.
+* ${format.bold('Corola:')} Formada pelas ${format.bold('pétalas')}, frequentemente coloridas e vistosas, para ${format.underline('atração de polinizadores')}.
+* ${format.bold('Androceu:')} Conjunto dos ${format.bold('estames')}, os órgãos masculinos. Cada estame geralmente consiste em um filete e uma antera, onde o ${format.bold('pólen')} é produzido.
+* ${format.bold('Gineceu:')} Conjunto dos ${format.bold('carpelos')}, os órgãos femininos. Pode consistir em um ou mais carpelos, livres ou fundidos, formando o ${format.bold('pistilo')}. Cada pistilo geralmente tem três partes: ${format.bold('estigma')} (superfície receptiva ao pólen), ${format.bold('estilete')} (conecta o estigma ao ovário) e ${format.bold('ovário')} (parte basal que contém os ${format.bold('óvulos')}).
 
-O ${format.bold('fruto')} é um ovário maduro que protege a semente e auxilia na dispersão. Apresenta uma grande diversidade de formas, tamanhos, cores e mecanismos de dispersão.`,
-      reproduction: `O ciclo de vida das angiospermas é caracterizado pela ${format.underline('dominância do esporófito')}, ${format.underline('heterosporia')}, ${format.underline('polinização')}, ${format.underline('fecundação dupla')} e formação de ${format.underline('sementes protegidas por frutos')}.
-1.  ${format.bold('Esporófito (2n):')} A planta (árvore, arbusto, erva) é o esporófito.
-2.  ${format.bold('Formação das Flores:')} As flores são as estruturas reprodutivas.
-    *   ${format.bold('Estames (órgãos masculinos):')} Nas ${format.italic('anteras')} dos estames, células-mãe de micrósporos sofrem meiose para formar ${format.underline('micrósporos (n)')}. Cada micrósporo se desenvolve em um ${format.bold('grão de pólen')} (gametófito masculino), contendo duas células: a ${format.italic('célula do tubo polínico')} e a ${format.italic('célula generativa')}.
-    *   ${format.bold('Carpelos (órgãos femininos):')} Dentro do ${format.underline('ovário')} do carpelo, os ${format.bold('óvulos')} contêm um ${format.italic('megasporângio')}. Uma célula-mãe de megásporo sofre meiose para formar quatro ${format.underline('megásporos (n)')}. Apenas um megásporo sobrevive e se desenvolve no ${format.bold('saco embrionário')} (gametófito feminino), que é reduzido e contém tipicamente oito núcleos haploides, incluindo a ${format.italic('oosfera')} (gameta feminino) e dois ${format.italic('núcleos polares')}.
-3.  ${format.bold('Polinização:')} O grão de pólen é transferido para o ${format.bold('estigma')} (parte do carpelo).
-4.  ${format.bold('Fecundação:')} O grão de pólen germina e forma o ${format.bold('tubo polínico')}, que cresce através do estilete até o ovário e atinge o óvulo. A ${format.underline('célula generativa')} se divide em dois ${format.italic('espermatozoides')}. Ocorre a ${format.bold('dupla fecundação')}: um espermatozoide fecunda a ${format.underline('oosfera')}, formando o ${format.bold('zigoto (2n)')}, que dará origem ao embrião. O outro espermatozoide se funde com os ${format.underline('dois núcleos polares')}, formando o ${format.bold('endosperma (3n)')}, um tecido nutritivo para o embrião.
-5.  ${format.bold('Formação da Semente e do Fruto:')} O ${format.underline('óvulo')} se desenvolve na ${format.bold('semente')}, com o embrião e o endosperma envolvidos por um tegumento protetor. O ${format.underline('ovário')} se desenvolve no ${format.bold('fruto')}, que protege a semente e auxilia na dispersão.
-6.  ${format.bold('Dispersão e Germinação:')} A semente é dispersa e, em condições favoráveis, germina, dando origem a um novo esporófito.`,
+Após a fecundação, o ovário se desenvolve no ${format.bold('fruto')}, e os óvulos se desenvolvem nas ${format.bold('sementes')}. A ${format.underline('semente')} contém o embrião (2n) e um tecido nutritivo, o ${format.bold('endosperma secundário (3n)')}, resultante da dupla fecundação.`,
+      reproduction: `O ciclo de vida das angiospermas é caracterizado pela ${format.underline('dominância do esporófito')}, ${format.underline('heterosporia')}, ${format.underline('polinização')}, ${format.underline('fecundação dupla')} e formação de ${format.underline('sementes protegidas por frutos')}:
+1.  ${format.bold('Esporófito Adulto (2n):')} A planta com flor (herbácea ou lenhosa) é o esporófito diploide, a ${format.underline('fase dominante')}.
+2.  ${format.bold('Formação de Esporos (Meiose na Flor):')}
+    *   Nas ${format.bold('anteras')} (parte dos estames), células diploides sofrem ${format.underline('meiose')} para formar ${format.bold('micrósporos (n)')}.
+    *   Dentro dos ${format.bold('óvulos')} (no ovário), uma célula diploide sofre ${format.underline('meiose')} para formar ${format.bold('megásporos (n)')} (geralmente apenas um sobrevive).
+3.  ${format.bold('Desenvolvimento dos Gametófitos (n):')}
+    *   O micrósporo se desenvolve no ${format.bold('grão de pólen')}, o gametófito masculino, que contém duas células: a célula do tubo e a célula geradora.
+    *   O megásporo se desenvolve dentro do óvulo no ${format.bold('saco embrionário')}, o gametófito feminino, que tipicamente contém sete células e oito núcleos, incluindo a ${format.italic('oosfera')} (gameta feminino) e os dois ${format.italic('núcleos polares')}.
+4.  ${format.bold('Polinização:')} O grão de pólen é transferido da antera para o ${format.bold('estigma')} do carpelo. A polinização pode ser feita por diversos agentes: animais (${format.underline('zoofilia')}, como insetos, aves, morcegos), vento (${format.underline('anemofilia')}) ou água (${format.underline('hidrofilia')}).
+5.  ${format.bold('Germinação do Grão de Pólen e Tubo Polínico:')} O pólen germina no estigma, e a célula do tubo forma o ${format.bold('tubo polínico')}, que cresce através do estilete até o óvulo. A célula geradora se divide formando ${format.underline('dois gametas masculinos')}.
+6.  ${format.bold('Dupla Fecundação:')} O tubo polínico penetra no saco embrionário e libera os dois gametas masculinos:
+    *   Um gameta masculino fecunda a ${format.italic('oosfera')}, formando o ${format.bold('zigoto (2n)')}.
+    *   O outro gameta masculino se funde com os ${format.italic('núcleos polares')}, formando a célula-mãe do ${format.bold('endosperma (3n)')}. Este evento é ${format.underline('exclusivo das angiospermas')}.
+7.  ${format.bold('Formação da Semente e do Fruto:')}
+    *   O zigoto (2n) se desenvolve no ${format.bold('embrião (2n)')}.
+    *   A célula-mãe do endosperma (3n) se multiplica formando o ${format.bold('endosperma secundário (3n)')}, um tecido nutritivo para o embrião (em algumas espécies, as reservas são transferidas para os cotilédones).
+    *   O óvulo inteiro se transforma na ${format.bold('semente')}, contendo o embrião, o endosperma (ou cotilédones com reservas) e a casca (derivada dos tegumentos do óvulo).
+    *   O ${format.bold('ovário')} da flor se desenvolve no ${format.bold('fruto')}, que ${format.underline('envolve a(s) semente(s)')}. Outras partes da flor podem participar da formação do fruto (${format.italic('pseudofruto')}).
+8.  ${format.bold('Dispersão e Germinação:')} O fruto maduro auxilia na ${format.underline('dispersão')} das sementes por diversos mecanismos (animais que comem o fruto, vento que carrega frutos alados, água, etc.). Sob condições favoráveis, a semente germina e o embrião cresce, formando um novo esporófito.`,
+       lifeCycleSteps: [
+        { stepNumber: 1, icon: Trees, title: 'Esporófito (2n)', description: 'Planta dominante, com flor.', color: 'text-emerald-600'},
+        { stepNumber: 2, icon: Flower, title: 'Flor', description: 'Produz pólen (♂) e óvulo (♀).', color: 'text-pink-500'},
+        { stepNumber: 3, icon: Recycle, title: 'Meiose', description: 'Forma micro/megásporos (n).', color: 'text-teal-600'},
+        { stepNumber: 4, icon: Bot, title: 'Gametófitos (n)', description: 'Grão de pólen e saco embrionário.', color: 'text-cyan-600'},
+        { stepNumber: 5, icon: Wind, title: 'Polinização', description: 'Pólen chega ao estigma.', color: 'text-gray-500'},
+        { stepNumber: 6, icon: TestTubeDiagonal, title: 'Tubo Polínico', description: 'Cresce até o óvulo.', color: 'text-indigo-500'},
+        { stepNumber: 7, icon: Sparkles, title: 'Dupla Fecundação', description: 'Forma zigoto (2n) e endosperma (3n).', color: 'text-yellow-500'},
+        { stepNumber: 8, icon: Package, title: 'Semente', description: 'Embrião + endosperma + casca.', color: 'text-yellow-700'},
+        { stepNumber: 9, icon: Apple, title: 'Fruto', description: 'Ovário maduro dispersa semente.', color: 'text-red-600'},
+        { stepNumber: 10, icon: Sprout, title: 'Germinação', description: 'Nova planta cresce.', color: 'text-lime-600'},
+      ] as LifeCycleStep[],
       ecology: {
         distribution: `As angiospermas são encontradas em praticamente ${format.underline('todos os habitats terrestres')}, desde desertos áridos até florestas tropicais úmidas, desde as regiões polares até o equador, e também em ambientes aquáticos (água doce e salgada). Sua grande diversidade e capacidade de adaptação permitiram que colonizassem uma variedade incrível de nichos ecológicos.`,
         ecologicalFunctions: [
@@ -355,25 +396,24 @@ Cientificamente, são importantes para o estudo da ${format.bold('evolução veg
       ],
       quiz: [
         {
-          question: 'Qual é a estrutura reprodutiva característica das angiospermas?',
+          question: `Qual é a estrutura reprodutiva ${format.underline('característica')} das angiospermas?`,
           options: ['Estóbilo', 'Soro', 'Flor', 'Cone'],
           correctAnswer: 'Flor',
           explanation: `As ${format.bold('flores')} são estruturas complexas especializadas na reprodução sexuada, que atraem polinizadores e promovem a fecundação.`,
         },
         {
-          question: 'Qual processo é exclusivo das angiospermas e resulta na formação do embrião e do endosperma?',
+          question: `Qual processo é ${format.underline('exclusivo')} das angiospermas e resulta na formação do embrião e do endosperma?`,
           options: ['Polinização cruzada', 'Fecundação simples', 'Fecundação dupla', 'Dispersão por animais'],
           correctAnswer: 'Fecundação dupla',
-          explanation: `Na ${format.bold('fecundação dupla')}, um espermatozoide fecunda a oosfera (formando o zigoto) e outro se funde aos núcleos polares (formando o endosperma).`,
+          explanation: `Na ${format.bold('fecundação dupla')}, um espermatozoide fecunda a oosfera (formando o zigoto) e outro se funde aos núcleos polares (formando o endosperma, tipicamente 3n).`,
         },
         {
-          question: 'Qual é a função do fruto nas angiospermas?',
-          options: ['Atrair polinizadores', 'Realizar a fotossíntese', 'Proteger e auxiliar na dispersão da semente', 'Absorver água do solo'],
-          correctAnswer: 'Proteger e auxiliar na dispersão da semente',
+          question: `Qual é a função do ${format.bold('fruto')} nas angiospermas?`,
+          options: ['Atrair polinizadores', 'Realizar a fotossíntese', `Proteger e auxiliar na ${format.underline('dispersão')} da semente`, 'Absorver água do solo'],
+          correctAnswer: `Proteger e auxiliar na ${format.underline('dispersão')} da semente`,
           explanation: `O ${format.bold('fruto')} protege a semente em desenvolvimento e facilita sua dispersão por diversos agentes (animais, vento, água).`,
         },
       ],
     },
   },
 ];
-

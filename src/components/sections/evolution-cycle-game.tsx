@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -50,7 +49,7 @@ const allEvolutionEvents: EvolutionEvent[] = [
     id: 5,
     title: 'Flores e Frutos',
     group: 'Angiospermas',
-    description: 'Desenvolvimento de flores e frutos, levando a grande diversificação.',
+    description: 'Desenvolvimento de flores e frutos, leading to great diversification.',
     correctOrder: 4,
   },
 ];
