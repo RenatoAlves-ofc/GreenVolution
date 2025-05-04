@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, LandPlot, Network, Package, Flower, ArrowRight, ArrowDown, Dna } from 'lucide-react'; // Added Dna, ArrowDown
+import { Waves, LandPlot, Network, Package, Flower, Dna } from 'lucide-react'; // Added Dna, replaced ArrowDown
 import { cn } from '@/lib/utils';
 
 // Helper function to format text (bold, italic, underline)
@@ -16,7 +16,7 @@ function formatText(text: string): string {
 }
 
 
-// Define timeline events using the formatText helper
+// Define timeline events using the formatText helper and add icons
 const timelineEvents = [
   {
     id: 1,
@@ -78,13 +78,14 @@ export function EvolutionTimeline() {
             { threshold: 0.1 } // Trigger when 10% of the section is visible
         );
 
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
+        const currentRef = sectionRef.current; // Capture ref value
+        if (currentRef) {
+            observer.observe(currentRef);
         }
 
         return () => {
-            if (sectionRef.current) {
-                observer.unobserve(sectionRef.current);
+            if (currentRef) {
+                observer.unobserve(currentRef); // Use captured value in cleanup
             }
         };
     }, []);
@@ -105,11 +106,11 @@ export function EvolutionTimeline() {
         {/* Timeline visualization - Alternating Left/Right */}
         <div className="relative w-full max-w-4xl mx-auto py-8"> {/* Added padding */}
            {/* Central Vertical Line */}
-           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border/50 rounded-full -translate-x-1/2 hidden md:block"></div>
+           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border/50 rounded-full -translate-x-1/2 hidden md:block" aria-hidden="true"></div>
 
-           <div className="space-y-12 md:space-y-0"> {/* Increased spacing for vertical */}
+           <div className="space-y-12 md:space-y-0"> {/* Increased spacing for vertical mobile */}
             {timelineEvents.map((event, index) => {
-                const isLeft = index % 2 === 0;
+                const isLeft = index % 2 === 0; // Index 0 is left, 1 is right, 2 is left...
                 return (
                     <div
                       key={event.id}
@@ -119,7 +120,7 @@ export function EvolutionTimeline() {
                         isVisible ? `opacity-100 translate-y-0` : 'opacity-0 translate-y-5',
                          // Alternating alignment for md+ screens
                          "md:justify-start", // Base alignment
-                         isLeft ? "md:flex-row" : "md:flex-row-reverse",
+                         isLeft ? "md:flex-row" : "md:flex-row-reverse", // Apply row-reverse for odd indices (right side)
                          // Mobile: always vertical column
                          "flex-col md:flex-row"
                       )}
@@ -144,17 +145,18 @@ export function EvolutionTimeline() {
                                     </div>
                                 </CardHeader>
                                 <CardContent className="pt-0">
+                                    {/* Use dangerouslySetInnerHTML to render formatted text */}
                                     <p className="text-sm text-foreground/80" dangerouslySetInnerHTML={{ __html: event.description }}/>
                                 </CardContent>
                             </Card>
                         </div>
 
                          {/* Central Icon/Dot on the line (visible on md+) */}
-                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block z-10"></div>
+                        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background hidden md:block z-10" aria-hidden="true"></div>
                         {/* Vertical line for mobile */}
-                        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-border/30 md:hidden"></div>
+                        <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-0.5 bg-border/30 md:hidden" aria-hidden="true"></div>
                          {/* Connector point for mobile */}
-                         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background md:hidden"></div>
+                         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background md:hidden" aria-hidden="true"></div>
                           {/* Space element for mobile layout */}
                           <div className="h-8 md:hidden"></div>
 
