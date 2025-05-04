@@ -166,6 +166,9 @@ export function CuriositiesPlantOfTheDay() {
     const [visibleCuriosities, setVisibleCuriosities] = useState<Curiosity[]>([]);
     const [shuffledCuriosities, setShuffledCuriosities] = useState([...allCuriositiesData]);
     const [isRefreshing, setIsRefreshing] = useState(false); // State for refresh animation
+    const [isVisible, setIsVisible] = useState(false);
+    const sectionRef = React.useRef<HTMLDivElement>(null);
+
 
     const shuffleArray = (array: any[]) => {
         let currentIndex = array.length, randomIndex;
@@ -190,6 +193,32 @@ export function CuriositiesPlantOfTheDay() {
     };
 
     useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        setIsVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.1 } // Trigger when 10% is visible
+        );
+
+        const currentRef = sectionRef.current;
+        if (currentRef) {
+            observer.observe(currentRef);
+        }
+
+        return () => {
+            if (currentRef) {
+                observer.unobserve(currentRef);
+            }
+        };
+    }, []);
+
+
+    useEffect(() => {
         const randomPlantIndex = Math.floor(Math.random() * plantOfTheDayData.length);
         setCurrentPlantIndex(randomPlantIndex);
         setCurrentPlant(plantOfTheDayData[randomPlantIndex]);
@@ -202,21 +231,28 @@ export function CuriositiesPlantOfTheDay() {
 
 
   return (
-    <section id="curiosities" className="py-16 md:py-24 bg-background">
+    <section
+      id="curiosities"
+      ref={sectionRef}
+      className={cn(
+          "py-16 md:py-24 bg-background transition-opacity duration-1000 ease-out",
+           isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
+      )}
+    >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
            {/* Simplified Heading */}
-           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3" />
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
+           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3 animate-fade-in" />
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '100ms' }}>
             <span className="underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-4 text-lg text-foreground/80">
+          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '200ms' }}>
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className="mb-16">
+        <div className={cn("mb-16 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' }}>
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
              <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta Inspiradora do Dia</strong>
           </h3>
@@ -245,7 +281,7 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Curiosities Grid */}
-        <div>
+        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ transitionDelay: isVisible ? '500ms' : '0ms' }}>
           <div className="flex items-center justify-center gap-3 mb-8">
             <h3 className="text-2xl font-semibold tracking-tight text-center">
               <strong className="font-semibold text-primary">Fatos Curiosos</strong>
@@ -259,13 +295,14 @@ export function CuriositiesPlantOfTheDay() {
                 visibleCuriosities.map((curiosity, index) => (
                 <Card key={`${curiosity.title}-${index}`} className={cn(
                     "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card", // Ensure bg-card
-                    "animate-fade-in" // Use standard fade-in
+                     // Apply staggered fade-in to curiosity cards once section is visible
+                    isVisible ? "animate-fade-in" : "opacity-0"
                    )}
-                   style={{ animationDelay: `${index * 100}ms` }}
+                   style={{ animationDelay: isVisible ? `${500 + index * 100}ms` : '0ms' }} // Stagger animation delay relative to section
                 >
                     <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3"> {/* Increased gap */}
                       <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
-                      <CardTitle as="h5" className="text-base font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle> {/* Use h5 */}
+                      <CardTitle as="h4" className="text-base font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle> {/* Use h5 */}
                     </CardHeader>
                     <CardContent className="flex-grow pt-0"> {/* Remove top padding */}
                       {/* Use prose for better text formatting */}

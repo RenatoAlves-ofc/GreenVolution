@@ -1,3 +1,4 @@
+
 'use client';
 
 import React from 'react';
@@ -73,21 +74,64 @@ const renderFeature = (label: string, icon: React.ElementType, value: boolean | 
 
 
 export function PlantGroups() {
+  const [isVisible, setIsVisible] = React.useState(false);
+  const sectionRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+      const observer = new IntersectionObserver(
+          (entries) => {
+              entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                      setIsVisible(true);
+                      observer.unobserve(entry.target);
+                  }
+              });
+          },
+          { threshold: 0.1 } // Trigger when 10% is visible
+      );
+
+      const currentRef = sectionRef.current;
+      if (currentRef) {
+          observer.observe(currentRef);
+      }
+
+      return () => {
+          if (currentRef) {
+              observer.unobserve(currentRef);
+          }
+      };
+  }, []);
+
   return (
-    <section id="plant-groups" className="py-16 md:py-24 bg-gradient-to-b from-background via-secondary/5 to-background">
+    <section
+      id="plant-groups"
+      ref={sectionRef}
+      className={cn(
+          "py-16 md:py-24 bg-gradient-to-b from-background via-secondary/5 to-background transition-opacity duration-1000 ease-out",
+          isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
+      )}
+    >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-16"> {/* Increased bottom margin */}
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in">
             Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
           </h2>
-          <p className="mt-4 text-lg sm:text-xl text-foreground/80">
+          <p className="mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '150ms' }}>
             Conheça as características únicas de <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> e <strong className="font-semibold text-foreground">Angiospermas</strong>.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto"> {/* Increased gap */}
-          {plantGroupsData.map((group) => (
-            <Card key={group.id} className="flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/60 hover:-translate-y-1.5 group bg-card"> {/* Ensure bg-card */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
+          {plantGroupsData.map((group, index) => (
+            <Card
+              key={group.id}
+              className={cn(
+                  "flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/60 hover:-translate-y-1.5 group bg-card",
+                  // Apply staggered fade-in to cards once section is visible
+                  isVisible ? "animate-fade-in" : "opacity-0"
+              )}
+              style={{ animationDelay: isVisible ? `${index * 150}ms` : '0ms' }} // Stagger card animation
+            >
               <CardHeader className="pb-4 pt-5"> {/* Adjusted padding */}
                 <CardTitle className="text-2xl font-bold text-primary">{group.commonName}</CardTitle>
                 <CardDescription className="italic text-muted-foreground">{group.scientificName}</CardDescription>
