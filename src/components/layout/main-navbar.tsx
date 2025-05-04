@@ -4,9 +4,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Menu, Leaf } from 'lucide-react';
+import { Menu, Leaf, Sun, Moon } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { useTheme } from 'next-themes';
 
 const navItems = [
   { href: '#introduction', label: 'Introdução' },
@@ -16,6 +17,50 @@ const navItems = [
   { href: '#games', label: 'Jogos' },
   { href: '#chatbot', label: 'Chatbot' },
 ];
+
+// Theme Toggle Component (Simplified for Navbar integration)
+function ThemeToggleButton() {
+  const [mounted, setMounted] = React.useState(false);
+  const { theme, setTheme } = useTheme();
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(theme === 'light' ? 'dark' : 'light');
+  };
+
+  // Render a placeholder button server-side or before mount
+  if (!mounted) {
+    return (
+      <Button variant="ghost" size="icon" disabled className="h-8 w-8 sm:h-9 sm:w-9 rounded-full">
+        <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
+      </Button>
+    );
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggleTheme}
+      className={cn(
+          "rounded-full h-8 w-8 sm:h-9 sm:w-9", // Consistent size
+          "hover:bg-accent/10 transition-colors duration-200" // Hover effect
+      )}
+      aria-label={`Mudar para tema ${theme === 'light' ? 'escuro' : 'claro'}`}
+    >
+      {theme === 'light' ? (
+        <Sun className="h-4 w-4 sm:h-5 sm:w-5 text-primary transition-transform duration-300 rotate-0 scale-100" />
+      ) : (
+        <Moon className="h-4 w-4 sm:h-5 sm:w-5 text-primary transition-transform duration-300 rotate-0 scale-100" />
+      )}
+      <span className="sr-only">Toggle theme</span>
+    </Button>
+  );
+}
+
 
 export function MainNavbar() {
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
@@ -98,12 +143,14 @@ export function MainNavbar() {
               {item.label}
             </Link>
           ))}
-          {/* Removed ThemeToggle from here */}
+          {/* Add Theme Toggle Button Here for Desktop */}
+          <ThemeToggleButton />
         </div>
 
         {/* Mobile Navigation */}
         <div className="md:hidden flex items-center">
-           {/* Removed ThemeToggle from here */}
+           {/* Add Theme Toggle Button Next to Menu Trigger */}
+           <ThemeToggleButton />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="ml-2 hover:bg-accent/10 rounded-full transition-colors">

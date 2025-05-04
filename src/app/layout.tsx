@@ -4,7 +4,7 @@ import { Inter, Poppins, Playfair_Display, JetBrains_Mono, IBM_Plex_Mono } from 
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
-import { FixedThemeToggle } from '@/components/layout/fixed-theme-toggle'; // Import the new component
+// Removed import: import { FixedThemeToggle } from '@/components/layout/fixed-theme-toggle';
 import { cn } from '@/lib/utils';
 
 // Font definitions
@@ -65,7 +65,7 @@ export default function RootLayout({
         >
           {/* Base layout structure */}
           {children}
-          <FixedThemeToggle /> {/* Add the fixed toggle here */}
+          {/* Removed FixedThemeToggle */}
           <Toaster />
         </ThemeProvider>
       </body>
