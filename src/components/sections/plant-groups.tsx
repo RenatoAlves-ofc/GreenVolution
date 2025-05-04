@@ -1,4 +1,7 @@
 
+'use client';
+
+import React, { useState } from 'react';
 import Image from 'next/image';
 import {
   Network, // For Vascular Tissue
@@ -11,96 +14,18 @@ import {
   CheckCircle2,
   XCircle,
   ExternalLink,
+  BookOpen, // Icon for "Saiba Mais"
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from '@/components/ui/dialog';
+import { PlantGroupDetails } from './plant-group-details'; // Import the new details component
+import type { PlantGroupData } from '@/types/plant-group-types'; // Import type from a shared file
+import { plantGroupsData } from '@/data/plant-groups-data'; // Import data from a separate file
 
-type PlantGroupData = {
-  id: string;
-  commonName: string;
-  scientificName: string;
-  description: string;
-  image: string;
-  imageHint: string;
-  vascular: boolean;
-  seeds: boolean;
-  flowers: boolean;
-  fruits: boolean;
-  reproduction: 'Esporos' | 'Sementes';
-  waterForReproduction: boolean;
-  dominantPhase: 'Gametófito' | 'Esporófito';
-  habitat: string;
-};
-
-const plantGroupsData: PlantGroupData[] = [
-  {
-    id: 'briofitas',
-    commonName: 'Briófitas',
-    scientificName: 'Bryophyta sensu lato',
-    description: 'Pequenas plantas avasculares, pioneiras na colonização terrestre. Incluem musgos, hepáticas e antóceros.',
-    image: 'https://picsum.photos/seed/briofitas/400/300',
-    imageHint: 'moss close up rocks',
-    vascular: false,
-    seeds: false,
-    flowers: false,
-    fruits: false,
-    reproduction: 'Esporos',
-    waterForReproduction: true,
-    dominantPhase: 'Gametófito',
-    habitat: 'Úmido/Sombra',
-  },
-  {
-    id: 'pteridofitas',
-    commonName: 'Pteridófitas',
-    scientificName: 'Pteridophyta / Monilophyta',
-    description: 'Primeiras plantas vasculares, permitindo maior porte. Incluem samambaias, avencas e cavalinhas.',
-    image: 'https://picsum.photos/seed/pteridofitas/400/300',
-    imageHint: 'fern leaves forest floor',
-    vascular: true,
-    seeds: false,
-    flowers: false,
-    fruits: false,
-    reproduction: 'Esporos',
-    waterForReproduction: true,
-    dominantPhase: 'Esporófito',
-    habitat: 'Úmido/Sombra',
-  },
-  {
-    id: 'gimnospermas',
-    commonName: 'Gimnospermas',
-    scientificName: 'Gymnospermae',
-    description: 'Plantas vasculares com sementes "nuas" (sem frutos). Incluem pinheiros, cicadáceas e ginkgo.',
-    image: 'https://picsum.photos/seed/gimnospermas/400/300',
-    imageHint: 'pine cone branch tree',
-    vascular: true,
-    seeds: true,
-    flowers: false,
-    fruits: false,
-    reproduction: 'Sementes',
-    waterForReproduction: false,
-    dominantPhase: 'Esporófito',
-    habitat: 'Temperado/Frio',
-  },
-  {
-    id: 'angiospermas',
-    commonName: 'Angiospermas',
-    scientificName: 'Angiospermae / Magnoliophyta',
-    description: 'Grupo mais diverso, com flores e frutos protegendo as sementes. Dominam a maioria dos ecossistemas terrestres.',
-    image: 'https://picsum.photos/seed/angiospermas/400/300',
-    imageHint: 'colorful flowers garden field',
-    vascular: true,
-    seeds: true,
-    flowers: true,
-    fruits: true,
-    reproduction: 'Sementes',
-    waterForReproduction: false,
-    dominantPhase: 'Esporófito',
-    habitat: 'Diversos',
-  },
-];
 
 const featuresMap: { [K in keyof Partial<PlantGroupData>]: { label: string; icon: React.ElementType } } = {
     vascular: { label: 'Tecido Vascular', icon: Network },
@@ -108,7 +33,7 @@ const featuresMap: { [K in keyof Partial<PlantGroupData>]: { label: string; icon
     flowers: { label: 'Flores', icon: Flower2 },
     fruits: { label: 'Frutos', icon: Apple },
     waterForReproduction: { label: 'Dependência de Água (Rep.)', icon: Droplets },
-    reproduction: { label: 'Tipo de Reprodução', icon: Sprout },
+    reproductionType: { label: 'Tipo de Reprodução', icon: Sprout },
 };
 
 const renderFeature = (label: string, icon: React.ElementType, value: boolean | string) => {
@@ -196,11 +121,21 @@ export function PlantGroups() {
 
               </CardContent>
               <CardFooter className="bg-muted/30 p-4 border-t">
-                 {/* Placeholder for Learn More button/link */}
-                 <Button variant="outline" size="sm" className="w-full" disabled>
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    Saiba Mais (Em breve)
-                 </Button>
+                 <Dialog>
+                   <DialogTrigger asChild>
+                     <Button variant="outline" size="sm" className="w-full">
+                       <BookOpen className="mr-2 h-4 w-4" />
+                       Saiba Mais
+                     </Button>
+                   </DialogTrigger>
+                   <DialogContent className="sm:max-w-[800px] max-h-[90vh] overflow-y-auto">
+                     <DialogHeader>
+                       <DialogTitle className="text-2xl text-primary">{group.commonName}</DialogTitle>
+                       <DialogDescription className="italic">{group.scientificName}</DialogDescription>
+                     </DialogHeader>
+                     <PlantGroupDetails group={group} />
+                   </DialogContent>
+                 </Dialog>
               </CardFooter>
             </Card>
           ))}
@@ -212,3 +147,4 @@ export function PlantGroups() {
     </section>
   );
 }
+
