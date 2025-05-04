@@ -39,18 +39,19 @@ const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
-        "md:max-w-2xl lg:max-w-4xl", // Adjust max-width for larger screens
-        "flex flex-col", // Use flex column layout for scrollable content
+        "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-4 border bg-background shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%] sm:rounded-lg",
+        "md:max-w-2xl lg:max-w-4xl",
+        // Adjusted: Use flex column, remove default padding, parent component will handle padding/scrolling
+        "flex flex-col max-h-[90svh]", // Use svh unit
         className
       )}
       {...props}
     >
-       {/* Content wrapper allows header/footer to be sticky if needed, while content scrolls */}
-      <div className="flex-grow overflow-y-auto pr-2"> {/* Add padding-right for scrollbar */}
-        {children}
-      </div>
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10"> {/* Ensure close button is above content */}
+       {/* Children are rendered directly, allowing flexible internal structure */}
+       {children}
+
+      {/* Close button remains positioned absolutely */}
+      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
         <X className="h-4 w-4" />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>
@@ -59,13 +60,14 @@ const DialogContent = React.forwardRef<
 ))
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
+// DialogHeader and DialogFooter remain largely the same, but you might add sticky positioning if needed within the DialogContent structure
 const DialogHeader = ({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left sticky top-0 bg-background z-10 pb-4", // Make header sticky
+      "flex flex-col space-y-1.5 text-center sm:text-left", // Removed sticky here, apply where needed
       className
     )}
     {...props}
@@ -79,7 +81,7 @@ const DialogFooter = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2 sticky bottom-0 bg-background z-10 pt-4", // Make footer sticky
+      "flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", // Removed sticky here, apply where needed
       className
     )}
     {...props}
@@ -126,4 +128,3 @@ export {
   DialogTitle,
   DialogDescription,
 }
-
