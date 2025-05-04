@@ -4,9 +4,8 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Lightbulb, Award, Droplet, Bone, CalendarHeart, RefreshCw } from 'lucide-react'; // Added RefreshCw icon
+import { Lightbulb, Award, Droplet, Bone, CalendarHeart, RefreshCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
 
 // Define types for data
 type Curiosity = {
@@ -21,145 +20,142 @@ type PlantOfTheDay = {
   message: string;
 };
 
-// Sample Data (Replace with actual data fetching or CMS integration later)
+// Sample Data (Enhanced and expanded)
 const allCuriositiesData: Curiosity[] = [
   {
     title: 'Plantas Carnívoras',
-    fact: 'Evoluíram em solos pobres em nutrientes, <strong class="font-semibold">capturando insetos</strong> para obter <i class="text-foreground/90">nitrogênio</i>.',
-    icon: Bone, // Representing capture/consumption
+    fact: 'Evoluíram em solos **pobres em nutrientes**, <strong class="font-semibold">capturando insetos</strong> para obter *nitrogênio*.',
+    icon: Bone,
   },
   {
     title: 'Plantas Medicinais',
-    fact: 'Muitos medicamentos modernos derivam de compostos encontrados em plantas, como a <strong class="font-semibold">aspirina</strong> (<i class="text-foreground/90">salgueiro</i>).',
-    icon: Droplet, // Representing extracts/medicine
+    fact: 'Muitos remédios modernos derivam de compostos vegetais, como a <strong class="font-semibold">aspirina</strong> (do *salgueiro*).',
+    icon: Droplet,
   },
   {
     title: 'Plantas Recordistas',
-    fact: 'A <strong class="font-semibold">Sequoia-gigante</strong> é a <u class="decoration-accent decoration-1 underline-offset-2">maior árvore em volume</u>, enquanto a <strong class="font-semibold">Vitória-régia</strong> possui a <u class="decoration-accent decoration-1 underline-offset-2">maior folha flutuante</u>.',
+    fact: 'A <strong class="font-semibold">Sequoia-gigante</strong> é a __maior árvore em volume__, enquanto a *Vitória-régia* tem a __maior folha flutuante__.',
     icon: Award,
   },
    {
     title: 'Plantas do Deserto',
-    fact: '<strong class="font-semibold">Cactos</strong> armazenam água em seus caules e possuem <i class="text-foreground/90">espinhos</i> (folhas modificadas) para <u class="decoration-accent decoration-1 underline-offset-2">reduzir a perda de água</u> e proteger contra herbívoros.',
-    icon: Droplet, // Can reuse or find a more specific one
+    fact: '<strong class="font-semibold">Cactos</strong> armazenam água nos caules e têm *espinhos* (folhas modificadas) para __reduzir a perda d\'água__.',
+    icon: Droplet,
   },
   {
-    title: 'Plantas Resilientes',
-    fact: 'Algumas plantas sobrevivem a incêndios, rebrotando de raízes protegidas. A <strong class="font-semibold">resiliência</strong> é chave para a vida.',
-    icon: Lightbulb,
-  },
-  {
-    title: 'Plantas Noturnas',
-    fact: 'Certas flores abrem à noite, <strong class="font-semibold">atraindo polinizadores noturnos</strong>. Oportunidades surgem quando menos esperamos.',
-    icon: Lightbulb,
-  },
-  {
-    title: 'Plantas e Comunicação',
-    fact: 'Plantas comunicam-se por <strong class="font-semibold">sinais químicos</strong>, alertando umas às outras. A união faz a força.',
-    icon: Lightbulb,
-  },
-  {
-    title: 'Adaptações Extremas',
-    fact: 'No deserto, plantas armazenam água, <strong class="font-semibold">maximizando recursos</strong>. Use o que você tem ao máximo.',
-    icon: Lightbulb,
-  },
-    {
     title: 'Fósseis Vivos',
-    fact: 'O *Ginkgo biloba* é uma árvore cujos fósseis datam de 270 milhões de anos, um <strong class="font-semibold">testemunho da resistência</strong> e adaptação.',
+    fact: 'O *Ginkgo biloba* é uma árvore cujos fósseis datam de 270 milhões de anos, um __testemunho da resistência__.',
     icon: Award,
   },
   {
     title: 'Mimetismo Vegetal',
-    fact: 'Algumas orquídeas imitam a aparência e o odor de insetos fêmeas para <strong class="font-semibold">atrair machos</strong> e garantir a polinização.',
+    fact: 'Algumas *orquídeas* imitam insetos fêmeas para <strong class="font-semibold">atrair machos</strong> e garantir a polinização.',
     icon: Lightbulb,
   },
   {
-    title: 'Movimento Lento',
-    fact: 'A "planta sensível" (*Mimosa pudica*) fecha suas folhas rapidamente ao toque, um <strong class="font-semibold">mecanismo de defesa</strong> contra herbívoros.',
+    title: 'Movimento Rápido',
+    fact: 'A "planta sensível" (*Mimosa pudica*) fecha suas folhas ao toque como __mecanismo de defesa__ contra herbívoros.',
     icon: Lightbulb,
   },
    {
-    title: 'Gigantes da Água',
-    fact: 'Algas marinhas como o *Kelp* podem crescer até <strong class="font-semibold">60 cm por dia</strong>, formando vastas florestas submarinas.',
+    title: 'Gigantes Submarinos',
+    fact: 'Algas como o *Kelp* podem crescer até <strong class="font-semibold">60 cm por dia</strong>, formando vastas florestas submarinas.',
     icon: Award,
+   },
+  {
+    title: 'Comunicação Química',
+    fact: 'Plantas podem liberar <strong class="font-semibold">compostos voláteis</strong> para __alertar vizinhas__ sobre ataques de herbívoros.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Flores Noturnas',
+    fact: 'A *Dama-da-noite* abre suas flores à noite, exalando perfume para __atrair mariposas polinizadoras__.',
+    icon: Lightbulb,
+  },
+    {
+    title: 'Raízes Aéreas',
+    fact: 'Orquídeas epífitas possuem *velame*, uma camada de células mortas nas raízes que __absorve umidade do ar__.',
+    icon: Droplet,
+  },
+   {
+    title: 'Defesa com Látex',
+    fact: 'Muitas plantas, como a *seringueira*, produzem látex que __atua como defesa__ contra insetos e patógenos.',
+    icon: Droplet,
    },
 ];
 
-const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
+const plantOfTheDayData: PlantOfTheDay[] = [
   {
     name: 'Girassol (Helianthus annuus)',
     scientificName: 'Helianthus annuus',
-    message: 'Como o girassol, siga a luz, mesmo que o dia esteja nublado. Acredite no seu potencial e floresça!',
+    message: 'Como o girassol, <strong class="font-semibold">siga a luz</strong>, mesmo nos dias nublados. __Acredite no seu potencial__ e floresça!',
   },
    {
     name: 'Orquídea Fantasma (Dendrophylax lindenii)',
     scientificName: 'Dendrophylax lindenii',
-    message: 'A beleza pode surgir nos lugares mais inesperados, mesmo sem raízes aparentes. Confie na sua singularidade!',
+    message: 'A beleza pode surgir nos lugares mais <strong class="font-semibold">inesperados</strong>, mesmo sem raízes aparentes. __Confie na sua singularidade!__',
    },
     {
     name: 'Baobá (Adansonia)',
     scientificName: 'Adansonia',
-    message: 'Seja como o Baobá, armazene sua força interior. Em tempos difíceis, você terá reservas para prosperar.',
+    message: 'Seja como o Baobá, <strong class="font-semibold">armazene sua força</strong> interior. Em tempos difíceis, você terá __reservas para prosperar__.',
    },
    {
     name: 'Vitória-Régia (Victoria amazonica)',
     scientificName: 'Victoria amazonica',
-    message: 'Expanda-se e mostre sua força, como a Vitória-Régia que suporta tanto peso. Acredite na sua capacidade!',
+    message: '<strong class="font-semibold">Expanda-se</strong> e mostre sua força, como a Vitória-Régia que suporta tanto peso. __Acredite na sua capacidade!__',
    },
    {
-    name: 'Sequoia (Sequoia sempervirens)',
-    scientificName: 'Sequoia sempervirens',
-    message: 'Busque o alto, como a Sequoia. Mesmo que a jornada seja longa, sua persistência trará grandes resultados.',
+    name: 'Sequoia (Sequoiadendron giganteum)', // Corrected scientific name slightly
+    scientificName: 'Sequoiadendron giganteum',
+    message: 'Busque o alto, como a Sequoia. Mesmo que a jornada seja longa, sua <strong class="font-semibold">persistência</strong> trará __grandes resultados__.',
    },
     {
     name: 'Flor-Cadáver (Amorphophallus titanum)',
     scientificName: 'Amorphophallus titanum',
-    message: 'Abrace sua individualidade, mesmo que você se sinta diferente. Sua singularidade é o que te destaca!',
+    message: '<strong class="font-semibold">Abrace sua individualidade</strong>, mesmo que pareça diferente. Sua __singularidade é o que te destaca!__',
    },
    {
     name: 'Dente-de-Leão (Taraxacum officinale)',
     scientificName: 'Taraxacum officinale',
-    message: 'Como o Dente-de-Leão, espalhe suas ideias e sonhos. Deixe sua marca no mundo!',
+    message: 'Como o Dente-de-Leão, <strong class="font-semibold">espalhe suas sementes</strong> (ideias e sonhos). __Deixe sua marca no mundo!__',
    },
     {
     name: 'Bromélia (Bromeliaceae)',
     scientificName: 'Bromeliaceae',
-    message: 'Adapte-se ao seu ambiente, como a Bromélia que encontra água nas alturas. Use sua inteligência para superar desafios!',
+    message: '<strong class="font-semibold">Adapte-se</strong> ao ambiente, como a Bromélia que encontra água nas alturas. Use sua __inteligência para superar desafios!__',
    },
     {
     name: 'Cacto (Cactaceae)',
     scientificName: 'Cactaceae',
-    message: 'Conserve sua energia, como o Cacto no deserto. Use seus recursos com sabedoria!',
+    message: '<strong class="font-semibold">Conserve sua energia</strong>, como o Cacto no deserto. __Use seus recursos com sabedoria!__',
    },
     {
     name: 'Musgo (Bryophyta)',
     scientificName: 'Bryophyta',
-    message: 'Pequeno mas resiliente, o musgo prospera onde outros não conseguem. Encontre força na humildade e adaptabilidade.',
+    message: 'Pequeno mas <strong class="font-semibold">resiliente</strong>, o musgo prospera onde outros não conseguem. Encontre força na __humildade e adaptabilidade__.',
    },
     {
     name: 'Ginkgo Biloba',
     scientificName: 'Ginkgo biloba',
-    message: 'Como o Ginkgo, um fóssil vivo, conecte-se com sua história e resista às mudanças. Sua herança é sua força.',
+    message: 'Como o Ginkgo, um fóssil vivo, <strong class="font-semibold">conecte-se com sua história</strong> e resista às mudanças. Sua __herança é sua força__.',
     },
     {
     name: 'Bambu (Bambusoideae)',
     scientificName: 'Bambusoideae',
-    message: 'Seja flexível como o bambu, que se curva com o vento mas não quebra. A flexibilidade é essencial para o crescimento.',
+    message: 'Seja <strong class="font-semibold">flexível</strong> como o bambu, que se curva com o vento mas não quebra. A __flexibilidade é essencial__ para o crescimento.',
    },
 ];
 
 const NUMBER_OF_VISIBLE_CURIOSITIES = 4;
 
 export function CuriositiesPlantOfTheDay() {
-    // State for the current Plant of the Day
     const [currentPlantIndex, setCurrentPlantIndex] = useState(0);
     const [currentPlant, setCurrentPlant] = useState<PlantOfTheDay | null>(null);
-    // State for the VISIBLE curiosities
     const [visibleCuriosities, setVisibleCuriosities] = useState<Curiosity[]>([]);
-    // State to keep track of the full shuffled list to avoid immediate repetition
     const [shuffledCuriosities, setShuffledCuriosities] = useState([...allCuriositiesData]);
+    const [isRefreshing, setIsRefreshing] = useState(false); // State for refresh animation
 
-    // Function to shuffle an array (Fisher-Yates algorithm)
     const shuffleArray = (array: any[]) => {
         let currentIndex = array.length, randomIndex;
         while (currentIndex !== 0) {
@@ -171,28 +167,24 @@ export function CuriositiesPlantOfTheDay() {
         return array;
     };
 
-    // Function to refresh VISIBLE curiosities
     const refreshCuriosities = () => {
-      // Shuffle the full list
-      const newlyShuffled = shuffleArray([...allCuriositiesData]);
-      setShuffledCuriosities(newlyShuffled);
-      // Take the first N items for display
-      setVisibleCuriosities(newlyShuffled.slice(0, NUMBER_OF_VISIBLE_CURIOSITIES));
+      setIsRefreshing(true); // Start animation
+      // Add a small delay for visual feedback before changing content
+      setTimeout(() => {
+          const newlyShuffled = shuffleArray([...allCuriositiesData]);
+          setShuffledCuriosities(newlyShuffled);
+          setVisibleCuriosities(newlyShuffled.slice(0, NUMBER_OF_VISIBLE_CURIOSITIES));
+          setIsRefreshing(false); // End animation
+      }, 300); // 300ms delay
     };
 
-    // Effect to handle client-side randomization/selection on initial load
     useEffect(() => {
-        // Select a random plant on initial client load
         const randomPlantIndex = Math.floor(Math.random() * plantOfTheDayData.length);
         setCurrentPlantIndex(randomPlantIndex);
         setCurrentPlant(plantOfTheDayData[randomPlantIndex]);
+        refreshCuriosities(); // Initial shuffle
+    }, []);
 
-        // Initial shuffle and selection of visible curiosities
-        refreshCuriosities();
-
-    }, []); // Empty dependency array ensures this runs once on mount (client-side)
-
-    // Update currentPlant when index changes (useful if implementing rotation later)
     useEffect(() => {
         setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
     }, [currentPlantIndex]);
@@ -202,8 +194,10 @@ export function CuriositiesPlantOfTheDay() {
     <section id="curiosities" className="py-16 md:py-24 bg-background">
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
+           {/* Simplified Heading */}
+           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3" />
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
-            <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Destaques</span> do Reino Vegetal
+            <span className="underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90">inspiração</i> na planta do dia!
@@ -216,28 +210,24 @@ export function CuriositiesPlantOfTheDay() {
              <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
-            <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
-              <div className="grid md:grid-cols-1 items-center">
-                 <div className="p-6">
-                  <CardTitle className="text-xl font-bold mb-2 text-primary">{currentPlant.name}</CardTitle>
-                     <CardDescription className="text-base italic text-muted-foreground">{currentPlant.scientificName}</CardDescription>
-                  <CardDescription className="text-base text-foreground/90 mt-4">{currentPlant.message}</CardDescription>
-                   {/* "Editor Update" info - purely illustrative */}
-                   <p className="text-xs text-muted-foreground mt-4 italic">
-                      Inspiração diária do editor.
-                   </p>
-                </div>
+            <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
+              <div className="p-6 md:p-8"> {/* Increased padding */}
+                <CardTitle className="text-xl md:text-2xl font-bold mb-1.5 text-primary">{currentPlant.name}</CardTitle>
+                <CardDescription className="text-sm italic text-muted-foreground mb-4">{currentPlant.scientificName}</CardDescription>
+                {/* Use prose for better text formatting */}
+                <div
+                    className="text-base text-foreground/90 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none"
+                    dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
+                />
               </div>
             </Card>
           ) : (
-             /* Loading state or placeholder */
-             <Card className="max-w-3xl mx-auto animate-pulse">
-                <div className="grid md:grid-cols-1 items-center">
-                    <div className="p-6 space-y-3">
-                        <div className="h-6 bg-muted rounded w-3/4"></div>
-                        <div className="h-4 bg-muted rounded w-full"></div>
-                        <div className="h-4 bg-muted rounded w-5/6"></div>
-                    </div>
+             <Card className="max-w-2xl mx-auto animate-pulse bg-muted/50">
+                <div className="p-6 md:p-8 space-y-4"> {/* Increased padding and spacing */}
+                    <div className="h-6 bg-muted rounded w-3/4"></div>
+                    <div className="h-4 bg-muted rounded w-1/2"></div>
+                    <div className="h-4 bg-muted rounded w-full"></div>
+                    <div className="h-4 bg-muted rounded w-5/6"></div>
                 </div>
              </Card>
           )}
@@ -245,36 +235,42 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Curiosities Grid */}
         <div>
-          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
-            <Lightbulb className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Fatos Curiosos</strong>
-             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors ml-2">
-                <RefreshCw className="w-4 h-4" />
-                <span className="sr-only">Recarregar Curiosidades</span>
+          <div className="flex items-center justify-center gap-3 mb-8">
+            <h3 className="text-2xl font-semibold tracking-tight text-center">
+              <strong className="font-semibold text-primary">Fatos Curiosos</strong>
+            </h3>
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors" aria-label="Recarregar Curiosidades" disabled={isRefreshing}>
+                <RefreshCw className={cn("w-4 h-4", isRefreshing && "animate-spin")} />
              </Button>
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Render only the visibleCuriosities */}
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"> {/* Limit max width */}
             {visibleCuriosities.length > 0 ? (
                 visibleCuriosities.map((curiosity, index) => (
-                <Card key={`${curiosity.title}-${index}`} className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
-                    <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
-                    <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
-                    <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
+                <Card key={`${curiosity.title}-${index}`} className={cn(
+                    "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card", // Ensure bg-card
+                    "animate-fade-in" // Use standard fade-in
+                   )}
+                   style={{ animationDelay: `${index * 100}ms` }}
+                >
+                    <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3"> {/* Increased gap */}
+                      <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
+                      <CardTitle as="h5" className="text-base font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle> {/* Use h5 */}
                     </CardHeader>
-                    <CardContent className="flex-grow">
-                    <p className="text-sm text-foreground/90" dangerouslySetInnerHTML={{ __html: curiosity.fact }}/>
+                    <CardContent className="flex-grow pt-0"> {/* Remove top padding */}
+                      {/* Use prose for better text formatting */}
+                      <div className="text-sm text-foreground/90 leading-relaxed prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/>
                     </CardContent>
                 </Card>
                 ))
             ) : (
                 // Loading skeletons
                 Array.from({ length: NUMBER_OF_VISIBLE_CURIOSITIES }).map((_, index) => (
-                    <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse">
-                        <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
+                    <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse bg-muted/50">
+                        <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3">
                             <div className="w-5 h-5 bg-muted rounded-full"></div>
                             <div className="h-5 bg-muted rounded w-3/4"></div>
                         </CardHeader>
-                        <CardContent className="flex-grow space-y-2">
+                        <CardContent className="flex-grow pt-0 space-y-2">
                             <div className="h-4 bg-muted rounded w-full"></div>
                             <div className="h-4 bg-muted rounded w-5/6"></div>
                         </CardContent>

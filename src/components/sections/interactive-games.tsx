@@ -1,18 +1,18 @@
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Gamepad2, Brain, Workflow } from 'lucide-react'; // Icons for games
+import { Gamepad2, Brain, Workflow, XCircle } from 'lucide-react'; // Added XCircle
 import { cn } from '@/lib/utils';
-import Link from 'next/link'; // Import Link for navigation
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog'; // Import Dialog components
-import { GeneralQuiz } from './general-quiz'; // Import the GeneralQuiz component
-import { EvolutionCycleGame } from './evolution-cycle-game'; // Import the new EvolutionCycleGame component
+import Link from 'next/link';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog';
+import { GeneralQuiz } from './general-quiz';
+import { EvolutionCycleGame } from './evolution-cycle-game';
 
 type GameInfo = {
   title: string;
   description: string;
   icon: React.ElementType;
-  link?: string; // Keep for future external links if needed
-  component?: React.ElementType; // Added for modal components
+  link?: string;
+  component?: React.ElementType;
 };
 
 const gamesData: GameInfo[] = [
@@ -20,21 +20,14 @@ const gamesData: GameInfo[] = [
     title: 'Quiz Geral de Identificação',
     description: 'Teste seus conhecimentos identificando a qual <strong class="font-semibold text-foreground">grupo</strong> pertence cada planta em um <i class="text-foreground/90">desafio completo</i>.',
     icon: Brain,
-    component: GeneralQuiz, // Link to the GeneralQuiz component
+    component: GeneralQuiz,
   },
   {
     title: 'Jogo do Ciclo Evolutivo',
     description: 'Organize os <strong class="font-semibold text-foreground">marcos evolutivos</strong> das plantas na <i class="text-foreground/90">ordem correta</i>.',
     icon: Workflow,
-    component: EvolutionCycleGame, // Use the EvolutionCycleGame component
+    component: EvolutionCycleGame,
   },
-   // Removed 'Desafio da Estrutura'
-   // {
-   //  title: 'Desafio da Estrutura',
-   //  description: 'Associe as <strong class="font-semibold text-foreground">estruturas</strong> (<i class="text-foreground/90">raiz, caule, flor</i>) aos grupos de plantas corretos.',
-   //  icon: Gamepad2, // Using Gamepad2 for another game type
-   //  // link: '/games/structure-challenge', // Placeholder for future link
-   // },
 ];
 
 export function InteractiveGames() {
@@ -51,41 +44,46 @@ export function InteractiveGames() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"> {/* Adjusted grid-cols to 2 */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto"> {/* Reduced max-width */}
           {gamesData.map((game, index) => (
             <Card
               key={index}
               className={cn(
-                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out group", // Added group class for hover effects on children
-                  "hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.03]" // Hover effect
+                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out group",
+                  "hover:shadow-lg hover:-translate-y-1 hover:border-primary/40 border border-transparent" // Adjusted hover effect
               )}
             >
               <CardHeader className="p-0 mb-4">
-                 <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block transition-transform duration-300 group-hover:scale-110">
+                 <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale */}
                     <game.icon className="w-8 h-8" />
                  </div>
-                <CardTitle className="text-xl font-semibold">{game.title}</CardTitle>
+                <CardTitle as="h3" className="text-xl font-semibold">{game.title}</CardTitle> {/* Use h3 */}
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription className="text-base text-foreground/90" dangerouslySetInnerHTML={{ __html: game.description }}/>
+                {/* Use prose for consistent formatting */}
+                <div className="text-base text-foreground/90 prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/>
               </CardContent>
 
-               {/* Conditional rendering based on game type */}
+               {/* Conditional rendering with Dialog */}
                {game.component ? (
                  <Dialog>
                    <DialogTrigger asChild>
-                     <Button variant="default" className="mt-4 bg-primary hover:bg-primary/90 transition-transform duration-300 hover:scale-105">
+                     <Button variant="default" className="mt-5 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Adjust timing */}
                         Jogar Agora
                      </Button>
                    </DialogTrigger>
-                   {/* Adjusted max width for games */}
                    <DialogContent className="sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0">
-                     <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10">
-                       <DialogTitle className="text-2xl text-primary">{game.title}</DialogTitle>
-                       <DialogDescription>Teste seus conhecimentos!</DialogDescription>
-                       <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-20">
-                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
-                         <span className="sr-only">Fechar</span>
+                     <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Use flex for alignment */}
+                       <div>
+                         <DialogTitle className="text-2xl text-primary">{game.title}</DialogTitle>
+                         <DialogDescription className="mt-1">Teste seus conhecimentos!</DialogDescription> {/* Added margin */}
+                       </div>
+                       {/* Explicit Close Button */}
+                       <DialogClose asChild>
+                          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
+                            <XCircle className="h-5 w-5" />
+                            <span className="sr-only">Fechar</span>
+                          </Button>
                        </DialogClose>
                      </DialogHeader>
                      <div className="flex-grow overflow-y-auto p-6">
@@ -93,19 +91,19 @@ export function InteractiveGames() {
                      </div>
                    </DialogContent>
                  </Dialog>
-               ) : game.link ? (
-                 <Button asChild variant="default" className="mt-4 bg-primary hover:bg-primary/90 transition-transform duration-300 hover:scale-105">
+               ) : game.link ? ( // Fallback for external links if needed later
+                 <Button asChild variant="default" className="mt-5 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100">
                     <Link href={game.link}>Jogar Agora</Link>
                  </Button>
                ) : (
-                 <Button disabled variant="secondary" className="mt-4 cursor-not-allowed">
+                 <Button disabled variant="secondary" className="mt-5 cursor-not-allowed">
                     Em Breve
                  </Button>
                )}
             </Card>
           ))}
         </div>
-         <p className="text-center text-sm text-muted-foreground mt-8">
+         <p className="text-center text-sm text-muted-foreground mt-10"> {/* Increased margin */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>
