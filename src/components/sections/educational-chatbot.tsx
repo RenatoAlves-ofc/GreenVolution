@@ -5,8 +5,8 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar'; // Removed AvatarImage as it's not used
-import { Send, MessageSquare, Bot, User, Loader2, X, Minus } from 'lucide-react'; // Added Minus
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Send, MessageSquare, Bot, User, Loader2, X, Minus } from 'lucide-react';
 import { askBot, type AskBotInput, type AskBotOutput } from '@/ai/flows/educational-chatbot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -25,20 +25,25 @@ export function EducationalChatbot() {
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Scroll to bottom when messages change
   useEffect(() => {
     if (scrollAreaRef.current) {
         const scrollableView = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
         if (scrollableView) {
-             scrollableView.scrollTo({ top: scrollableView.scrollHeight, behavior: 'smooth' });
+             // Use timeout to ensure DOM update is complete before scrolling
+             setTimeout(() => {
+                 scrollableView.scrollTo({ top: scrollableView.scrollHeight, behavior: 'smooth' });
+             }, 100);
         }
     }
   }, [messages]);
 
+  // Focus input when chat opens
   useEffect(() => {
     if (isChatOpen) {
       const timer = setTimeout(() => {
         inputRef.current?.focus();
-      }, 300);
+      }, 300); // Delay allows transition to complete
       return () => clearTimeout(timer);
     }
   }, [isChatOpen]);
@@ -63,13 +68,16 @@ export function EducationalChatbot() {
       console.error('Error calling chatbot:', error);
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
-        text: 'Desculpe, ocorreu um erro ao processar sua pergunta. Tente novamente.',
+        text: 'Desculpe, ocorreu um erro ao processar sua pergunta. Tente novamente mais tarde.',
         sender: 'bot',
       };
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
-      inputRef.current?.focus();
+       // Refocus input after bot responds
+      if (isChatOpen) {
+         inputRef.current?.focus();
+      }
     }
   };
 
@@ -79,6 +87,7 @@ export function EducationalChatbot() {
 
   return (
     <section id="chatbot" className="py-16 md:py-24 bg-background relative">
+        {/* Chat Toggle Button */}
         <Button
             variant="default"
             size="lg"
@@ -87,65 +96,76 @@ export function EducationalChatbot() {
             aria-label={isChatOpen ? "Fechar Chatbot" : "Abrir Chatbot"}
             aria-expanded={isChatOpen}
         >
-            {/* Animate icon transition */}
-            <div className="relative w-7 h-7 flex items-center justify-center">
-                 <X className={cn("w-full h-full absolute transition-all duration-300 ease-out", isChatOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-90 scale-0")} />
-                 <MessageSquare className={cn("w-full h-full absolute transition-all duration-300 ease-out", !isChatOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-90 scale-0")} />
+            {/* Animated Icon */}
+            <div className="relative w-7 h-7 flex items-center justify-center overflow-hidden">
+                 <X className={cn("w-full h-full absolute transition-all duration-300 ease-out", isChatOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 -rotate-180 scale-50")} />
+                 <MessageSquare className={cn("w-full h-full absolute transition-all duration-300 ease-out", !isChatOpen ? "opacity-100 rotate-0 scale-100" : "opacity-0 rotate-180 scale-50")} />
             </div>
         </Button>
 
+       {/* Chat Window */}
        <div className={cn(
            "fixed bottom-24 right-6 z-40 transition-all duration-300 ease-out",
            isChatOpen ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10 pointer-events-none"
         )}>
-          {/* Increased card height slightly */}
-          <Card className="w-[350px] h-[520px] shadow-xl flex flex-col border-accent border-2 rounded-lg overflow-hidden bg-card">
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b p-4 bg-muted/50">
+          {/* Adjusted height: flexible max-height */}
+          <Card className="w-[350px] sm:w-[380px] max-h-[65svh] min-h-[300px] shadow-xl flex flex-col border-accent/80 border-2 rounded-lg overflow-hidden bg-card">
+            {/* Chat Header */}
+            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b p-4 bg-muted/50 shrink-0">
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
                  <Bot className="w-5 h-5 text-primary"/> Chatbot Educativo
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-7 w-7 rounded-full hover:bg-accent/20" aria-label="Minimizar Chat">
-                 <Minus className="h-4 w-4"/> {/* Use Minus icon */}
-                 <span className="sr-only">Minimizar Chat</span>
+              {/* Use Minus icon for minimizing/closing */}
+              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-7 w-7 rounded-full hover:bg-accent/20" aria-label="Fechar Chat">
+                 <Minus className="h-4 w-4"/>
+                 <span className="sr-only">Fechar Chat</span>
               </Button>
             </CardHeader>
-            <CardContent className="p-0 flex-grow flex flex-col">
+
+            {/* Chat Content & Messages */}
+            <CardContent className="p-0 flex-grow flex flex-col min-h-0"> {/* Ensure content can shrink */}
               <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
-                <div className="space-y-4 pb-4"> {/* Added padding bottom */}
+                <div className="space-y-4 pb-4"> {/* Padding bottom inside scroll */}
+                  {/* Initial Bot Message */}
                   {messages.length === 0 && (
                     <div className="flex items-start gap-3 animate-fade-in">
                       <Avatar className="w-8 h-8 border bg-muted">
                          <AvatarFallback><Bot size={18}/></AvatarFallback>
                       </Avatar>
-                      <div className="bg-muted rounded-lg p-3 max-w-[80%] shadow-sm">
-                        <p className="text-sm text-muted-foreground">Olá! Sou seu assistente GreenVolution. Pergunte-me sobre <strong className="font-semibold text-foreground">briófitas</strong>, <strong className="font-semibold text-foreground">pteridófitas</strong>, <strong className="font-semibold text-foreground">gimnospermas</strong> ou <strong className="font-semibold text-foreground">angiospermas</strong>!</p>
+                      <div className="bg-muted rounded-lg p-3.5 max-w-[85%] shadow-sm"> {/* Increased padding and max-width */}
+                        <p className="text-sm text-muted-foreground">Olá! Sou o GreenBot. Pergunte-me sobre os 4 principais grupos de plantas: <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> ou <strong className="font-semibold text-foreground">Angiospermas</strong>!</p>
                       </div>
                     </div>
                   )}
+                  {/* Rendered Messages */}
                   {messages.map((message) => (
                     <div
                       key={message.id}
                       className={cn(
-                        'flex items-end gap-2.5 animate-fade-in', // items-end, adjusted gap, use fade-in
+                        'flex items-end gap-2.5 animate-fade-in',
                         message.sender === 'user' ? 'justify-end' : 'justify-start'
                       )}
-                      style={{ animationDuration: '300ms' }} // Faster fade-in
+                      style={{ animationDuration: '300ms' }}
                     >
+                      {/* Bot Avatar */}
                       {message.sender === 'bot' && (
                         <Avatar className="w-8 h-8 border bg-muted shrink-0">
                           <AvatarFallback><Bot size={18}/></AvatarFallback>
                         </Avatar>
                       )}
+                      {/* Message Bubble */}
                       <div
                         className={cn(
-                          'rounded-lg p-3 max-w-[80%] shadow-sm break-words', // Added break-words
+                          'rounded-lg p-3.5 max-w-[85%] shadow-sm break-words', // Increased padding and max-width
                           message.sender === 'user'
                             ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-muted-foreground' // Use muted foreground for bot
+                            : 'bg-muted text-muted-foreground'
                         )}
                       >
+                        {/* Ensure line breaks from bot are rendered */}
                         <p className="text-sm whitespace-pre-wrap">{message.text}</p>
                       </div>
+                      {/* User Avatar */}
                       {message.sender === 'user' && (
                         <Avatar className="w-8 h-8 border shrink-0">
                          <AvatarFallback><User size={18}/></AvatarFallback>
@@ -153,6 +173,7 @@ export function EducationalChatbot() {
                       )}
                     </div>
                   ))}
+                   {/* Loading Indicator */}
                    {isLoading && (
                     <div className="flex items-start gap-3 animate-fade-in">
                       <Avatar className="w-8 h-8 border bg-muted shrink-0">
@@ -165,7 +186,8 @@ export function EducationalChatbot() {
                    )}
                 </div>
               </ScrollArea>
-              <form onSubmit={handleSendMessage} className="flex items-center gap-2 p-4 border-t bg-background"> {/* Ensure form bg matches */}
+              {/* Input Form */}
+              <form onSubmit={handleSendMessage} className="flex items-center gap-2 p-4 border-t bg-background shrink-0">
                 <Input
                   ref={inputRef}
                   value={inputValue}
@@ -174,6 +196,7 @@ export function EducationalChatbot() {
                   className="flex-1"
                   disabled={isLoading}
                   aria-label="Digite sua pergunta"
+                  autoComplete="off"
                 />
                 <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} className="transition-colors bg-primary hover:bg-primary/90 shrink-0" aria-label="Enviar mensagem">
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
@@ -184,6 +207,7 @@ export function EducationalChatbot() {
           </Card>
        </div>
 
+        {/* Section Content (Visible when chat is closed/background) */}
          <div className="container px-4 md:px-6 text-center">
              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary mb-4">
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>

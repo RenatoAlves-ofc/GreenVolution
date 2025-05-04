@@ -1,3 +1,4 @@
+
 'use server';
 
 /**
@@ -26,6 +27,7 @@ export async function askBot(input: AskBotInput): Promise<AskBotOutput> {
 }
 
 // Enhanced knowledge base, incorporating more details from plant-groups-data.ts
+// (Keep the existing detailed knowledge base as it provides the foundation)
 const knowledgeBase = `
 **Briófitas (Musgos, Hepáticas, Antóceros)**
 *   **Características Principais:** Plantas *avasculares* (sem xilema/floema verdadeiros), pequenas, pioneiras na terra.
@@ -75,31 +77,34 @@ const knowledgeBase = `
 *   **Fecundação Dupla:** Evento exclusivo das angiospermas que forma o embrião (2n) e o endosperma (3n).
 `;
 
-// Refined prompt to encourage better use of the knowledge base
+// Refined prompt for conciseness and better formatting
 const prompt = ai.definePrompt({
   name: 'educationalChatbotPrompt',
   input: {
     schema: z.object({
-      question: z.string().describe('The user\'s question about plant groups (briófitas, pteridófitas, gimnospermas, angiospermas).'),
-      knowledgeBase: z.string().describe('The detailed knowledge base about the four main plant groups.'),
+      question: z.string().describe('A pergunta do usuário sobre os grupos de plantas (briófitas, pteridófitas, gimnospermas, angiospermas).'),
+      knowledgeBase: z.string().describe('A base de conhecimento detalhada sobre os quatro principais grupos de plantas.'),
     }),
   },
   output: {
     schema: z.object({
-      answer: z.string().describe('The chatbot\'s concise and informative answer based *strictly* on the provided knowledge base.'),
+      answer: z.string().describe('A resposta concisa, informativa e bem formatada do chatbot, baseada *estritamente* na base de conhecimento fornecida. Use parágrafos curtos e listas quando apropriado.'),
     }),
   },
-  prompt: `Você é um chatbot educacional especializado nos quatro principais grupos de plantas: Briófitas, Pteridófitas, Gimnospermas e Angiospermas.
-Sua tarefa é responder às perguntas dos usuários de forma clara, concisa e precisa, utilizando **exclusivamente** as informações contidas na Base de Conhecimento fornecida abaixo.
-Evite informações externas ou suposições. Se a resposta não estiver na base de conhecimento, informe que você não possui essa informação específica.
+  // Updated prompt instructions
+  prompt: `Você é o GreenBot, um chatbot educacional especializado nos quatro principais grupos de plantas: Briófitas, Pteridófitas, Gimnospermas e Angiospermas.
+Sua tarefa é responder às perguntas dos usuários de forma **clara, concisa e bem formatada**, utilizando **exclusivamente** as informações contidas na Base de Conhecimento fornecida abaixo.
+Evite informações externas ou suposições. Se a resposta não estiver na base de conhecimento, informe que você não possui essa informação específica de forma educada.
 
 **Instruções:**
-1.  Analise a pergunta do usuário.
+1.  Analise a pergunta do usuário cuidadosamente.
 2.  Localize as informações relevantes **dentro da Base de Conhecimento**.
-3.  Formule uma resposta direta e objetiva, utilizando os termos-chave presentes na base.
-4.  Use linguagem acessível, explicando termos técnicos se necessário (baseado nas definições da base).
-5.  Se a pergunta comparar grupos, destaque as diferenças ou semelhanças mencionadas na base.
-6.  **NÃO adicione informações que não estejam explicitamente na Base de Conhecimento.**
+3.  Formule uma resposta **concisa e direta**, focando no ponto principal da pergunta.
+4.  **Use parágrafos curtos** (1-3 frases) para melhor legibilidade.
+5.  Se a resposta envolver múltiplos pontos ou comparações, **use listas com marcadores (*)** para organizar a informação.
+6.  Explique termos técnicos apenas se essencial e com base nas definições da Base de Conhecimento.
+7.  **NÃO adicione informações que não estejam explicitamente na Base de Conhecimento.**
+8.  Mantenha um tom amigável e educativo.
 
 **Base de Conhecimento:**
 ---
@@ -108,7 +113,7 @@ Evite informações externas ou suposições. Se a resposta não estiver na base
 
 **Pergunta do Usuário:** {{question}}
 
-**Sua Resposta (baseada estritamente na Base de Conhecimento):**`,
+**Sua Resposta (concisa, formatada e baseada estritamente na Base de Conhecimento):**`,
 });
 
 
@@ -122,8 +127,9 @@ const askBotFlow = ai.defineFlow<
 }, async input => {
   const {output} = await prompt({
     question: input.question,
-    knowledgeBase: knowledgeBase, // Pass the enhanced knowledge base
+    knowledgeBase: knowledgeBase,
   });
-  // Handle potential null output gracefully, although the schema requires an answer
-  return output || { answer: "Desculpe, não consegui processar sua pergunta no momento." };
+  // Handle potential null output gracefully
+  return output || { answer: "Desculpe, não consegui processar sua pergunta no momento. Poderia tentar reformular?" };
 });
+
