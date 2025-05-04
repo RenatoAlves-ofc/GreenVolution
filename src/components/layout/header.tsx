@@ -3,9 +3,9 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTransition } from 'react';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowDown, Trees } from 'lucide-react';
+import { MainNavbar, scrollToSection } from '@/components/layout/main-navbar'; // Import scrollToSection
 
 export function Header() {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -15,50 +15,42 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
+      // Sequence of sections to scroll to, with increased delays for slower animation
       const sequence = [
-        { id: '#plant-groups', delay: 1000 },
-        { id: '#evolution', delay: 1200 },
-        { id: '#curiosities', delay: 1200 },
-        { id: '#games', delay: 1000 },
-        { id: '#chatbot', delay: 1000 },
-        { id: '#introduction', delay: 1200 }
+        { id: '#plant-groups', delay: 1800 }, // Increased delay
+        { id: '#evolution', delay: 2000 }, // Increased delay
+        { id: '#curiosities', delay: 2000 }, // Increased delay
+        { id: '#games', delay: 1800 }, // Increased delay
+        { id: '#chatbot', delay: 1800 }, // Increased delay
+        { id: '#introduction', delay: 2000 } // Increased delay back to top
       ];
 
       let cumulativeDelay = 0;
       const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0);
 
       sequence.forEach(item => {
-        cumulativeDelay += item.delay;
         setTimeout(() => {
-          const element = document.querySelector(item.id);
-          if (element) {
-             // Calculate offset based on navbar height
-             const navbarHeight = document.querySelector('nav')?.offsetHeight || 64;
-             const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-             const offsetPosition = elementPosition - navbarHeight - 20; // 20px buffer
-
-             window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-             });
-          }
+          scrollToSection(item.id); // Use the imported helper function
           // Reset animation state after the last scroll animation is likely finished
           if (item.id === '#introduction') {
-             setTimeout(() => setIsAnimating(false), 500);
+             setTimeout(() => setIsAnimating(false), 800); // Slightly longer timeout after last scroll
           }
         }, cumulativeDelay);
+        cumulativeDelay += item.delay; // Accumulate delay for next step
       });
 
-      const cssAnimationDuration = 6000; // Match the 6s duration in globals.css
+       // Timeout to force reset animation state if something goes wrong
+       // Set this longer than the total cumulative delay + reasonable scroll time
       setTimeout(() => {
          setIsAnimating(current => {
             if (current) {
-              console.log("Forcing animation stop via timeout.");
+              console.log("Forcing scroll animation stop via timeout.");
               return false;
             }
             return current;
           });
-       }, totalScrollDuration + cssAnimationDuration + 1000);
+       }, totalScrollDuration + 2000); // Add buffer time
+
     });
   };
 
@@ -68,14 +60,14 @@ export function Header() {
       {/* Optional: Subtle background pattern */}
       <div className="absolute inset-0 opacity-5 dark:opacity-[3%] bg-[url('/images/leaf-pattern.svg')] bg-repeat"></div>
 
-       {/* Animated Root Line */}
-      {isAnimating && <div className="root-animation"></div>}
+      {/* Removed Animated Root Line */}
+      {/* {isAnimating && <div className="root-animation"></div>} */}
 
       <div className="z-10 space-y-6 max-w-3xl">
         {/* Adjusted heading size and leading for better readability */}
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl font-display leading-tight md:leading-snug text-primary dark:text-primary-foreground">
-          Descubra como as <span className="underline decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</span> –{' '}
-          <span className="text-accent italic">e o seu conhecimento!</span>
+          Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
+          <i className="text-accent italic">e o seu conhecimento!</i>
         </h1>
         <p className="text-lg sm:text-xl text-foreground/80 dark:text-foreground/70 max-w-xl mx-auto"> {/* Slightly larger paragraph */}
           Explore a <strong className="font-semibold text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90">reino Plantae</i>.

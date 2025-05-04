@@ -154,36 +154,6 @@ body {
     }
 }
 
-/* Root Animation */
-@keyframes grow-root {
-  0% {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  5% {
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-}
-
-.root-animation {
-  position: fixed;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px; /* Slightly thicker line */
-  height: 100vh;
-  background: linear-gradient(to bottom, hsl(var(--accent) / 0.8), hsl(var(--primary) / 0.9)); /* Adjusted gradient */
-  transform-origin: top;
-  animation: grow-root 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards; /* Longer duration, more organic easing */
-  z-index: 50; /* Ensure it's above other content if needed */
-  mix-blend-mode: overlay; /* Optional blend mode */
-  filter: blur(1px); /* Optional subtle blur */
-}
-
 
 /* Fade-in animation */
 @keyframes fade-in {

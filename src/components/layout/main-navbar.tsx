@@ -163,8 +163,8 @@ function ThemeToggle() {
 }
 
 
-// Helper function for smooth scrolling with offset
-const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
+// Helper function for smooth scrolling with offset - Exported
+export const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorElement, MouseEvent>) => {
   if (event) {
     event.preventDefault(); // Prevent default anchor behavior only if event is passed
   }
@@ -182,4 +182,3 @@ const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorElement,
      // setActiveSection(id); // This might cause issues if scrolling fast, rely on observer
   }
 };
-
