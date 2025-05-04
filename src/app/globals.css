@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -102,13 +103,14 @@ body {
     -moz-osx-font-smoothing: grayscale;
     @apply leading-relaxed; /* Added relaxed line height globally */
   }
-  /* Improved scrollbar styling */
+
+  /* Improved scrollbar styling - GENERAL */
   ::-webkit-scrollbar {
-    width: 10px; /* Slightly wider */
-    height: 10px;
+    width: 10px; /* Default width */
+    height: 10px; /* Default height */
   }
   ::-webkit-scrollbar-track {
-    @apply bg-background; /* Use background color for track */
+    @apply bg-transparent; /* Track is transparent by default */
     border-radius: 10px;
   }
   ::-webkit-scrollbar-thumb {
@@ -119,6 +121,24 @@ body {
   ::-webkit-scrollbar-thumb:hover {
      @apply bg-muted-foreground/60; /* More visible on hover */
   }
+
+   /* Scrollbar styling for specific elements (e.g., the timeline) */
+  .thin-scrollbar::-webkit-scrollbar {
+     width: 6px; /* Thinner scrollbar */
+     height: 6px;
+   }
+   .thin-scrollbar::-webkit-scrollbar-thumb {
+     @apply bg-muted-foreground/30; /* Even more subtle thumb */
+   }
+   .thin-scrollbar::-webkit-scrollbar-thumb:hover {
+     @apply bg-muted-foreground/50; /* Slightly more visible on hover */
+   }
+   /* Firefox equivalent (add this if targeting Firefox specifically) */
+   .thin-scrollbar {
+     scrollbar-width: thin;
+     scrollbar-color: hsl(var(--muted-foreground)/0.4) transparent; /* thumb track */
+   }
+
 
   /* Typography Refinements */
   h1, h2, h3, h4, h5, h6 {
@@ -222,6 +242,7 @@ body {
 /* Fade-in animation utility */
 .animate-fade-in {
   animation: fade-in var(--fade-in-duration, 0.7s) var(--fade-in-timing, ease-out) var(--fade-in-delay, 0s) forwards;
+  opacity: 0; /* Start hidden */
 }
 
 /* Subtle pulse animation utility */
@@ -240,3 +261,5 @@ button, a, input, select, textarea, .transition-smooth {
     transition-timing-function: ease-out;
     transition-duration: 700ms;
 }
+
+    

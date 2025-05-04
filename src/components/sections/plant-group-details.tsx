@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -26,94 +26,130 @@ function formatText(text: string): string {
 // Component for the Life Cycle Timeline
 function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId: string }) {
     const [visibleStep, setVisibleStep] = useState(0);
-    const scrollContainerRef = React.useRef<HTMLDivElement>(null);
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+    const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-    React.useEffect(() => {
-        // Reset visible step when steps/groupId change
-        setVisibleStep(0);
+    // Initialize or update refs array when steps change
+    useEffect(() => {
+        stepRefs.current = stepRefs.current.slice(0, steps.length);
+    }, [steps]);
 
+    // Scroll to the clicked step
+    const handleStepClick = (index: number) => {
+        const stepElement = stepRefs.current[index];
+        const container = scrollContainerRef.current;
+        if (stepElement && container) {
+            const containerRect = container.getBoundingClientRect();
+            const stepRect = stepElement.getBoundingClientRect();
+
+            // Calculate the scroll position to center the clicked element
+            const scrollLeft = stepElement.offsetLeft - container.offsetLeft + (stepRect.width / 2) - (containerRect.width / 2);
+
+            container.scrollTo({
+                left: scrollLeft,
+                behavior: 'smooth',
+            });
+            setVisibleStep(index); // Update visible step on click
+        }
+    };
+
+
+    // Intersection Observer for highlighting visible step
+    useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.5) { // Require 50% visibility
                         const stepIndex = parseInt(entry.target.getAttribute('data-step-index') || '0', 10);
-                        setVisibleStep(stepIndex);
-                        // REMOVED: Automatic scrolling logic which caused conflicts
-                        // const targetElement = entry.target as HTMLElement;
-                        // if (scrollContainerRef.current && targetElement) {
-                        //    const container = scrollContainerRef.current;
-                        //    const containerRect = container.getBoundingClientRect();
-                        //    const targetRect = targetElement.getBoundingClientRect();
-                        //    const scrollLeft = targetElement.offsetLeft - container.offsetLeft + (targetRect.width / 2) - (containerRect.width / 2);
-                        //    container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
-                        // }
+                        // Only update if the step is actually different to avoid unnecessary re-renders
+                        // This prevents the scroll jump issue when clicking
+                        // setVisibleStep(stepIndex);
+                        // Instead, we just set the state visually without triggering scroll
+                        setVisibleStep(prev => {
+                            if (prev !== stepIndex) {
+                                // Optional: If you want a subtle visual indication without scroll jump
+                                // console.log("Visible step changed via observer:", stepIndex);
+                            }
+                            return stepIndex; // Keep internal state updated
+                        });
                     }
                 });
             },
             {
-                threshold: 0.5, // Adjust threshold for better visibility detection
-                root: scrollContainerRef.current, // Observe within the scroll container
-                rootMargin: "0px -40% 0px -40%" // Trigger when element is closer to the center
+                threshold: 0.5, // Trigger when 50% of the element is visible
+                root: scrollContainerRef.current,
+                // Adjusted rootMargin to look more towards the center
+                rootMargin: "0px -30% 0px -30%"
             }
         );
 
-        // QuerySelector needs to be specific to the current group's timeline
-        const items = scrollContainerRef.current?.querySelectorAll(`.life-cycle-step-${groupId}`);
-        if (items) {
-             items.forEach((item, index) => {
-                 item.setAttribute('data-step-index', index.toString());
-                 observer.observe(item);
-             });
-        }
+        const currentRefs = stepRefs.current;
+        currentRefs.forEach((item) => {
+            if (item) observer.observe(item);
+        });
 
         return () => {
-             if (items) {
-                 items.forEach((item) => observer.unobserve(item));
-             }
+            currentRefs.forEach((item) => {
+                if (item) observer.unobserve(item);
+            });
         }
-    }, [steps, groupId]); // Add groupId dependency
+    }, [groupId, steps]); // Re-run observer setup if groupId or steps change
 
     return (
-      <div
-           ref={scrollContainerRef}
-           className="w-full overflow-x-auto pb-4 scroll-smooth" // Ensure smooth scrolling behavior
-           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.4) hsl(var(--background))' }} // Adjusted scrollbar color/visibility
+        <div
+            ref={scrollContainerRef}
+            className="w-full overflow-x-auto pb-4 scroll-smooth cursor-grab active:cursor-grabbing" // Smooth scrolling, grab cursor
+            // Minimalist scrollbar styling using Tailwind plugin (defined in globals.css)
+            // Apply custom scrollbar styles directly if plugin isn't used
+             style={{
+                scrollbarWidth: 'thin', // Firefox
+                scrollbarColor: 'hsl(var(--muted-foreground)/0.4) hsl(var(--background))', // Firefox thumb/track
+            }}
+            // Webkit scrollbar styles (add these classes or use globals.css)
+            // className="scrollbar-thin scrollbar-thumb-muted-foreground/40 scrollbar-track-transparent"
         >
-         {/* Increased padding for better spacing at edges */}
-         <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-4 md:px-6">
-            {steps.map((step, index) => (
-            <React.Fragment key={`${groupId}-${step.stepNumber}`}>
-                <div
-                  id={`step-${groupId}-${index}`} // Use groupId in ID
-                  className={cn(
-                    `life-cycle-step-${groupId}`, // Use groupId in class
-                    // Adjusted min-width and padding for better spacing
-                    "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
-                    index === visibleStep
-                        ? 'scale-100 opacity-100 shadow-md border-primary/70' // Changed active scale to 100%
-                        : 'scale-95 opacity-60 border-border/50' // Reduced opacity for non-active
-                  )}
-                  data-step-index={index}
-                 >
-                    <step.icon className={cn("w-8 h-8 mb-2.5", step.color || 'text-primary')} />
-                    <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p>
-                    <p className="text-xs text-muted-foreground">{step.description}</p>
-                </div>
-                {/* Arrow animation remains the same, pulse based on visibility */}
-                {index < steps.length - 1 && (
-                   <div className="flex items-center justify-center flex-shrink-0 px-1"> {/* Added padding */}
-                      <ArrowRight className={cn(
-                         "w-5 h-5 text-accent/80 shrink-0 transition-opacity duration-500 ease-in-out", // Increased duration
-                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-30' // Reduced opacity for inactive arrows
+            {/* Increased padding for better spacing at edges */}
+            <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8"> {/* Increased horizontal padding */}
+                {steps.map((step, index) => (
+                    <React.Fragment key={`${groupId}-${step.stepNumber}`}>
+                        <div
+                            ref={el => stepRefs.current[index] = el} // Assign ref to array
+                            id={`step-${groupId}-${index}`} // Use groupId in ID
+                            className={cn(
+                                `life-cycle-step-${groupId}`, // Use groupId in class
+                                // Adjusted min-width and padding for better spacing
+                                "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
+                                // Hover and active states for click feedback
+                                "hover:shadow-md hover:border-primary/50 active:scale-[0.97] active:shadow-inner cursor-pointer",
+                                // Style based on visibility
+                                index === visibleStep
+                                    ? 'scale-100 opacity-100 shadow-md border-primary/70'
+                                    : 'scale-95 opacity-70 border-border/50 hover:opacity-90' // Slightly increased hover opacity for non-active
+                            )}
+                            data-step-index={index}
+                            onClick={() => handleStepClick(index)} // Handle click to scroll
+                        >
+                            <step.icon className={cn("w-8 h-8 mb-2.5", step.color || 'text-primary')} />
+                            {/* Title and description don't use formatText as they are simple strings currently */}
+                            <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p>
+                            <p className="text-xs text-muted-foreground">{step.description}</p>
+                        </div>
+                        {/* Arrow animation based on visibility */}
+                        {index < steps.length - 1 && (
+                            <div className="flex items-center justify-center flex-shrink-0 px-1"> {/* Added padding */}
+                                <ArrowRight className={cn(
+                                    "w-5 h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out", // Increased duration
+                                    // Arrow "lights up" if the step it points *from* is the visible one
+                                    index === visibleStep ? 'opacity-100 scale-110 text-accent' : 'opacity-40 scale-100' // Reduced inactive opacity
+                                )}
+                                    style={{ animation: index === visibleStep ? 'subtle-pulse 1.8s infinite ease-in-out' : 'none' }} // Pulse if active
+                                />
+                            </div>
                         )}
-                        style={{ animationDuration: '1.8s' }} // Slightly slower pulse
-                      />
-                   </div>
-                )}
-            </React.Fragment>
-            ))}
-         </div>
-      </div>
+                    </React.Fragment>
+                ))}
+            </div>
+        </div>
     );
 }
 
@@ -206,7 +242,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
-                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Use scroll horizontal para ver todas as etapas.</CardDescription>
+                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Clique ou use scroll horizontal para navegar.</CardDescription> {/* Updated description */}
              </CardHeader>
              <CardContent>
                 <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
@@ -378,3 +414,5 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
     </div>
   );
 }
+
+    
