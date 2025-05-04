@@ -6,6 +6,7 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link'; // Import Link for navigation
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription, DialogClose } from '@/components/ui/dialog'; // Import Dialog components
 import { GeneralQuiz } from './general-quiz'; // Import the GeneralQuiz component
+import { EvolutionCycleGame } from './evolution-cycle-game'; // Import the new EvolutionCycleGame component
 
 type GameInfo = {
   title: string;
@@ -26,14 +27,15 @@ const gamesData: GameInfo[] = [
     title: 'Jogo do Ciclo Evolutivo',
     description: 'Organize os <strong class="font-semibold text-foreground">marcos evolutivos</strong> das plantas na <i class="text-foreground/90">ordem correta</i>.',
     icon: Workflow,
-    // link: '/games/evolution-cycle', // Placeholder for future link
+    component: EvolutionCycleGame, // Use the EvolutionCycleGame component
   },
-   {
-    title: 'Desafio da Estrutura',
-    description: 'Associe as <strong class="font-semibold text-foreground">estruturas</strong> (<i class="text-foreground/90">raiz, caule, flor</i>) aos grupos de plantas corretos.',
-    icon: Gamepad2, // Using Gamepad2 for another game type
-    // link: '/games/structure-challenge', // Placeholder for future link
-  },
+   // Removed 'Desafio da Estrutura'
+   // {
+   //  title: 'Desafio da Estrutura',
+   //  description: 'Associe as <strong class="font-semibold text-foreground">estruturas</strong> (<i class="text-foreground/90">raiz, caule, flor</i>) aos grupos de plantas corretos.',
+   //  icon: Gamepad2, // Using Gamepad2 for another game type
+   //  // link: '/games/structure-challenge', // Placeholder for future link
+   // },
 ];
 
 export function InteractiveGames() {
@@ -50,7 +52,7 @@ export function InteractiveGames() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"> {/* Adjusted grid-cols to 2 */}
           {gamesData.map((game, index) => (
             <Card
               key={index}
@@ -77,12 +79,13 @@ export function InteractiveGames() {
                         Jogar Agora
                      </Button>
                    </DialogTrigger>
+                   {/* Adjusted max width for games */}
                    <DialogContent className="sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0">
                      <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10">
                        <DialogTitle className="text-2xl text-primary">{game.title}</DialogTitle>
                        <DialogDescription>Teste seus conhecimentos!</DialogDescription>
                        <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-20">
-                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg> {/* Using inline SVG for close */}
+                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                          <span className="sr-only">Fechar</span>
                        </DialogClose>
                      </DialogHeader>
@@ -104,7 +107,7 @@ export function InteractiveGames() {
           ))}
         </div>
          <p className="text-center text-sm text-muted-foreground mt-8">
-            Nossos jogos são baseados em <i className="text-foreground/90">HTML5</i> e não requerem login. Fique atento às novidades!
+            Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>
     </section>
