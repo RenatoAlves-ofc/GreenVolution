@@ -1,8 +1,9 @@
+
 'use client';
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { Waves, Scaling, LandPlot, Network, Dna, Package, Wind, Flower, Apple, Bug, Milestone, Sparkles, Leaf } from 'lucide-react'; // Added Milestone, Sparkles, Leaf removed others
+import { Waves, Scaling, LandPlot, Network, Dna, Package, Wind, Flower, Apple, Bug, Milestone, Sparkles, Leaf } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 // Helper function to format text (bold, italic, underline)
@@ -130,12 +131,17 @@ export function EvolutionTimeline() {
   return (
     <section id="evolution" className="py-16 md:py-24 bg-muted/40" ref={sectionRef}>
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16">
-           <Dna className="w-12 h-12 mx-auto text-primary mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '50ms' : '0ms' }}/>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '150ms' : '0ms' }}> {/* Ensure this uses foreground color */}
+        <div className={cn(
+                "max-w-3xl mx-auto text-center mb-16 transition-opacity duration-700 ease-out",
+                 isVisible ? "opacity-100" : "opacity-0"
+             )}
+             style={{ transitionDelay: isVisible ? '50ms' : '0ms' }}
+        >
+           <Dna className="w-12 h-12 mx-auto text-primary mb-4"/>
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-foreground">
             A Jornada <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}>
+          <p className="mt-4 text-lg text-foreground/80">
             Visualize os marcos cruciais que moldaram o reino vegetal, desde as algas ancestrais até a diversidade atual.
           </p>
         </div>
@@ -190,7 +196,8 @@ export function EvolutionTimeline() {
                                         "flex-grow text-center", // Default center align text
                                         isLeft ? "md:text-right" : "md:text-left" // Align text left/right on desktop
                                         )}>
-                                        <CardTitle as="h4" className="text-lg font-semibold text-primary dark:text-primary-foreground">{event.title}</CardTitle>
+                                        {/* Ensure title has good contrast in dark mode */}
+                                        <CardTitle as="h4" className="text-lg font-semibold text-primary dark:text-foreground">{event.title}</CardTitle>
                                         <CardDescription className="text-sm italic text-muted-foreground">{event.group}</CardDescription>
                                     </div>
                                 </CardHeader>
@@ -199,7 +206,7 @@ export function EvolutionTimeline() {
                                       isLeft ? "md:text-right" : "md:text-left", // Align content text
                                       "text-center" // Default center for mobile
                                 )}>
-                                    <p className="text-sm text-foreground/80 leading-relaxed" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Added leading-relaxed */}
+                                    <div className="text-sm text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Added leading-relaxed */}
                                 </CardContent>
                             </Card>
                         </div>
