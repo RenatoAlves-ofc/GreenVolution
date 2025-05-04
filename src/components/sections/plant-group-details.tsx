@@ -29,55 +29,69 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     const scrollContainerRef = React.useRef<HTMLDivElement>(null);
 
     React.useEffect(() => {
+        // Reset visible step when steps/groupId change
+        setVisibleStep(0);
+
         const observer = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
                         const stepIndex = parseInt(entry.target.getAttribute('data-step-index') || '0', 10);
                         setVisibleStep(stepIndex);
-                        // Scroll the corresponding step into view if needed
-                        const targetElement = entry.target as HTMLElement;
-                        if (scrollContainerRef.current && targetElement) {
-                           const container = scrollContainerRef.current;
-                           const containerRect = container.getBoundingClientRect();
-                           const targetRect = targetElement.getBoundingClientRect();
-
-                           // Calculate scroll position to center the target element
-                           const scrollLeft = targetElement.offsetLeft - container.offsetLeft + (targetRect.width / 2) - (containerRect.width / 2);
-
-                           container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
-                        }
+                        // REMOVED: Automatic scrolling logic which caused conflicts
+                        // const targetElement = entry.target as HTMLElement;
+                        // if (scrollContainerRef.current && targetElement) {
+                        //    const container = scrollContainerRef.current;
+                        //    const containerRect = container.getBoundingClientRect();
+                        //    const targetRect = targetElement.getBoundingClientRect();
+                        //    const scrollLeft = targetElement.offsetLeft - container.offsetLeft + (targetRect.width / 2) - (containerRect.width / 2);
+                        //    container.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+                        // }
                     }
                 });
             },
-            { threshold: 0.6, rootMargin: "0px -40px 0px -40px" } // Trigger when 60% visible, adjust margins
+            {
+                threshold: 0.5, // Adjust threshold for better visibility detection
+                root: scrollContainerRef.current, // Observe within the scroll container
+                rootMargin: "0px -40% 0px -40%" // Trigger when element is closer to the center
+            }
         );
 
         // QuerySelector needs to be specific to the current group's timeline
-        const items = document.querySelectorAll(`.life-cycle-step-${groupId}`);
-        items.forEach((item, index) => {
-            item.setAttribute('data-step-index', index.toString());
-            observer.observe(item);
-        });
+        const items = scrollContainerRef.current?.querySelectorAll(`.life-cycle-step-${groupId}`);
+        if (items) {
+             items.forEach((item, index) => {
+                 item.setAttribute('data-step-index', index.toString());
+                 observer.observe(item);
+             });
+        }
 
-        return () => items.forEach((item) => observer.unobserve(item));
+        return () => {
+             if (items) {
+                 items.forEach((item) => observer.unobserve(item));
+             }
+        }
     }, [steps, groupId]); // Add groupId dependency
 
     return (
       <div
            ref={scrollContainerRef}
-           className="w-full overflow-x-auto pb-4 scroll-smooth"
-           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.3) hsl(var(--muted))' }}
+           className="w-full overflow-x-auto pb-4 scroll-smooth" // Ensure smooth scrolling behavior
+           style={{ scrollbarWidth: 'thin', scrollbarColor: 'hsl(var(--muted-foreground)/0.4) hsl(var(--background))' }} // Adjusted scrollbar color/visibility
         >
-         <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-1">
+         {/* Increased padding for better spacing at edges */}
+         <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-4 md:px-6">
             {steps.map((step, index) => (
-            <React.Fragment key={step.stepNumber}>
+            <React.Fragment key={`${groupId}-${step.stepNumber}`}>
                 <div
                   id={`step-${groupId}-${index}`} // Use groupId in ID
                   className={cn(
                     `life-cycle-step-${groupId}`, // Use groupId in class
-                    "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[160px] transition-all duration-300 ease-in-out transform flex-shrink-0",
-                    index === visibleStep ? 'scale-105 opacity-100 shadow-md border-primary/70' : 'scale-95 opacity-70 border-border/50'
+                    // Adjusted min-width and padding for better spacing
+                    "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
+                    index === visibleStep
+                        ? 'scale-100 opacity-100 shadow-md border-primary/70' // Changed active scale to 100%
+                        : 'scale-95 opacity-60 border-border/50' // Reduced opacity for non-active
                   )}
                   data-step-index={index}
                  >
@@ -85,13 +99,14 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                     <p className="text-sm font-semibold mb-1.5 flex-grow">{step.title}</p>
                     <p className="text-xs text-muted-foreground">{step.description}</p>
                 </div>
+                {/* Arrow animation remains the same, pulse based on visibility */}
                 {index < steps.length - 1 && (
-                   <div className="flex items-center justify-center flex-shrink-0">
+                   <div className="flex items-center justify-center flex-shrink-0 px-1"> {/* Added padding */}
                       <ArrowRight className={cn(
-                         "w-5 h-5 text-accent/80 shrink-0 transition-opacity duration-300 ease-in-out",
-                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-40'
+                         "w-5 h-5 text-accent/80 shrink-0 transition-opacity duration-500 ease-in-out", // Increased duration
+                          index < visibleStep ? 'opacity-100 animate-pulse' : 'opacity-30' // Reduced opacity for inactive arrows
                         )}
-                        style={{ animationDuration: '1.5s' }}
+                        style={{ animationDuration: '1.8s' }} // Slightly slower pulse
                       />
                    </div>
                 )}
@@ -191,7 +206,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
-                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}.</CardDescription>
+                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Use scroll horizontal para ver todas as etapas.</CardDescription>
              </CardHeader>
              <CardContent>
                 <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
@@ -305,8 +320,8 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                       >
                          {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2.5 h-4 w-4 text-green-700 dark:text-green-400 shrink-0"/>}
                          {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2.5 h-4 w-4 text-red-700 dark:text-red-400 shrink-0"/>}
-                         {!showFeedback && selectedAnswer !== option && <div className="mr-2.5 h-4 w-4 border border-border rounded-full shrink-0 opacity-50 group-hover:opacity-100"></div>}
-                         {!showFeedback && selectedAnswer === option && <Brain className="mr-2.5 h-4 w-4 text-primary/80 shrink-0"/>}
+                         {/* Use a placeholder div for consistent alignment when no icon is shown */}
+                         {!showFeedback && <div className="mr-2.5 h-4 w-4 shrink-0" />}
 
                         <span dangerouslySetInnerHTML={{ __html: formatText(option) }}/>
                       </Button>
