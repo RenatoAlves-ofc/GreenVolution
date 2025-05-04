@@ -1,4 +1,3 @@
-
 'use client';
 
 import * as React from 'react';
@@ -18,7 +17,7 @@ import { cn } from '@/lib/utils';
 const navItems = [
   { href: '#introduction', label: 'Introdução Geral' },
   { href: '#plant-groups', label: 'Grupos Vegetais' },
-  // { href: '#evolution', label: 'Evolução' }, // Removed Evolution link
+  { href: '#evolution', label: 'Evolução' }, // Re-added Evolution link
   { href: '#curiosities', label: 'Curiosidades' },
   { href: '#games', label: 'Jogos Interativos' },
   { href: '#chatbot', label: 'Chatbot Educativo' },
@@ -41,8 +40,8 @@ export function MainNavbar() {
         });
       },
       {
-        rootMargin: '-80px 0px -40% 0px',
-        threshold: 0,
+        rootMargin: '-80px 0px -40% 0px', // Adjusted rootMargin to trigger earlier/later
+        threshold: 0, // Trigger as soon as the element enters the viewport
       }
     );
 
@@ -124,7 +123,10 @@ export function MainNavbar() {
                     </Link>
                   ))}
                 </nav>
-
+                 {/* Optional: Footer inside sheet */}
+                 {/* <div className="p-4 border-t mt-auto">
+                     <ThemeToggle />
+                 </div> */}
               </div>
             </SheetContent>
           </Sheet>
@@ -153,6 +155,10 @@ function ThemeToggle() {
         <DropdownMenuItem onClick={() => setTheme('dark')} className={cn("cursor-pointer hover:bg-muted/50", theme === 'dark' && 'font-semibold text-primary')}>
           Escuro
         </DropdownMenuItem>
+        {/* Removed System theme option */}
+        {/* <DropdownMenuItem onClick={() => setTheme('system')} className={cn("cursor-pointer hover:bg-muted/50", theme === 'system' && 'font-semibold text-primary')}>
+          Sistema
+        </DropdownMenuItem> */}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -166,13 +172,18 @@ export const scrollToSection = (id: string, event?: React.MouseEvent<HTMLAnchorE
   }
   const element = document.querySelector(id);
   if (element) {
-     const navbarHeight = document.querySelector('nav')?.offsetHeight || 64;
+     const navbarHeight = document.querySelector('nav')?.offsetHeight || 64; // Use 64 as a fallback
      const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-     const offsetPosition = elementPosition - navbarHeight - 24;
+     const offsetPosition = elementPosition - navbarHeight - 24; // Add 24px padding below navbar
 
      window.scrollTo({
         top: offsetPosition,
         behavior: 'smooth'
      });
+
+      // Optional: Update URL hash without triggering full navigation (improves accessibility and bookmarking)
+      // Be cautious if this causes issues with the active section highlighting
+      // history.pushState(null, '', id);
+
   }
 };

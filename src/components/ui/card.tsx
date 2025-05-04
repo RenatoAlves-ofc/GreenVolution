@@ -30,10 +30,10 @@ const CardHeader = React.forwardRef<
 CardHeader.displayName = "CardHeader"
 
 const CardTitle = React.forwardRef<
-  HTMLHeadingElement, // Changed to HTMLHeadingElement for semantic correctness
-  React.HTMLAttributes<HTMLHeadingElement>
->(({ className, ...props }, ref) => (
-  <h3 // Use h3 or appropriate heading level
+  HTMLHeadingElement, // Changed to HTMLHeadingElement
+  React.HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }
+>(({ className, as: Tag = 'h4', ...props }, ref) => ( // Default to h4
+  <Tag // Use the specified or default tag
     ref={ref}
     className={cn(
       "text-xl font-semibold leading-none tracking-tight", // Adjusted text size
@@ -60,7 +60,7 @@ const CardContent = React.forwardRef<
   HTMLDivElement,
   React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => (
-  <div ref={ref} className={cn("p-6 pt-0", className)} {...props} /> // Default padding p-6
+  <div ref={ref} className={cn("p-6 pt-0", className)} {...props} /> // Default padding p-6, ensure pt-0 if header exists
 ))
 CardContent.displayName = "CardContent"
 
@@ -70,7 +70,7 @@ const CardFooter = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     ref={ref}
-    className={cn("flex items-center p-6 pt-0", className)} // Default padding p-6
+    className={cn("flex items-center p-6 pt-0", className)} // Default padding p-6, ensure pt-0 if content exists
     {...props}
   />
 ))
