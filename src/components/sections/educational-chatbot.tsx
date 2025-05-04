@@ -24,19 +24,21 @@ export function EducationalChatbot() {
   const [isChatOpen, setIsChatOpen] = useState(false);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null); // Ref for the viewport
 
-  // Scroll to bottom when messages change
+
+  // Scroll to bottom when messages change or chat opens
   useEffect(() => {
-    if (scrollAreaRef.current) {
-        const scrollableView = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
-        if (scrollableView) {
-             // Use timeout to ensure DOM update is complete before scrolling
-             setTimeout(() => {
-                 scrollableView.scrollTo({ top: scrollableView.scrollHeight, behavior: 'smooth' });
-             }, 100);
-        }
+    if (isChatOpen && viewportRef.current) {
+        // Use requestAnimationFrame for smoother scrolling after render
+        requestAnimationFrame(() => {
+            if (viewportRef.current) {
+                viewportRef.current.scrollTo({ top: viewportRef.current.scrollHeight, behavior: 'smooth' });
+            }
+        });
     }
-  }, [messages]);
+  }, [messages, isChatOpen]);
+
 
   // Focus input when chat opens
   useEffect(() => {
@@ -62,7 +64,9 @@ export function EducationalChatbot() {
     try {
       const input: AskBotInput = { question: text };
       const output: AskBotOutput = await askBot(input);
-      const botMessage: Message = { id: (Date.now() + 1).toString(), text: output.answer, sender: 'bot' };
+      // Format bot response for better readability
+      const formattedAnswer = output.answer.replace(/\\n/g, '\n'); // Replace literal '\n' with actual newlines
+      const botMessage: Message = { id: (Date.now() + 1).toString(), text: formattedAnswer, sender: 'bot' };
       setMessages((prev) => [...prev, botMessage]);
     } catch (error) {
       console.error('Error calling chatbot:', error);
@@ -109,7 +113,8 @@ export function EducationalChatbot() {
            isChatOpen ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10 pointer-events-none"
         )}>
           {/* Adjusted height: flexible max-height */}
-          <Card className="w-[350px] sm:w-[380px] max-h-[65svh] min-h-[300px] shadow-xl flex flex-col border-accent/80 border-2 rounded-lg overflow-hidden bg-card">
+          {/* Set explicit height or max-height for the Card to contain the ScrollArea */}
+          <Card className="w-[350px] sm:w-[380px] h-[65svh] max-h-[700px] shadow-xl flex flex-col border-accent/80 border-2 rounded-lg overflow-hidden bg-card">
             {/* Chat Header */}
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b p-4 bg-muted/50 shrink-0">
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
@@ -123,16 +128,18 @@ export function EducationalChatbot() {
             </CardHeader>
 
             {/* Chat Content & Messages */}
-            <CardContent className="p-0 flex-grow flex flex-col min-h-0"> {/* Ensure content can shrink */}
-              <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
-                <div className="space-y-4 pb-4"> {/* Padding bottom inside scroll */}
+            {/* Ensure CardContent allows ScrollArea to grow */}
+            <CardContent className="p-0 flex-grow flex flex-col overflow-hidden">
+              {/* ScrollArea should take up the available space */}
+              <ScrollArea className="flex-1" ref={scrollAreaRef} viewportRef={viewportRef}>
+                <div className="space-y-4 px-4 py-4"> {/* Add padding inside the scroll area */}
                   {/* Initial Bot Message */}
                   {messages.length === 0 && (
                     <div className="flex items-start gap-3 animate-fade-in">
-                      <Avatar className="w-8 h-8 border bg-muted">
+                      <Avatar className="w-8 h-8 border bg-muted shrink-0">
                          <AvatarFallback><Bot size={18}/></AvatarFallback>
                       </Avatar>
-                      <div className="bg-muted rounded-lg p-3.5 max-w-[85%] shadow-sm"> {/* Increased padding and max-width */}
+                      <div className="bg-muted rounded-lg p-3.5 max-w-[85%] shadow-sm">
                         <p className="text-sm text-muted-foreground">Olá! Sou o GreenBot. Pergunte-me sobre os 4 principais grupos de plantas: <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> ou <strong className="font-semibold text-foreground">Angiospermas</strong>!</p>
                       </div>
                     </div>
@@ -156,13 +163,13 @@ export function EducationalChatbot() {
                       {/* Message Bubble */}
                       <div
                         className={cn(
-                          'rounded-lg p-3.5 max-w-[85%] shadow-sm break-words', // Increased padding and max-width
+                          'rounded-lg p-3 max-w-[85%] shadow-sm break-words', // Adjusted padding slightly
                           message.sender === 'user'
                             ? 'bg-primary text-primary-foreground'
                             : 'bg-muted text-muted-foreground'
                         )}
                       >
-                        {/* Ensure line breaks from bot are rendered */}
+                        {/* Use whitespace-pre-wrap to respect newlines */}
                         <p className="text-sm whitespace-pre-wrap">{message.text}</p>
                       </div>
                       {/* User Avatar */}
