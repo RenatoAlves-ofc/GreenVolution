@@ -9,28 +9,28 @@ body {
 
 @layer base {
   :root {
-    /* GreenVolution.bio Light Theme - Refined for Contrast & Appeal v2 */
-    --background: 40 50% 98%; /* Very light beige/off-white - OK */
-    --foreground: 150 35% 20%; /* Darker green, slightly less saturated for better contrast */
-    --card: 0 0% 100%; /* Pure white for cards - OK */
-    --card-foreground: 150 35% 20%; /* Match main text */
-    --popover: 0 0% 100%; /* Match card - OK */
-    --popover-foreground: 150 35% 20%; /* Match main text */
-    --primary: 152 35% 30%; /* Deep Verde Folha - OK */
-    --primary-foreground: 40 50% 96%; /* Light cream for contrast on primary - OK */
-    --secondary: 160 30% 90%; /* Lighter, slightly cooler green-gray - OK */
-    --secondary-foreground: 150 30% 25%; /* Darker green for text on secondary - OK */
-    --muted: 130 20% 94%; /* Lighter, muted green-gray - OK */
-    --muted-foreground: 150 25% 40%; /* Darker muted text for better contrast */
-    --accent: 13 75% 60%; /* Terracotta - slightly brighter - OK */
-    --accent-foreground: 0 0% 100%; /* White for best contrast on accent - OK */
-    --destructive: 0 72% 51%; /* Standard destructive red - OK */
-    --destructive-foreground: 0 0% 100%; /* White - OK */
-    --border: 150 15% 80%; /* Slightly darker soft green-gray border */
-    --input: 150 10% 92%; /* Slightly darker input background */
-    --ring: 152 35% 50%; /* Clearer ring color based on primary - OK */
+    /* GreenVolution.bio Light Theme - Refined for Contrast & Appeal v4 */
+    --background: 40 50% 98%; /* Very light beige/off-white */
+    --foreground: 150 35% 15%; /* Even darker green for stronger main text contrast */
+    --card: 0 0% 100%; /* Pure white for cards */
+    --card-foreground: 150 35% 15%; /* Match main text */
+    --popover: 0 0% 100%; /* Match card */
+    --popover-foreground: 150 35% 15%; /* Match main text */
+    --primary: 152 35% 30%; /* Deep Verde Folha */
+    --primary-foreground: 40 50% 97%; /* Slightly lighter cream for better contrast on primary */
+    --secondary: 160 30% 92%; /* Slightly darker light green-gray */
+    --secondary-foreground: 150 30% 20%; /* Darker green text on secondary */
+    --muted: 130 20% 95%; /* Lighter, very muted green-gray */
+    --muted-foreground: 150 25% 45%; /* Slightly lighter muted text for better contrast on light muted */
+    --accent: 13 75% 60%; /* Terracotta */
+    --accent-foreground: 0 0% 100%; /* White */
+    --destructive: 0 72% 51%; /* Standard destructive red */
+    --destructive-foreground: 0 0% 100%; /* White */
+    --border: 150 15% 82%; /* Soft green-gray border */
+    --input: 150 10% 94%; /* Slightly darker input background */
+    --ring: 13 75% 60%; /* Match accent for focus */
 
-    /* Chart Colors (Adjusted for better harmony) */
+    /* Chart Colors */
     --chart-1: 13 75% 60%; /* Accent */
     --chart-2: 152 35% 40%; /* Mid Primary */
     --chart-3: 40 40% 50%; /* Earthy tone */
@@ -39,55 +39,55 @@ body {
 
     --radius: 0.5rem;
 
-    /* Sidebar colors adjusted for Verde Folha theme (Light) */
-    --sidebar-background: 152 35% 20%; /* Darker Verde Folha - OK */
-    --sidebar-foreground: 130 20% 90%; /* Very light muted green - OK */
-    --sidebar-primary: 134 30% 75%; /* Light Verde Claro - OK */
-    --sidebar-primary-foreground: 152 35% 10%; /* Very Dark Verde Folha - OK */
-    --sidebar-accent: 152 35% 30%; /* Primary Verde Folha - OK */
-    --sidebar-accent-foreground: 40 50% 96%; /* Light cream (same as primary-foreground) - OK */
-    --sidebar-border: 152 35% 25%; /* Slightly lighter than background - OK */
-    --sidebar-ring: 13 75% 65%; /* Lighter Terracotta - OK */
+    /* Sidebar colors */
+    --sidebar-background: 152 35% 20%; /* Darker Verde Folha */
+    --sidebar-foreground: 130 20% 90%; /* Very light muted green */
+    --sidebar-primary: 134 30% 75%; /* Light Verde Claro */
+    --sidebar-primary-foreground: 152 35% 10%; /* Very Dark Verde Folha */
+    --sidebar-accent: 152 35% 30%; /* Primary Verde Folha */
+    --sidebar-accent-foreground: 40 50% 96%; /* Light cream */
+    --sidebar-border: 152 35% 25%; /* Slightly lighter than background */
+    --sidebar-ring: 13 75% 65%; /* Lighter Terracotta */
   }
 
   .dark {
-    /* GreenVolution.bio Dark Theme - Refined for Contrast & Appeal v2 */
-    --background: 150 15% 10%; /* Very dark green-gray - OK */
-    --foreground: 130 25% 90%; /* Light, slightly muted green - OK */
-    --card: 150 15% 14%; /* Slightly lighter than background - OK */
-    --card-foreground: 130 25% 90%; /* Match main text - OK */
-    --popover: 150 15% 12%; /* Darker popover - OK */
-    --popover-foreground: 130 25% 90%; /* Match main text - OK */
-    --primary: 134 30% 75%; /* Light Verde Claro - OK */
-    --primary-foreground: 150 40% 15%; /* Dark green for contrast on primary - OK */
-    --secondary: 150 20% 25%; /* Darker, muted green-gray - OK */
-    --secondary-foreground: 130 25% 85%; /* Lighter muted green - OK */
-    --muted: 150 15% 20%; /* Dark muted green-gray - OK */
-    --muted-foreground: 140 20% 70%; /* Lighter gray-muted text */
-    --accent: 13 70% 65%; /* Terracotta - slightly less saturated - OK */
-    --accent-foreground: 0 0% 10%; /* Very dark for contrast on accent - OK */
-    --destructive: 0 63% 55%; /* Slightly adjusted red for dark - OK */
-    --destructive-foreground: 0 0% 100%; /* White - OK */
-    --border: 150 15% 25%; /* Slightly lighter muted green-gray border */
-    --input: 150 15% 18%; /* Darker input background */
-    --ring: 134 30% 65%; /* Clearer ring color based on primary - OK */
+    /* GreenVolution.bio Dark Theme - Refined for Contrast & Appeal v4 */
+    --background: 150 15% 8%; /* Even darker green-gray */
+    --foreground: 130 30% 94%; /* Brightest, slightly saturated green for main text */
+    --card: 150 15% 12%; /* Slightly lighter dark */
+    --card-foreground: 130 30% 94%; /* Match main text */
+    --popover: 150 15% 10%; /* Darker popover */
+    --popover-foreground: 130 30% 94%; /* Match main text */
+    --primary: 134 30% 75%; /* Light Verde Claro */
+    --primary-foreground: 150 40% 12%; /* Dark green for contrast on primary */
+    --secondary: 150 20% 20%; /* Darker, muted green-gray */
+    --secondary-foreground: 130 30% 90%; /* Brighter muted green */
+    --muted: 150 15% 16%; /* Very dark muted green-gray */
+    --muted-foreground: 140 20% 65%; /* Increased lightness for muted text readability */
+    --accent: 13 70% 65%; /* Terracotta - slightly less saturated */
+    --accent-foreground: 0 0% 10%; /* Very dark for contrast on accent */
+    --destructive: 0 63% 55%; /* Slightly adjusted red for dark */
+    --destructive-foreground: 0 0% 100%; /* White */
+    --border: 150 15% 25%; /* Lighter muted green-gray border */
+    --input: 150 15% 15%; /* Darker input background */
+    --ring: 13 70% 65%; /* Match accent */
 
-    /* Chart Colors (Adjusted for dark mode harmony) */
+    /* Chart Colors */
     --chart-1: 13 70% 65%; /* Accent */
     --chart-2: 134 30% 70%; /* Mid Primary */
     --chart-3: 40 30% 70%; /* Lighter earthy tone */
     --chart-4: 160 25% 55%; /* Darker secondary variant */
     --chart-5: 130 20% 50%; /* Muted variant */
 
-    /* Sidebar colors adjusted for Marrom Tronco theme (Dark) - Using primary palette */
-    --sidebar-background: 150 15% 8%; /* Even darker green-gray - OK */
-    --sidebar-foreground: 130 25% 85%; /* Light muted green - OK */
-    --sidebar-primary: 134 30% 75%; /* Light Verde Claro (Same as primary) - OK */
-    --sidebar-primary-foreground: 150 40% 10%; /* Very dark green - OK */
-    --sidebar-accent: 150 15% 20%; /* Muted - OK */
-    --sidebar-accent-foreground: 130 25% 95%; /* Very light muted green - OK */
-    --sidebar-border: 150 15% 15%; /* Subtle border - OK */
-    --sidebar-ring: 13 70% 70%; /* Lighter Terracotta - OK */
+    /* Sidebar colors */
+    --sidebar-background: 150 15% 6%; /* Even darker sidebar */
+    --sidebar-foreground: 130 30% 90%; /* Match secondary-foreground */
+    --sidebar-primary: 134 30% 75%; /* Light Verde Claro */
+    --sidebar-primary-foreground: 150 40% 10%; /* Very dark green */
+    --sidebar-accent: 150 15% 20%; /* Muted */
+    --sidebar-accent-foreground: 130 30% 95%; /* Very light muted green */
+    --sidebar-border: 150 15% 18%; /* Subtle border */
+    --sidebar-ring: 13 70% 70%; /* Lighter Terracotta */
   }
 }
 
@@ -123,8 +123,13 @@ body {
   /* Typography Refinements */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-poppins), var(--font-playfair-display), sans-serif;
-    @apply font-semibold tracking-tight text-primary dark:text-primary-foreground leading-tight; /* Ensure tight leading for headings */
+    /* Consistent main foreground for headings for better contrast */
+    @apply font-semibold tracking-tight text-foreground leading-tight;
   }
+   /* Apply primary color only where specific emphasis is needed */
+   .heading-primary {
+      @apply text-primary dark:text-primary-foreground;
+   }
 
   h1 { @apply text-4xl sm:text-5xl lg:text-6xl md:leading-snug; }
   h2 { @apply text-3xl sm:text-4xl mt-10 mb-4; } /* Added default margins */
@@ -133,9 +138,15 @@ body {
   h5 { @apply text-lg sm:text-xl font-medium; } /* Slightly less emphasis */
   h6 { @apply text-base sm:text-lg font-medium text-muted-foreground; } /* Muted for less emphasis */
 
-  p, li, span, div { /* Ensure base text uses foreground and relaxed leading */
-     @apply text-foreground/90 leading-relaxed; /* Apply relaxed leading here too */
+  /* Ensure base text uses foreground with good opacity */
+  p, li, span, div {
+     @apply text-foreground/95 dark:text-foreground/90 leading-relaxed; /* Slightly increased opacity */
   }
+   /* Remove the problematic circular @apply rule */
+   /* .text-muted-foreground {
+      @apply text-muted-foreground;
+   } */
+
 
   /* Ensure specific elements like CardDescription also get relaxed leading */
   .card-description-relaxed {
@@ -153,16 +164,19 @@ body {
 
   /* Refined Prose Styling */
   .prose {
-     @apply text-foreground/90 max-w-none leading-relaxed; /* Remove max-width limit, ensure relaxed leading */
+     /* Match base text styling */
+     @apply text-foreground/95 dark:text-foreground/90 max-w-none leading-relaxed;
   }
   .prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
-     @apply text-primary dark:text-primary-foreground mb-4 mt-8 first:mt-0 leading-tight; /* Consistent heading colors, spacing, and leading */
+      /* Match base heading styling */
+     @apply text-foreground mb-4 mt-8 first:mt-0 leading-tight;
   }
    .prose strong {
      @apply font-semibold text-foreground; /* Ensure strong text uses main foreground */
    }
-   .prose em, .prose i { /* Style italics */
-      @apply text-foreground/80;
+   /* Use a slightly less prominent color for italics in prose */
+   .prose em, .prose i {
+      @apply text-foreground/85 dark:text-foreground/80;
    }
    .prose u { /* Style underlines */
       @apply decoration-accent decoration-1 underline-offset-2; /* Slightly thinner underline */
@@ -206,10 +220,12 @@ body {
   50% { transform: scale(1.02); }
 }
 
+/* Fade-in animation utility */
 .animate-fade-in {
-  animation: fade-in 0.7s ease-out forwards; /* Slightly longer, smoother easing */
+  animation: fade-in var(--fade-in-duration, 0.7s) var(--fade-in-timing, ease-out) var(--fade-in-delay, 0s) forwards;
 }
 
+/* Subtle pulse animation utility */
 .animate-subtle-pulse {
    animation: subtle-pulse 2.5s ease-in-out infinite;
 }
@@ -217,4 +233,11 @@ body {
 /* Smooth transition for general elements */
 button, a, input, select, textarea, .transition-smooth {
   @apply transition-all duration-250 ease-in-out; /* Standardized duration */
+}
+
+/* Specific smooth opacity/transform transition */
+.transition-opacity-transform {
+    transition-property: opacity, transform;
+    transition-timing-function: ease-out;
+    transition-duration: 700ms;
 }

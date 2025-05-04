@@ -32,7 +32,7 @@ CardHeader.displayName = "CardHeader"
 const CardTitle = React.forwardRef<
   HTMLHeadingElement, // Changed to HTMLHeadingElement
   React.HTMLAttributes<HTMLHeadingElement> & { as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' }
->(({ className, as: Tag = 'h3', ...props }, ref) => ( // Default to h3
+>(({ className, as: Tag = 'h4', ...props }, ref) => ( // Default to h4
   <Tag // Use the specified or default tag
     ref={ref}
     className={cn(
@@ -50,7 +50,7 @@ const CardDescription = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <p // Use p tag
     ref={ref}
-    className={cn("text-sm text-muted-foreground leading-relaxed", className)} // Applied leading-relaxed
+    className={cn("text-sm text-muted-foreground leading-relaxed card-description-relaxed", className)} // Applied leading-relaxed and marker class
     {...props}
   />
 ))
