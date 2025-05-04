@@ -1,3 +1,4 @@
+
 'use client';
 
 import * as React from 'react';
@@ -117,20 +118,20 @@ export function MainNavbar() {
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[280px] sm:w-[320px] bg-background p-0 flex flex-col">
-               <div className="p-6 border-b">
+            <SheetContent side="right" className="w-[80vw] max-w-[320px] bg-background p-0 flex flex-col"> {/* Adjusted width and max-width */}
+               <div className="p-4 sm:p-6 border-b"> {/* Responsive padding */}
                   <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary" onClick={() => setIsSheetOpen(false)}>
                      <Leaf className="h-6 w-6 text-primary" />
                      <span className="font-display tracking-tight">GreenVolution.bio</span>
                   </Link>
                </div>
-              <nav className="flex-grow space-y-2 p-4">
+              <nav className="flex-grow space-y-1.5 sm:space-y-2 p-3 sm:p-4"> {/* Responsive spacing and padding */}
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                      className={cn(
-                        "block text-base font-medium rounded-md px-4 py-2.5 transition-colors duration-200",
+                        "block text-base font-medium rounded-md px-3 py-2 sm:px-4 sm:py-2.5 transition-colors duration-200", // Responsive padding
                          activeSection === item.href ? "bg-accent/10 text-accent font-semibold" : "text-foreground hover:bg-muted hover:text-primary"
                      )}
                     onClick={(e) => {

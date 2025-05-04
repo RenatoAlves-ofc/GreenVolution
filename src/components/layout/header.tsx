@@ -59,7 +59,7 @@ export function Header() {
     <header
       id="introduction"
       className={cn(
-        "relative flex flex-col items-center justify-center h-[calc(100svh-4rem)] min-h-[550px] text-center px-4 py-16 overflow-hidden", // Added padding
+        "relative flex flex-col items-center justify-center h-[calc(100svh-4rem)] min-h-[500px] sm:min-h-[550px] text-center px-4 py-12 sm:py-16 overflow-hidden", // Adjusted height and padding
         "bg-gradient-to-br from-background via-secondary/20 to-background", // Subtle gradient change
         "transition-smooth" // Added smooth transition class
       )}
@@ -67,23 +67,23 @@ export function Header() {
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-[3%] dark:opacity-[2%] bg-[url('/images/leaf-pattern.svg')] bg-repeat mix-blend-overlay"></div>
 
-      <div className="z-10 space-y-8 max-w-4xl"> {/* Increased max-width and spacing */}
+      <div className="z-10 space-y-6 sm:space-y-8 max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
         <h1
           className={cn(
-              "text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl font-display leading-tight md:leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode color to foreground
+              "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Ensure dark mode uses foreground
           )}
           style={{ animationDelay: '50ms' }} // Slightly faster initial delay
         >
           Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
-        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/70 max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms' }}> {/* Adjusted delay */}
+        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/70 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms' }}> {/* Adjusted delay and max-width */}
           Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/80">reino Plantae</i>.
         </p>
         <Button
           size="lg"
           className={cn(
-            "bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-10 py-4 text-xl font-semibold", // Larger padding and text
+            "bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-8 py-3 sm:px-10 sm:py-4 text-lg sm:text-xl font-semibold", // Responsive padding and text size
             "transition-transform duration-300 ease-in-out transform hover:scale-105 active:scale-100", // Consistent transform classes
             "shadow-lg hover:shadow-md", // Slightly reduce shadow on hover
             "animate-fade-in"
@@ -98,9 +98,9 @@ export function Header() {
       </div>
 
        {/* Optional: decorative elements - Adjusted opacity and position */}
-       <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-       <Leaf className="absolute bottom-12 left-16 text-primary/10 dark:text-primary/5 w-28 h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1]" /> {/* Changed icon and position */}
-       <Trees className="absolute top-24 right-16 text-accent/10 dark:text-accent/5 w-20 h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out" /> {/* Adjusted position */}
+       <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-40 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
+       <Leaf className="absolute bottom-8 left-8 sm:bottom-12 sm:left-16 text-primary/10 dark:text-primary/5 w-20 h-20 sm:w-28 sm:h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1]" /> {/* Responsive size */}
+       <Trees className="absolute top-16 right-8 sm:top-24 sm:right-16 text-accent/10 dark:text-accent/5 w-16 h-16 sm:w-20 sm:h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out" /> {/* Responsive size */}
 
     </header>
   );

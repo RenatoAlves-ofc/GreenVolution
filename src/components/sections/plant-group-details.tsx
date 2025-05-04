@@ -44,10 +44,8 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     const handleStepClick = (index: number) => {
         // Prevent click action if a drag just ended
         if (hasDragged) {
-            // console.log("Ignoring click after drag");
             return;
         }
-        // console.log("Handling step click:", index);
         const stepElement = stepRefs.current[index];
         const container = scrollContainerRef.current;
         if (stepElement && container) {
@@ -111,14 +109,12 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
     // --- Dragging Logic ---
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!scrollContainerRef.current) return;
-        // e.preventDefault(); // Prevent default drag behavior ONLY if needed, might interfere with selection
         setIsDragging(true);
         setHasDragged(false); // Reset drag tracker on new mousedown
         setStartX(e.pageX - scrollContainerRef.current.offsetLeft);
         setScrollLeftStart(scrollContainerRef.current.scrollLeft);
         scrollContainerRef.current.style.cursor = 'grabbing';
         scrollContainerRef.current.style.userSelect = 'none'; // Prevent text selection
-        // console.log("Mouse Down");
     };
 
     const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -128,7 +124,6 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
         const x = e.pageX - scrollContainerRef.current.offsetLeft;
         const walk = (x - startX) * 1.5; // Adjust multiplier for scroll speed
         scrollContainerRef.current.scrollLeft = scrollLeftStart - walk;
-        // console.log("Mouse Move, scrollLeft:", scrollContainerRef.current.scrollLeft);
     };
 
     const handleMouseUpOrLeave = () => {
@@ -137,7 +132,6 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
              setIsDragging(false);
              scrollContainerRef.current.style.cursor = 'grab';
              scrollContainerRef.current.style.userSelect = ''; // Re-enable text selection
-             // console.log("Mouse Up/Leave");
              // Reset hasDragged slightly later to ensure click event checks the correct value
              setTimeout(() => setHasDragged(false), 50);
          }
@@ -154,7 +148,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
             onMouseLeave={handleMouseUpOrLeave} // Stop dragging if mouse leaves container
         >
              {/* Inner container prevents text selection issues, applies padding */}
-             <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-6 md:px-8 select-none">
+             <div className="flex items-stretch space-x-3 md:space-x-4 relative py-4 min-w-max px-4 sm:px-6 md:px-8 select-none"> {/* Adjusted padding */}
                 {steps.map((step, index) => (
                     <React.Fragment key={`${groupId}-${step.stepNumber}`}>
                         <div
@@ -162,7 +156,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                             id={`step-${groupId}-${index}`}
                             className={cn(
                                 `life-cycle-step-${groupId}`,
-                                "flex flex-col items-center text-center p-4 rounded-lg border-2 shadow-sm bg-card min-w-[180px] sm:min-w-[200px] transition-all duration-300 ease-in-out transform flex-shrink-0",
+                                "flex flex-col items-center text-center p-3 sm:p-4 rounded-lg border-2 shadow-sm bg-card min-w-[160px] sm:min-w-[180px] transition-all duration-300 ease-in-out transform flex-shrink-0", // Adjusted padding and min-width
                                 // Active state: Slightly larger scale, full opacity, strong border
                                 index === visibleStep
                                     ? 'scale-105 opacity-100 shadow-lg border-primary/90'
@@ -170,31 +164,29 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                                     : 'scale-98 opacity-85 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40',
                                 // Change cursor only on non-active steps to indicate clickability
                                 index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
-                                // Prevent pointer events during drag to avoid issues
-                                // isDragging && 'pointer-events-none' // Re-evaluate if needed, might block observer
                             )}
                             data-step-index={index}
                              // Use onClick for click handling
                              onClick={() => handleStepClick(index)}
                         >
                             <step.icon className={cn(
-                                "w-8 h-8 mb-2.5 transition-colors duration-300",
+                                "w-7 h-7 sm:w-8 sm:h-8 mb-2 sm:mb-2.5 transition-colors duration-300", // Responsive icon size and margin
                                 index === visibleStep ? step.color || 'text-primary' : 'text-muted-foreground'
                             )} />
                             <p className={cn(
-                                "text-sm font-semibold mb-1.5 flex-grow transition-colors duration-300",
+                                "text-xs sm:text-sm font-semibold mb-1 sm:mb-1.5 flex-grow transition-colors duration-300", // Responsive text size and margin
                                 index === visibleStep ? 'text-foreground' : 'text-muted-foreground'
                             )}>{step.title}</p>
                             <p className={cn(
-                                "text-xs transition-colors duration-300",
+                                "text-xs transition-colors duration-300", // Consistent text size
                                 index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/80' // Slightly lighter for inactive
                             )}>{step.description}</p>
                         </div>
                         {/* Arrow animation */}
                         {index < steps.length - 1 && (
-                            <div className="flex items-center justify-center flex-shrink-0 px-1">
+                            <div className="flex items-center justify-center flex-shrink-0 px-1 sm:px-2"> {/* Responsive padding */}
                                 <ArrowRight className={cn(
-                                    "w-5 h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out",
+                                    "w-4 h-4 sm:w-5 sm:h-5 text-accent/80 shrink-0 transition-all duration-500 ease-in-out", // Responsive icon size
                                     // Arrow highlights if the step it points *from* is active
                                     index === visibleStep ? 'opacity-100 scale-110 text-accent animate-subtle-pulse' : 'opacity-40 scale-100',
                                 )}
@@ -265,28 +257,28 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
    }
 
   return (
-    <div className="space-y-6 p-1 md:p-2">
+    <div className="space-y-4 sm:space-y-6 p-1 md:p-2"> {/* Adjusted spacing */}
       <Tabs defaultValue="introducao" className="w-full">
-        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-6 h-auto flex-wrap justify-center sm:h-10 gap-1.5 bg-muted/70">
-          <TabsTrigger value="introducao" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Introdução</TabsTrigger>
-          <TabsTrigger value="reproducao" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Reprodução e Ciclo</TabsTrigger>
-          <TabsTrigger value="morfologia" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Morfologia</TabsTrigger>
-          <TabsTrigger value="ecologia" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Ecologia</TabsTrigger>
-          <TabsTrigger value="importancia" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Importância</TabsTrigger>
-          <TabsTrigger value="curiosidades" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Curiosidades</TabsTrigger>
-          <TabsTrigger value="quiz" className="text-xs sm:text-sm flex-1 py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Quiz</TabsTrigger>
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-4 sm:mb-6 h-auto flex-wrap justify-center sm:h-10 gap-1 sm:gap-1.5 bg-muted/70 p-0.5 sm:p-1"> {/* Adjusted gap and padding */}
+          <TabsTrigger value="introducao" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Introdução</TabsTrigger>
+          <TabsTrigger value="reproducao" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Ciclo</TabsTrigger> {/* Shortened label */}
+          <TabsTrigger value="morfologia" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Morfologia</TabsTrigger>
+          <TabsTrigger value="ecologia" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Ecologia</TabsTrigger>
+          <TabsTrigger value="importancia" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Importância</TabsTrigger>
+          <TabsTrigger value="curiosidades" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Curiosidades</TabsTrigger>
+          <TabsTrigger value="quiz" className="text-[11px] xs:text-xs sm:text-sm flex-1 py-1.5 sm:py-2 data-[state=active]:bg-card data-[state=active]:shadow-md">Quiz</TabsTrigger>
         </TabsList>
 
         {/* Introduction */}
         <TabsContent value="introducao">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle>
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle>
                 <CardDescription className="italic">{group.scientificName}</CardDescription>
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
                 {group.details.introduction.split('\n').map((paragraph, index) => (
-                  paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                  paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                 ))}
              </CardContent>
           </Card>
@@ -296,16 +288,16 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="reproducao">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
                 <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Clique, arraste ou use scroll horizontal para navegar.</CardDescription> {/* Updated description */}
              </CardHeader>
              <CardContent>
                 <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
-                 <details className="mt-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+                 <details className="mt-4 sm:mt-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none">
                     <summary className="cursor-pointer text-primary hover:underline font-medium">Ver Descrição Detalhada do Ciclo</summary>
-                    <div className="mt-3 space-y-3 border-l-2 border-border pl-4">
+                    <div className="mt-2 sm:mt-3 space-y-2 sm:space-y-3 border-l-2 border-border pl-3 sm:pl-4">
                         {group.details.reproduction.split('\n').map((paragraph, index) => (
-                            paragraph.trim() ? <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                            paragraph.trim() ? <p key={index} className="mb-2 sm:mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                          ))}
                     </div>
                  </details>
@@ -317,11 +309,11 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="morfologia">
           <Card className="border-primary/30 bg-card animate-fade-in">
             <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
             </CardHeader>
-            <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4">
+            <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4">
                  {group.details.anatomy.split('\n').map((paragraph, index) => (
-                    paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                    paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                  ))}
             </CardContent>
           </Card>
@@ -331,16 +323,16 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="ecologia">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-6">
+             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4 sm:space-y-6">
                  <div>
-                    <h5 className="font-semibold text-foreground mb-2 flex items-center gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h5>
+                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h5>
                     <p className="ml-1" dangerouslySetInnerHTML={{ __html: formatText(group.details.ecology.distribution) }} />
                  </div>
                 <div>
-                    <h5 className="font-semibold text-foreground mb-2 flex items-center gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h5>
-                    <ul className="list-disc list-outside space-y-2 pl-6">
+                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h5>
+                    <ul className="list-disc list-outside space-y-1.5 sm:space-y-2 pl-5 sm:pl-6">
                         {group.details.ecology.ecologicalFunctions.map((func, index) => (
                              func.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(func) }} /> : null
                         ))}
@@ -354,11 +346,11 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="importancia">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
+                 <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4">
+             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4">
                   {group.details.importance.split('\n').map((paragraph, index) => (
-                    paragraph.trim() ? <p key={index} className="mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                    paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                   ))}
              </CardContent>
           </Card>
@@ -368,10 +360,10 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="curiosidades">
           <Card className="border-primary/30 bg-card animate-fade-in">
              <CardHeader>
-                 <CardTitle as="h4" className="text-lg font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
+                 <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-                 <ul className="list-disc list-outside space-y-3 pl-6">
+                 <ul className="list-disc list-outside space-y-2 sm:space-y-3 pl-5 sm:pl-6">
                     {group.details.curiosities.map((fact, index) => (
                          fact.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(fact) }} /> : null
                     ))}
@@ -384,20 +376,20 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         <TabsContent value="quiz">
           <Card className="border-accent/50 bg-card animate-fade-in">
              <CardHeader>
-                <CardTitle as="h4" className="text-lg font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
                 <CardDescription>Teste seus conhecimentos sobre <strong className="font-semibold">{group.commonName}</strong>!</CardDescription>
              </CardHeader>
             <CardContent>
               {!quizComplete && currentQuestion ? (
-                <div className="space-y-5">
+                <div className="space-y-4 sm:space-y-5">
                   <p className="font-medium text-base" dangerouslySetInnerHTML={{ __html: `${currentQuestionIndex + 1}. ${formatText(currentQuestion.question)}`}}/>
-                  <div className="space-y-2.5">
+                  <div className="space-y-2 sm:space-y-2.5">
                     {currentQuestion.options.map((option) => (
                       <Button
                         key={option}
                         variant={"outline"}
                         className={cn(
-                            "w-full justify-start text-left h-auto py-3 px-4 text-sm",
+                            "w-full justify-start text-left h-auto py-2.5 px-3 sm:py-3 sm:px-4 text-sm", // Responsive padding
                             "transition-all duration-150 ease-in-out",
                             "border-border hover:border-primary/50 hover:bg-primary/5",
                             selectedAnswer === option && !showFeedback && "border-primary bg-primary/10 text-primary ring-1 ring-primary",
@@ -409,10 +401,10 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                         disabled={showFeedback || isLoading}
                         aria-pressed={selectedAnswer === option}
                       >
-                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2.5 h-4 w-4 text-green-700 dark:text-green-400 shrink-0"/>}
-                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2.5 h-4 w-4 text-red-700 dark:text-red-400 shrink-0"/>}
+                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0 text-green-700 dark:text-green-400"/>}
+                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400"/>}
                          {/* Use a placeholder div for consistent alignment when no icon is shown */}
-                         {!showFeedback && <div className="mr-2.5 h-4 w-4 shrink-0" />}
+                         {!showFeedback && <div className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0" />}
 
                         <span dangerouslySetInnerHTML={{ __html: formatText(option) }}/>
                       </Button>
@@ -420,7 +412,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                   </div>
                   {showFeedback && (
                     <div className={cn(
-                      "text-sm p-3.5 rounded-md border mt-5 flex flex-col gap-1.5 animate-fade-in",
+                      "text-sm p-3 sm:p-3.5 rounded-md border mt-4 sm:mt-5 flex flex-col gap-1 sm:gap-1.5 animate-fade-in", // Responsive padding and margin
                       isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
                                 : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                     )}>
@@ -432,9 +424,9 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                   )}
                 </div>
               ) : (
-                <div className="text-center space-y-5 py-8 animate-fade-in">
-                  <CheckCircle className="w-14 h-14 text-green-500 mx-auto"/>
-                  <p className="text-xl font-semibold">Quiz Completo!</p>
+                <div className="text-center space-y-4 sm:space-y-5 py-6 sm:py-8 animate-fade-in"> {/* Responsive padding and spacing */}
+                  <CheckCircle className="w-12 h-12 sm:w-14 sm:h-14 text-green-500 mx-auto"/> {/* Responsive icon */}
+                  <p className="text-lg sm:text-xl font-semibold">Quiz Completo!</p>
                   <p className="text-muted-foreground">Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{group.details.quiz.length}</strong> perguntas.</p>
                   <Button onClick={resetQuiz} variant="outline" size="sm">
                       <Recycle className="mr-2 h-4 w-4"/>
@@ -443,15 +435,15 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                 </div>
               )}
             </CardContent>
-             <CardFooter className="flex justify-end border-t pt-4 mt-4 min-h-[60px] bg-muted/30">
+             <CardFooter className="flex justify-end border-t pt-3 sm:pt-4 mt-3 sm:mt-4 min-h-[50px] sm:min-h-[60px] bg-muted/30 p-3 sm:p-4"> {/* Responsive padding, margin, height */}
                 {!quizComplete && !showFeedback && (
-                    <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[120px]">
+                    <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[100px] sm:min-w-[120px]" size="sm"> {/* Responsive min-width */}
                        {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <CheckCircle className="mr-2 h-4 w-4"/>}
                         Verificar
                     </Button>
                 )}
                 {!quizComplete && showFeedback && (
-                     <Button onClick={nextQuestion} className="min-w-[120px]" variant="secondary">
+                     <Button onClick={nextQuestion} className="min-w-[100px] sm:min-w-[120px]" variant="secondary" size="sm"> {/* Responsive min-width */}
                          {currentQuestionIndex < group.details.quiz.length - 1 ? "Próxima Pergunta" : "Ver Resultado"}
                          <Milestone className="ml-2 h-4 w-4"/>
                      </Button>
@@ -469,5 +461,3 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
     </div>
   );
 }
-
-    

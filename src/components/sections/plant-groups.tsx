@@ -48,24 +48,24 @@ const renderFeature = (label: string, icon: React.ElementType, value: boolean | 
     let valueAlignment = 'justify-self-end text-right'; // Default alignment for badge/text
 
     if (typeof value === 'boolean') {
-        displayValue = value ? <CheckCircle2 className="w-5 h-5 text-green-600 dark:text-green-500 shrink-0" /> : <XCircle className="w-5 h-5 text-red-600 dark:text-red-500 shrink-0" />;
+        displayValue = value ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-500 shrink-0" /> : <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-600 dark:text-red-500 shrink-0" />; // Responsive icon size
         valueColor = value ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400';
         valueAlignment = 'justify-self-center'; // Center icons
     } else {
         // Wrap long habitat text
-        const isLongText = label === featuresMap.habitat.label && value.length > 20;
-        displayValue = <Badge variant="secondary" className={cn("text-xs", isLongText ? "whitespace-normal text-right" : "whitespace-nowrap")}>{value}</Badge>;
+        const isLongText = label === featuresMap.habitat.label && value.length > 15; // Adjusted length check
+        displayValue = <Badge variant="secondary" className={cn("text-[11px] sm:text-xs leading-tight", isLongText ? "whitespace-normal text-right" : "whitespace-nowrap")}>{value}</Badge>; // Adjusted text size and leading
         valueColor = 'text-foreground/80';
     }
 
     return (
         <div key={label} className={cn(
-            "grid grid-cols-[auto,1fr,auto] items-center gap-x-3 py-2 px-2.5 rounded-md", // Adjusted padding and gap
+            "grid grid-cols-[auto,1fr,auto] items-center gap-x-2 sm:gap-x-3 py-1.5 px-2 sm:px-2.5 rounded-md", // Responsive padding and gap
             "hover:bg-muted/60 transition-colors duration-150" // Subtle hover effect
         )}>
-            <Icon className="w-4 h-4 text-muted-foreground justify-self-center" />
-            <span className="text-sm text-foreground/90">{label}</span>
-            <div className={cn("text-sm font-medium", valueColor, valueAlignment)}>
+            <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground justify-self-center" /> {/* Responsive icon size */}
+            <span className="text-xs sm:text-sm text-foreground/90">{label}</span> {/* Responsive text size */}
+            <div className={cn("text-xs sm:text-sm font-medium", valueColor, valueAlignment)}> {/* Responsive text size */}
                 {displayValue}
             </div>
         </div>
@@ -107,21 +107,21 @@ export function PlantGroups() {
       id="plant-groups"
       ref={sectionRef}
       className={cn(
-          "py-16 md:py-24 bg-gradient-to-b from-background via-secondary/5 to-background transition-opacity duration-1000 ease-out",
+          "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/5 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
           isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16"> {/* Increased bottom margin */}
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in">
+        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16"> {/* Adjusted bottom margin */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in"> {/* Responsive heading */}
             Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
           </h2>
-          <p className="mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '150ms' }}>
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '150ms' }}>
             Conheça as características únicas de <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> e <strong className="font-semibold text-foreground">Angiospermas</strong>.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-6xl mx-auto"> {/* Adjusted gap */}
           {plantGroupsData.map((group, index) => (
             <Card
               key={group.id}
@@ -132,12 +132,12 @@ export function PlantGroups() {
               )}
               style={{ animationDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
             >
-              <CardHeader className="pb-4 pt-5"> {/* Adjusted padding */}
-                <CardTitle className="text-2xl font-bold text-primary">{group.commonName}</CardTitle>
-                <CardDescription className="italic text-muted-foreground">{group.scientificName}</CardDescription>
+              <CardHeader className="pb-3 sm:pb-4 pt-4 sm:pt-5 px-4 sm:px-6"> {/* Responsive padding */}
+                <CardTitle className="text-xl sm:text-2xl font-bold text-primary">{group.commonName}</CardTitle>
+                <CardDescription className="italic text-muted-foreground text-sm sm:text-base">{group.scientificName}</CardDescription> {/* Responsive text */}
               </CardHeader>
-              <CardContent className="flex-grow space-y-5 px-6 pb-5 pt-0"> {/* Adjusted spacing & padding */}
-                 <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg shadow-inner border mb-5"> {/* Adjusted aspect ratio & margin */}
+              <CardContent className="flex-grow space-y-4 sm:space-y-5 px-4 sm:px-6 pb-4 sm:pb-5 pt-0"> {/* Responsive spacing & padding */}
+                 <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden rounded-lg shadow-inner border mb-4 sm:mb-5"> {/* Adjusted aspect ratio & margin */}
                     <Image
                       src={group.image}
                       alt={`Imagem representativa de ${group.commonName}`}
@@ -149,12 +149,12 @@ export function PlantGroups() {
                       priority={['briofitas', 'pteridofitas'].includes(group.id)}
                     />
                  </div>
-                 <p className="text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed" dangerouslySetInnerHTML={{ __html: group.description }} /> {/* Added leading-relaxed */}
+                 <div className="text-sm sm:text-base text-foreground/90 prose prose-sm dark:prose-invert max-w-none leading-relaxed" dangerouslySetInnerHTML={{ __html: group.description }} /> {/* Adjusted prose size */}
 
-                <Separator className="my-5" /> {/* Added margin */}
+                <Separator className="my-4 sm:my-5" /> {/* Responsive margin */}
 
-                <div className="space-y-1.5"> {/* Slightly reduced space */}
-                   <h4 className="text-sm font-semibold text-muted-foreground mb-2.5 flex items-center gap-1.5 pl-2.5"><Info size={14}/> Características Chave:</h4> {/* Adjusted margin and padding */}
+                <div className="space-y-1 sm:space-y-1.5"> {/* Responsive space */}
+                   <h4 className="text-xs sm:text-sm font-semibold text-muted-foreground mb-2 sm:mb-2.5 flex items-center gap-1 sm:gap-1.5 pl-2 sm:pl-2.5"><Info size={14}/> Características Chave:</h4> {/* Responsive margin, padding, gap */}
                     {Object.entries(featuresMap)
                         .filter(([key]) => key !== 'dominantPhase' && key !== 'habitat' && key !== 'reproductionType') // Filter out manually rendered ones initially
                         .map(([key, { label, icon }]) =>
@@ -167,29 +167,29 @@ export function PlantGroups() {
                 </div>
 
               </CardContent>
-              <CardFooter className="bg-muted/40 p-4 border-t mt-auto"> {/* Added mt-auto */}
+              <CardFooter className="bg-muted/40 p-3 sm:p-4 border-t mt-auto"> {/* Responsive padding */}
                  <Dialog>
                    <DialogTrigger asChild>
-                     <Button variant="outline" size="sm" className="w-full hover:bg-primary/10 hover:border-primary/50 hover:text-primary transition-smooth"> {/* Added hover text color */}
-                       <BookOpen className="mr-2 h-4 w-4" />
+                     <Button variant="outline" size="sm" className="w-full hover:bg-primary/10 hover:border-primary/50 hover:text-primary transition-smooth text-xs sm:text-sm"> {/* Responsive text size */}
+                       <BookOpen className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4" /> {/* Responsive icon size and margin */}
                        Saiba Mais sobre {group.commonName}
                      </Button>
                    </DialogTrigger>
                    <DialogContent className="sm:max-w-3xl lg:max-w-5xl max-h-[90svh] flex flex-col p-0"> {/* Slightly larger max-width */}
-                     <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center">
+                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Responsive padding */}
                         <div>
-                           <DialogTitle className="text-2xl text-primary">{group.commonName}</DialogTitle>
-                           <DialogDescription className="italic mt-1">{group.scientificName}</DialogDescription>
+                           <DialogTitle className="text-lg sm:text-2xl text-primary">{group.commonName}</DialogTitle> {/* Responsive text size */}
+                           <DialogDescription className="italic mt-0.5 sm:mt-1 text-xs sm:text-sm">{group.scientificName}</DialogDescription> {/* Responsive text size and margin */}
                         </div>
                         {/* Explicit Close Button */}
                         <DialogClose asChild>
-                          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
-                            <XCircle className="h-5 w-5" />
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
+                            <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                         </DialogClose>
                      </DialogHeader>
-                     <div className="flex-grow overflow-y-auto p-6">
+                     <div className="flex-grow overflow-y-auto p-4 sm:p-6 thin-scrollbar"> {/* Added scrollbar class, responsive padding */}
                         <PlantGroupDetails group={group} />
                      </div>
                    </DialogContent>
@@ -198,7 +198,7 @@ export function PlantGroups() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-sm text-muted-foreground mt-12 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: `${150 + plantGroupsData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in */}
+         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-10 md:mt-12 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: `${150 + plantGroupsData.length * 150 + 100}ms` }}> {/* Responsive margin and text size */}
              Cada grupo apresenta uma vasta <i className="text-foreground/90">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
          </p>
       </div>

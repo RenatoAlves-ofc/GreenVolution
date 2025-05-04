@@ -68,85 +68,85 @@ export function InteractiveGames() {
       id="games"
       ref={sectionRef}
       className={cn(
-        "py-16 md:py-24 bg-gradient-to-b from-background via-secondary/10 to-background transition-opacity duration-1000 ease-out",
+        "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/10 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
         isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
-           <Gamepad2 className="w-12 h-12 mx-auto text-accent mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}>
+        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
+           <Gamepad2 className="w-10 h-10 md:w-12 md:h-12 mx-auto text-accent mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/> {/* Responsive size */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}> {/* Responsive heading */}
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}>
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}> {/* Responsive text */}
             Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90">desafiadora</i>!
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto"> {/* Reduced max-width */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto"> {/* Adjusted max-width and gap */}
           {gamesData.map((game, index) => (
             <Card
               key={index}
               className={cn(
-                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out group",
+                  "flex flex-col items-center text-center p-4 sm:p-6 shadow-md bg-card transition-all duration-300 ease-in-out group", // Responsive padding
                   "hover:shadow-lg hover:-translate-y-1 hover:border-primary/40 border border-transparent hover:scale-[1.03]", // Adjusted hover effect
                   // Apply staggered fade-in to game cards once section is visible
                   isVisible ? "animate-fade-in" : "opacity-0"
               )}
               style={{ animationDelay: isVisible ? `${300 + index * 150}ms` : '0ms' }} // Stagger animation delay relative to section
             >
-              <CardHeader className="p-0 mb-4">
-                 <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale */}
-                    <game.icon className="w-8 h-8" />
+              <CardHeader className="p-0 mb-3 sm:mb-4"> {/* Responsive margin */}
+                 <div className="p-2.5 sm:p-3 rounded-full bg-accent text-accent-foreground mb-2.5 sm:mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale, responsive padding */}
+                    <game.icon className="w-7 h-7 sm:w-8 sm:h-8" /> {/* Responsive icon size */}
                  </div>
-                <CardTitle as="h4" className="text-xl font-semibold">{game.title}</CardTitle> {/* Use h4 */}
+                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold">{game.title}</CardTitle> {/* Responsive text size */}
               </CardHeader>
               <CardContent className="flex-grow">
-                {/* Use prose for consistent formatting */}
+                 {/* Use prose for consistent formatting */}
                  {/* Updated to use a div wrapper for dangerouslySetInnerHTML */}
-                 <div className="text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/>
+                 <div className="text-sm sm:text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/> {/* Responsive prose */}
               </CardContent>
 
                {/* Conditional rendering with Dialog */}
                {game.component ? (
                  <Dialog>
                    <DialogTrigger asChild>
-                     <Button variant="default" className="mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Adjust timing, use mt-4 */}
+                     <Button variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Responsive size and margin */}
                         Jogar Agora
                      </Button>
                    </DialogTrigger>
                    <DialogContent className="sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0">
-                     <DialogHeader className="p-6 pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Use flex for alignment */}
+                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Responsive padding */}
                        <div>
-                         <DialogTitle className="text-2xl text-primary">{game.title}</DialogTitle>
-                         <DialogDescription className="mt-1">Teste seus conhecimentos!</DialogDescription> {/* Added margin */}
+                         <DialogTitle className="text-lg sm:text-xl md:text-2xl text-primary">{game.title}</DialogTitle> {/* Responsive text size */}
+                         <DialogDescription className="mt-1 text-xs sm:text-sm">Teste seus conhecimentos!</DialogDescription> {/* Responsive text size and margin */}
                        </div>
                        {/* Explicit Close Button */}
                        <DialogClose asChild>
-                          <Button variant="ghost" size="icon" className="rounded-full h-8 w-8">
-                            <XCircle className="h-5 w-5" />
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
+                            <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                        </DialogClose>
                      </DialogHeader>
-                     <div className="flex-grow overflow-y-auto p-6">
+                     <div className="flex-grow overflow-y-auto p-4 sm:p-6 thin-scrollbar"> {/* Use thin-scrollbar, responsive padding */}
                         <game.component />
                      </div>
                    </DialogContent>
                  </Dialog>
                ) : game.link ? ( // Fallback for external links if needed later
-                 <Button asChild variant="default" className="mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100">
+                 <Button asChild variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Responsive size and margin */}
                     <Link href={game.link}>Jogar Agora</Link>
                  </Button>
                ) : (
-                 <Button disabled variant="secondary" className="mt-4 cursor-not-allowed">
+                 <Button disabled variant="secondary" size="sm" className="mt-3 sm:mt-4 cursor-not-allowed"> {/* Responsive size and margin */}
                     Em Breve
                  </Button>
                )}
             </Card>
           ))}
         </div>
-         <p className="text-center text-sm text-muted-foreground mt-8 animate-fade-in" style={{ animationDelay: `${300 + gamesData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in */}
+         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 animate-fade-in" style={{ animationDelay: `${300 + gamesData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in, responsive margin and text */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>

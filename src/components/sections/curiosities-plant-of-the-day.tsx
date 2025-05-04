@@ -237,47 +237,47 @@ export function CuriositiesPlantOfTheDay() {
       id="curiosities"
       ref={sectionRef}
       className={cn(
-          "py-16 md:py-24 bg-background transition-opacity duration-1000 ease-out",
+          "py-12 md:py-20 lg:py-24 bg-background transition-opacity duration-1000 ease-out", // Adjusted padding
            isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
       style={{ animationDelay: isVisible ? '300ms' : '0ms' }} // Section fade-in delay
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12">
+        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
            {/* Simplified Heading */}
-           <Lightbulb className="w-10 h-10 mx-auto text-accent mb-3 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/>
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Ensure this uses foreground color */}
+           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 mx-auto text-accent mb-2 md:mb-3 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/> {/* Responsive size */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Use foreground */}
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-4 text-lg text-foreground/80 dark:text-foreground/85 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}>
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 dark:text-foreground/85 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text */}
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/75">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-16 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay */}
-          <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Ensure this uses foreground color */}
-             <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
+        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay and margin */}
+          <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin */}
+             <CalendarHeart className="w-6 h-6 sm:w-7 sm:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
             <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]"> {/* Added hover scale */}
-              <div className="p-6 md:p-8"> {/* Increased padding */}
-                <CardTitle as="h4" className="text-xl md:text-2xl font-bold mb-1.5 text-foreground">{currentPlant.name}</CardTitle>
-                <CardDescription className="text-sm italic text-muted-foreground mb-4">{currentPlant.scientificName}</CardDescription>
+              <div className="p-5 sm:p-6 md:p-8"> {/* Increased padding */}
+                <CardTitle as="h4" className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-1.5 text-foreground">{currentPlant.name}</CardTitle> {/* Responsive text */}
+                <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription> {/* Responsive text */}
                 {/* Use prose for better text formatting */}
                 <div
-                    className="text-base text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none"
+                    className="text-sm sm:text-base text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Responsive prose
                     dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
                 />
               </div>
             </Card>
           ) : (
              <Card className="max-w-2xl mx-auto animate-pulse bg-muted/50">
-                <div className="p-6 md:p-8 space-y-4"> {/* Increased padding and spacing */}
-                    <div className="h-6 bg-muted rounded w-3/4"></div>
-                    <div className="h-4 bg-muted rounded w-1/2"></div>
-                    <div className="h-4 bg-muted rounded w-full"></div>
-                    <div className="h-4 bg-muted rounded w-5/6"></div>
+                <div className="p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4"> {/* Responsive padding and spacing */}
+                    <div className="h-5 sm:h-6 bg-muted rounded w-3/4"></div>
+                    <div className="h-3 sm:h-4 bg-muted rounded w-1/2"></div>
+                    <div className="h-3 sm:h-4 bg-muted rounded w-full"></div>
+                    <div className="h-3 sm:h-4 bg-muted rounded w-5/6"></div>
                 </div>
              </Card>
           )}
@@ -285,15 +285,15 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Curiosities Grid */}
         <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay */}
-          <div className="flex items-baseline justify-center gap-2 mb-8"> {/* Use items-baseline for alignment */}
-            <h3 className="text-2xl font-semibold tracking-tight text-center text-foreground"> {/* Ensure this uses foreground color */}
+          <div className="flex items-baseline justify-center gap-2 mb-6 md:mb-8"> {/* Use items-baseline for alignment, responsive margin */}
+            <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
-             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors" aria-label="Recarregar Curiosidades" disabled={isRefreshing}>
-                <RefreshCw className={cn("w-4 h-4 text-muted-foreground", isRefreshing && "animate-spin")} /> {/* Added text-muted-foreground */}
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing}> {/* Responsive size */}
+                <RefreshCw className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground", isRefreshing && "animate-spin")} /> {/* Responsive icon size */}
              </Button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto"> {/* Limit max width */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"> {/* Responsive gap */}
             {visibleCuriosities.length > 0 ? (
                 visibleCuriosities.map((curiosity, index) => (
                 <Card key={`${curiosity.title}-${index}`} className={cn(
@@ -303,13 +303,13 @@ export function CuriositiesPlantOfTheDay() {
                    )}
                    style={{ animationDelay: isVisible ? `${900 + index * 120}ms` : '0ms' }} // Adjusted stagger animation delay
                 >
-                    <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3"> {/* Increased gap */}
-                      <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
-                      <CardTitle as="h4" className="text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-foreground">{curiosity.title}</CardTitle> {/* Use h4, removed hover color change */}
+                    <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
+                      <curiosity.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary transition-colors duration-300 group-hover:text-accent" /> {/* Responsive icon size */}
+                      <CardTitle as="h4" className="text-sm sm:text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-foreground">{curiosity.title}</CardTitle> {/* Responsive text size */}
                     </CardHeader>
-                    <CardContent className="flex-grow pt-0"> {/* Remove top padding */}
+                    <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4"> {/* Responsive padding */}
                       {/* Use prose for better text formatting */}
-                      <div className="text-sm text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/>
+                      <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/> {/* Responsive prose */}
                     </CardContent>
                 </Card>
                 ))
@@ -317,13 +317,13 @@ export function CuriositiesPlantOfTheDay() {
                 // Loading skeletons
                 Array.from({ length: NUMBER_OF_VISIBLE_CURIOSITIES }).map((_, index) => (
                     <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse bg-muted/50">
-                        <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-3">
-                            <div className="w-5 h-5 bg-muted rounded-full"></div>
-                            <div className="h-5 bg-muted rounded w-3/4"></div>
+                        <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
+                            <div className="w-4 h-4 sm:w-5 sm:h-5 bg-muted rounded-full"></div>
+                            <div className="h-4 sm:h-5 bg-muted rounded w-3/4"></div>
                         </CardHeader>
-                        <CardContent className="flex-grow pt-0 space-y-2">
-                            <div className="h-4 bg-muted rounded w-full"></div>
-                            <div className="h-4 bg-muted rounded w-5/6"></div>
+                        <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4 space-y-1.5 sm:space-y-2"> {/* Responsive padding and space */}
+                            <div className="h-3 sm:h-4 bg-muted rounded w-full"></div>
+                            <div className="h-3 sm:h-4 bg-muted rounded w-5/6"></div>
                         </CardContent>
                     </Card>
                 ))

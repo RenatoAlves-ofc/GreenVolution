@@ -101,7 +101,7 @@ body {
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    @apply leading-relaxed; /* Added relaxed line height globally */
+    @apply leading-relaxed; /* Ensure relaxed line height globally */
   }
 
   /* Improved scrollbar styling - GENERAL */
@@ -122,7 +122,7 @@ body {
      @apply bg-muted-foreground/60; /* More visible on hover */
   }
 
-   /* Scrollbar styling for specific elements (e.g., the timeline) */
+   /* Scrollbar styling for specific elements (e.g., the timeline, chat) */
   .thin-scrollbar::-webkit-scrollbar {
      width: 6px; /* Thinner scrollbar */
      height: 6px;
@@ -148,23 +148,24 @@ body {
   }
    /* Class to apply primary color specifically if needed */
    .heading-primary {
-      @apply text-primary dark:text-primary-foreground;
+      @apply text-primary dark:text-foreground; /* Use foreground in dark mode for better contrast */
    }
    /* Class to apply accent color specifically if needed */
    .heading-accent {
       @apply text-accent dark:text-accent; /* Use accent color directly */
    }
 
-  h1 { @apply text-4xl sm:text-5xl lg:text-6xl md:leading-snug; }
-  h2 { @apply text-3xl sm:text-4xl mt-10 mb-4; } /* Added default margins */
-  h3 { @apply text-2xl sm:text-3xl mt-8 mb-3; } /* Added default margins */
-  h4 { @apply text-xl sm:text-2xl mt-6 mb-2; } /* Added default margins */
-  h5 { @apply text-lg sm:text-xl font-medium; } /* Slightly less emphasis */
-  h6 { @apply text-base sm:text-lg font-medium text-muted-foreground; } /* Muted for less emphasis */
+  /* Responsive Heading Sizes & Margins */
+  h1 { @apply text-4xl sm:text-5xl lg:text-6xl mb-4 md:mb-6; } /* Base size, adjusted margins */
+  h2 { @apply text-3xl sm:text-4xl mt-10 mb-4 md:mt-12 md:mb-6; } /* Base size, adjusted margins */
+  h3 { @apply text-2xl sm:text-3xl mt-8 mb-3 md:mt-10 md:mb-4; } /* Base size, adjusted margins */
+  h4 { @apply text-xl sm:text-2xl mt-6 mb-2 md:mt-8 md:mb-3; } /* Base size, adjusted margins */
+  h5 { @apply text-lg sm:text-xl font-medium; } /* Base size */
+  h6 { @apply text-base sm:text-lg font-medium text-muted-foreground; } /* Base size, muted */
 
   /* Ensure base text uses foreground with good opacity */
   p, li, span, div {
-     @apply text-foreground/95 dark:text-foreground/90 leading-relaxed; /* Slightly increased opacity */
+     @apply text-foreground/95 dark:text-foreground/90 leading-relaxed; /* Explicitly set relaxed line height */
   }
 
   /* Ensure specific elements like CardDescription also get relaxed leading */
@@ -261,5 +262,3 @@ button, a, input, select, textarea, .transition-smooth {
     transition-timing-function: ease-out;
     transition-duration: 700ms;
 }
-
-    

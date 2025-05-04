@@ -102,26 +102,26 @@ export function GeneralQuiz() {
   return (
     <div className="w-full">
       <Card className="border-accent/50">
-        <CardHeader>
-          <CardTitle as="h4" className="text-lg font-semibold text-accent flex items-center gap-2">
+        <CardHeader className="p-4 sm:p-6"> {/* Responsive padding */}
+          <CardTitle as="h4" className="text-base sm:text-lg font-semibold text-accent flex items-center gap-2"> {/* Responsive text size */}
             <HelpCircle size={18} /> Quiz Geral - {TOTAL_QUESTIONS_IN_QUIZ} Perguntas
           </CardTitle>
-          <CardDescription>
+          <CardDescription className="text-xs sm:text-sm"> {/* Responsive text size */}
             Teste seus conhecimentos gerais sobre os grupos vegetais!
           </CardDescription>
            {/* Progress Bar */}
            <div className="pt-2">
-             <Progress value={progressValue} className="w-full h-2" />
+             <Progress value={progressValue} className="w-full h-1.5 sm:h-2" /> {/* Responsive height */}
              <p className="text-xs text-muted-foreground text-right mt-1">
                 Pergunta {Math.min(currentQuestionIndex + 1, questions.length)} de {questions.length}
              </p>
           </div>
         </CardHeader>
 
-        <CardContent>
+        <CardContent className="p-4 sm:p-6 pt-0"> {/* Responsive padding */}
           {!quizComplete && currentQuestion ? (
-            <div className="space-y-4">
-              <p className="font-medium text-base">
+            <div className="space-y-3 sm:space-y-4"> {/* Responsive spacing */}
+              <p className="font-medium text-sm sm:text-base leading-snug"> {/* Responsive text size, snug leading */}
                 {currentQuestionIndex + 1}. <span dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.question) }} />
               </p>
               <div className="space-y-2">
@@ -130,7 +130,7 @@ export function GeneralQuiz() {
                     key={option}
                     variant={selectedAnswer === option && !showFeedback ? "secondary" : "outline"}
                     className={cn(
-                      "w-full justify-start text-left h-auto py-2.5 px-4 text-sm",
+                      "w-full justify-start text-left h-auto py-2 px-3 sm:py-2.5 sm:px-4 text-xs sm:text-sm leading-snug", // Responsive padding, text size, snug leading
                       "transition-all duration-200 ease-in-out",
                       selectedAnswer === option && !showFeedback && "ring-2 ring-primary/50",
                       showFeedback && option === currentQuestion.correctAnswer && "bg-green-100 border-green-400 text-green-900 dark:bg-green-900/30 dark:border-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-900/40",
@@ -141,58 +141,58 @@ export function GeneralQuiz() {
                     disabled={showFeedback || isLoading}
                     aria-pressed={selectedAnswer === option}
                   >
-                    {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2 h-4 w-4 text-green-700 dark:text-green-400 shrink-0" />}
-                    {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2 h-4 w-4 text-red-700 dark:text-red-400 shrink-0" />}
-                    {!showFeedback && selectedAnswer === option && <Brain className="mr-2 h-4 w-4 text-primary/70 shrink-0" />}
-                    {!showFeedback && selectedAnswer !== option && <div className="mr-2 h-4 w-4 opacity-0 shrink-0"></div>}
+                    {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-green-700 dark:text-green-400 shrink-0" />} {/* Responsive icon */}
+                    {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-red-700 dark:text-red-400 shrink-0" />} {/* Responsive icon */}
+                    {!showFeedback && selectedAnswer === option && <Brain className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary/70 shrink-0" />} {/* Responsive icon */}
+                    {!showFeedback && selectedAnswer !== option && <div className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 w-4 opacity-0 shrink-0"></div>} {/* Responsive placeholder */}
                     <span dangerouslySetInnerHTML={{ __html: formatText(option) }}/>
                   </Button>
                 ))}
               </div>
               {showFeedback && (
                 <div className={cn(
-                  "text-sm p-3 rounded border mt-4 flex flex-col gap-1 animate-fade-in",
+                  "text-xs sm:text-sm p-2.5 sm:p-3 rounded border mt-3 sm:mt-4 flex flex-col gap-1 animate-fade-in", // Responsive padding, margin, text size
                   isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
                             : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                 )}>
                   <p className="font-medium">
                     {isCorrect ? <strong className="font-semibold">Correto!</strong> : <> <strong className="font-semibold">Incorreto.</strong> A resposta correta é: <i className="text-current/90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.correctAnswer) }}/></>}
                   </p>
-                  {currentQuestion.explanation && <p className="text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }} />}
+                  {currentQuestion.explanation && <p className="text-[11px] sm:text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }} />} {/* Responsive text size */}
                 </div>
               )}
             </div>
           ) : (
-            <div className="text-center space-y-4 py-6 animate-fade-in">
-              <CheckCircle className="w-12 h-12 text-green-500 mx-auto" />
-              <p className="text-xl font-semibold">Quiz Completo!</p>
-              <p className="text-muted-foreground">
+            <div className="text-center space-y-3 sm:space-y-4 py-4 sm:py-6 animate-fade-in"> {/* Responsive spacing and padding */}
+              <CheckCircle className="w-10 h-10 sm:w-12 sm:h-12 text-green-500 mx-auto" /> {/* Responsive size */}
+              <p className="text-lg sm:text-xl font-semibold">Quiz Completo!</p> {/* Responsive text size */}
+              <p className="text-sm sm:text-base text-muted-foreground"> {/* Responsive text size */}
                 Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{questions.length}</strong> perguntas.
               </p>
-              <Button onClick={resetQuizState} variant="outline">
-                <Recycle className="mr-2 h-4 w-4" />
+              <Button onClick={resetQuizState} variant="outline" size="sm"> {/* Use smaller button */}
+                <Recycle className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" /> {/* Responsive icon and margin */}
                 Jogar Novamente
               </Button>
             </div>
           )}
         </CardContent>
 
-        <CardFooter className="flex justify-end border-t pt-4 mt-4 min-h-[60px]">
+        <CardFooter className="flex flex-col sm:flex-row justify-end border-t pt-3 sm:pt-4 mt-3 sm:mt-4 min-h-[auto] sm:min-h-[60px] p-4 sm:p-6 gap-2 sm:gap-0"> {/* Responsive padding, spacing, height */}
           {!quizComplete && !showFeedback && (
-            <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[120px]">
-              {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <CheckCircle className="mr-2 h-4 w-4" />}
+            <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[100px] sm:min-w-[120px] w-full sm:w-auto" size="sm"> {/* Responsive width and min-width */}
+              {isLoading ? <Loader2 className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4 animate-spin" /> : <CheckCircle className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" />} {/* Responsive icon and margin */}
               Verificar
             </Button>
           )}
           {!quizComplete && showFeedback && (
-            <Button onClick={nextQuestion} className="min-w-[120px]" variant="secondary">
+            <Button onClick={nextQuestion} className="min-w-[100px] sm:min-w-[120px] w-full sm:w-auto" variant="secondary" size="sm"> {/* Responsive width and min-width */}
               {currentQuestionIndex < questions.length - 1 ? "Próxima Pergunta" : "Ver Resultado"}
-              <Milestone className="ml-2 h-4 w-4" />
+              <Milestone className="ml-1.5 h-3.5 w-3.5 sm:ml-2 sm:h-4 sm:w-4" /> {/* Responsive icon and margin */}
             </Button>
           )}
            {quizComplete && (
-              <Button onClick={resetQuizState} variant="outline">
-                <Recycle className="mr-2 h-4 w-4"/>
+              <Button onClick={resetQuizState} variant="outline" size="sm" className="w-full sm:w-auto"> {/* Responsive width */}
+                <Recycle className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4"/> {/* Responsive icon and margin */}
                 Jogar Novamente
               </Button>
            )}
