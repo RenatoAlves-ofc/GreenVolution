@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import {
   Accordion,
@@ -10,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { Lightbulb, Microscope, Recycle, Sprout, MapPin, HelpCircle } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 type PlantGroup = {
   id: string;
@@ -125,8 +127,21 @@ export function PlantGroups() {
 
         <Accordion type="single" collapsible className="w-full max-w-4xl mx-auto space-y-4">
           {plantGroupsData.map((group) => (
-            <AccordionItem key={group.id} value={group.id} className="border border-border rounded-lg shadow-sm overflow-hidden bg-card">
-              <AccordionTrigger className="flex items-center justify-between w-full px-6 py-4 text-lg font-semibold hover:bg-muted/50 transition-colors [&[data-state=open]]:bg-muted/50">
+            <AccordionItem
+              key={group.id}
+              value={group.id}
+              className={cn(
+                  "border border-border rounded-lg shadow-sm overflow-hidden bg-card transition-all duration-300 ease-in-out",
+                  "hover:shadow-md hover:border-accent/50" // Hover effect
+              )}
+            >
+              <AccordionTrigger
+                 className={cn(
+                    "flex items-center justify-between w-full px-6 py-4 text-lg font-semibold transition-colors",
+                    "hover:bg-muted/50", // Hover effect on trigger
+                    "[&[data-state=open]]:bg-muted/50"
+                 )}
+              >
                 <div className="flex items-center gap-3">
                    <Sprout className="w-6 h-6 text-primary"/>
                    <span>{group.commonName} ({group.scientificName})</span>
@@ -146,7 +161,7 @@ export function PlantGroups() {
                            <Badge variant="outline">Estruturas: {group.structure.join(', ')}</Badge>
                         </div>
                          {/* Mini Quiz Placeholder */}
-                        <Card className="mt-4 bg-muted/30">
+                        <Card className="mt-4 bg-muted/30 transition-shadow hover:shadow-inner">
                           <CardHeader className="pb-2">
                             <CardTitle className="text-base font-medium flex items-center gap-2">
                                <HelpCircle className="w-5 h-5 text-accent"/> Mini Quiz Rápido
@@ -154,12 +169,12 @@ export function PlantGroups() {
                           </CardHeader>
                           <CardContent>
                             <p className="text-sm text-muted-foreground mb-3">Qual a principal característica reprodutiva das {group.commonName.toLowerCase()}?</p>
-                            <Button size="sm" variant="outline">Ver Resposta</Button>
+                            <Button size="sm" variant="outline" className="transition-colors hover:bg-accent/10 hover:border-accent">Ver Resposta</Button>
                              {/* TODO: Implement quiz logic */}
                           </CardContent>
                         </Card>
                     </div>
-                    <div className="relative aspect-video rounded-md overflow-hidden shadow-md">
+                    <div className="relative aspect-video rounded-md overflow-hidden shadow-md transition-transform duration-300 ease-in-out hover:scale-[1.02]">
                          <Image
                           src={group.image}
                           alt={`Imagem representativa de ${group.commonName}`}
@@ -167,6 +182,7 @@ export function PlantGroups() {
                           style={{ objectFit: 'cover' }}
                           data-ai-hint={group.imageHint}
                           sizes="(max-width: 768px) 100vw, 50vw"
+                          className="transition-opacity duration-500 ease-in-out group-hover:opacity-90"
                         />
                     </div>
                  </div>
@@ -189,7 +205,7 @@ export function PlantGroups() {
 
                 {/* Placeholder for "Saiba Mais" button/link */}
                  <div className="text-right mt-4">
-                    <Button variant="link" className="text-accent">Saiba Mais sobre {group.commonName} <span aria-hidden="true">→</span></Button>
+                    <Button variant="link" className="text-accent transition-colors hover:text-accent/80">Saiba Mais sobre {group.commonName} <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transform-none">→</span></Button>
                     {/* TODO: Link to detailed page or open modal */}
                  </div>
 
@@ -201,3 +217,4 @@ export function PlantGroups() {
     </section>
   );
 }
+

@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
@@ -5,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Send, MessageSquare, Bot, User, Loader2 } from 'lucide-react';
+import { Send, MessageSquare, Bot, User, Loader2, X } from 'lucide-react';
 import { askBot, type AskBotInput, type AskBotOutput } from '@/ai/flows/educational-chatbot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
@@ -29,7 +30,7 @@ export function EducationalChatbot() {
     if (scrollAreaRef.current) {
         const scrollableView = scrollAreaRef.current.querySelector('[data-radix-scroll-area-viewport]');
         if (scrollableView) {
-             scrollableView.scrollTop = scrollableView.scrollHeight;
+             scrollableView.scrollTo({ top: scrollableView.scrollHeight, behavior: 'smooth' });
         }
     }
   }, [messages]);
@@ -37,7 +38,11 @@ export function EducationalChatbot() {
   // Focus input when chat opens
   useEffect(() => {
     if (isChatOpen) {
-      inputRef.current?.focus();
+      // Delay focus slightly to allow transition to complete
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 300);
+      return () => clearTimeout(timer);
     }
   }, [isChatOpen]);
 
@@ -82,24 +87,25 @@ export function EducationalChatbot() {
         <Button
             variant="default"
             size="lg"
-            className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg w-16 h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90"
+            className="fixed bottom-6 right-6 z-50 rounded-full shadow-lg w-16 h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90 transition-transform duration-300 ease-in-out hover:scale-110 active:scale-100"
             onClick={toggleChat}
             aria-label={isChatOpen ? "Fechar Chatbot" : "Abrir Chatbot"}
+            aria-expanded={isChatOpen}
         >
-            {isChatOpen ? <Bot className="w-7 h-7"/> : <MessageSquare className="w-7 h-7"/>}
+            {isChatOpen ? <X className="w-7 h-7"/> : <MessageSquare className="w-7 h-7"/>}
         </Button>
 
       {/* Chat Window (Conditionally rendered based on isChatOpen) */}
        <div className={cn(
            "fixed bottom-24 right-6 z-40 transition-all duration-300 ease-out",
-           isChatOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10 pointer-events-none"
+           isChatOpen ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10 pointer-events-none"
         )}>
-          <Card className="w-[350px] h-[500px] shadow-xl flex flex-col border-accent border-2">
+          <Card className="w-[350px] h-[500px] shadow-xl flex flex-col border-accent border-2 rounded-lg overflow-hidden">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b p-4 bg-muted/50">
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
                  <Bot className="w-5 h-5 text-primary"/> Chatbot Educativo
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-7 w-7">
+              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-7 w-7 rounded-full hover:bg-accent/20" aria-label="Minimizar Chat">
                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-minus h-4 w-4"><path d="M5 12h14"/></svg>
                  <span className="sr-only">Minimizar Chat</span>
               </Button>
@@ -109,7 +115,7 @@ export function EducationalChatbot() {
                 <div className="space-y-4">
                   {/* Initial Bot Message */}
                   {messages.length === 0 && (
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 animate-fade-in">
                       <Avatar className="w-8 h-8 border">
                          <AvatarFallback><Bot size={18}/></AvatarFallback>
                       </Avatar>
@@ -123,7 +129,7 @@ export function EducationalChatbot() {
                     <div
                       key={message.id}
                       className={cn(
-                        'flex items-start gap-3',
+                        'flex items-start gap-3 animate-fade-in', // Added fade-in animation class
                         message.sender === 'user' ? 'justify-end' : ''
                       )}
                     >
@@ -134,7 +140,7 @@ export function EducationalChatbot() {
                       )}
                       <div
                         className={cn(
-                          'rounded-lg p-3 max-w-[80%]',
+                          'rounded-lg p-3 max-w-[80%] shadow-sm',
                           message.sender === 'user'
                             ? 'bg-primary text-primary-foreground'
                             : 'bg-muted'
@@ -150,12 +156,12 @@ export function EducationalChatbot() {
                     </div>
                   ))}
                    {isLoading && (
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-3 animate-fade-in">
                       <Avatar className="w-8 h-8 border">
                          <AvatarFallback><Bot size={18}/></AvatarFallback>
                       </Avatar>
                       <div className="bg-muted rounded-lg p-3 max-w-[80%]">
-                        <Loader2 className="w-5 h-5 animate-spin" />
+                        <Loader2 className="w-5 h-5 animate-spin text-primary" />
                       </div>
                     </div>
                    )}
@@ -171,7 +177,7 @@ export function EducationalChatbot() {
                   disabled={isLoading}
                   aria-label="Digite sua pergunta"
                 />
-                <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()}>
+                <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} className="transition-colors hover:bg-primary/90" aria-label="Enviar mensagem">
                   {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
                   <span className="sr-only">Enviar mensagem</span>
                 </Button>
@@ -186,7 +192,7 @@ export function EducationalChatbot() {
                 Tem Dúvidas?
              </h2>
              <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
-                Utilize nosso Chatbot Educativo clicando no ícone no canto inferior direito para tirar suas dúvidas sobre os grupos vegetais!
+                Utilize nosso Chatbot Educativo clicando no ícone <MessageSquare className="inline-block w-5 h-5 text-accent align-middle mx-1"/> no canto inferior direito para tirar suas dúvidas sobre os grupos vegetais!
              </p>
              <p className="text-muted-foreground">Exemplos: "Qual a diferença entre gimnospermas e angiospermas?", "Onde vivem as briófitas?".</p>
 

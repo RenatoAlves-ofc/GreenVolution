@@ -1,6 +1,8 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Gamepad2, Brain, Workflow } from 'lucide-react'; // Icons for games
+import { cn } from '@/lib/utils';
 
 type GameInfo = {
   title: string;
@@ -43,9 +45,15 @@ export function InteractiveGames() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
           {gamesData.map((game, index) => (
-            <Card key={index} className="flex flex-col items-center text-center p-6 shadow-md hover:shadow-lg transition-shadow duration-300 bg-card">
+            <Card
+              key={index}
+              className={cn(
+                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out",
+                  "hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.03]" // Hover effect
+              )}
+            >
               <CardHeader className="p-0 mb-4">
-                 <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block">
+                 <div className="p-3 rounded-full bg-accent text-accent-foreground mb-3 inline-block transition-transform duration-300 group-hover:scale-110">
                     <game.icon className="w-8 h-8" />
                  </div>
                 <CardTitle className="text-xl font-semibold">{game.title}</CardTitle>
@@ -55,11 +63,11 @@ export function InteractiveGames() {
                   {game.description}
                 </CardDescription>
               </CardContent>
-               <Button disabled variant="secondary" className="mt-4">
+               <Button disabled variant="secondary" className="mt-4 cursor-not-allowed">
                   Em Breve
                </Button>
                {/* Replace Button with actual link or trigger when games are ready
-               <Button asChild variant="default" className="mt-4 bg-primary hover:bg-primary/90">
+               <Button asChild variant="default" className="mt-4 bg-primary hover:bg-primary/90 transition-transform duration-300 hover:scale-105">
                   <Link href={game.link || '#'}>Jogar Agora</Link>
                </Button>
                */}

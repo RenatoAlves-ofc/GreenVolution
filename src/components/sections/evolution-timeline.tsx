@@ -1,9 +1,11 @@
+
 'use client';
 
 import React from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Milestone, Waves, LandPlot, Trees, Sprout, Flower } from 'lucide-react'; // Replaced Seedling with Sprout
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 const timelineEvents = [
   {
@@ -76,7 +78,7 @@ export function EvolutionTimeline() {
     }, []);
 
   return (
-    <section id="evolution" className="py-16 md:py-24 bg-gradient-to-b from-background via-secondary/10 to-background">
+    <section id="evolution" className="py-16 md:py-24 bg-gradient-to-b from-background via-secondary/10 to-background overflow-hidden"> {/* Prevent horizontal overflow */}
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
@@ -89,24 +91,34 @@ export function EvolutionTimeline() {
 
         <div className="relative max-w-4xl mx-auto">
            {/* Central Timeline Line */}
-           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border -translate-x-1/2 hidden md:block"></div>
+           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border -translate-x-1/2 hidden md:block rounded-full"></div>
 
           {timelineEvents.map((event, index) => (
             <div
               key={index}
-              className={`timeline-item mb-8 md:mb-12 flex md:items-center w-full ${ index % 2 === 0 ? 'md:flex-row-reverse' : '' } transition-all duration-700 ease-out ${ visibleItems.includes(index) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              className={cn(
+                `timeline-item mb-8 md:mb-12 flex md:items-center w-full transition-all duration-700 ease-out`,
+                index % 2 === 0 ? 'md:flex-row-reverse' : '',
+                visibleItems.includes(index) ? 'opacity-100 translate-x-0' : 'opacity-0 ' + (index % 2 === 0 ? 'translate-x-10' : '-translate-x-10') // Slide in from sides
+              )}
               data-index={index}
+              style={{ transitionDelay: `${index * 100}ms` }} // Stagger animation
             >
               {/* Connector Dot */}
-               <div className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-0">
-                 <div className="w-5 h-5 rounded-full bg-primary border-4 border-background flex items-center justify-center">
+               <div className="hidden md:block absolute left-1/2 -translate-x-1/2 -translate-y-0 z-10">
+                 <div className="w-5 h-5 rounded-full bg-primary border-4 border-background flex items-center justify-center shadow-md">
                     <Milestone className="w-3 h-3 text-primary-foreground"/>
                  </div>
               </div>
 
 
               {/* Content Card */}
-              <Card className={`w-full md:w-[calc(50%-2rem)] shadow-md border border-border/50 ${ index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto' }`}>
+              <Card className={cn(
+                    `w-full md:w-[calc(50%-2rem)] shadow-md border border-border/50 transition-all duration-300 ease-in-out`,
+                    `hover:shadow-lg hover:border-accent/70 hover:-translate-y-1`, // Hover effect
+                    index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'
+                 )}
+              >
                 <CardHeader className="flex flex-row items-center gap-4 space-y-0 pb-2">
                    <div className={`p-2 rounded-full bg-muted ${event.color}`}>
                       <event.icon className="w-6 h-6 text-primary-foreground dark:text-primary" />

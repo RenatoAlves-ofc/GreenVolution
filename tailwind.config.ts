@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -105,14 +106,21 @@ export default {
           '5%': { opacity: '1'},
           '100%': { transform: 'scaleY(1)', opacity: '1' },
         },
+        // Fade-in animation keyframes
+        'fade-in': {
+          from: { opacity: '0', transform: 'translateY(5px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'bounce': 'bounce 1s infinite', // Add bounce animation utility
         'grow-root': 'grow-root 5s ease-in-out forwards', // Ensure consistency
+        'fade-in': 'fade-in 0.5s ease-out forwards', // Add fade-in utility
       }
     }
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+

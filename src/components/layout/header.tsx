@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -64,7 +65,7 @@ export function Header() {
         </p>
         <Button
           size="lg"
-          className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-8 py-3 text-lg font-semibold transition-transform duration-300 hover:scale-105 shadow-lg"
+          className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-8 py-3 text-lg font-semibold transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg"
           onClick={handleExploreClick}
           disabled={isAnimating}
         >
@@ -75,8 +76,8 @@ export function Header() {
 
        {/* Optional: decorative elements */}
        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-       <LeafIcon className="absolute bottom-10 left-10 text-primary/10 dark:text-primary/5 w-24 h-24 rotate-[-20deg] opacity-50" />
-       <LeafIcon className="absolute top-20 right-10 text-accent/10 dark:text-accent/5 w-16 h-16 rotate-[30deg] opacity-50" />
+       <LeafIcon className="absolute bottom-10 left-10 text-primary/10 dark:text-primary/5 w-24 h-24 rotate-[-20deg] opacity-50 transition-opacity duration-500 ease-in-out" />
+       <LeafIcon className="absolute top-20 right-10 text-accent/10 dark:text-accent/5 w-16 h-16 rotate-[30deg] opacity-50 transition-opacity duration-500 ease-in-out" />
 
     </header>
   );
@@ -103,3 +104,4 @@ function LeafIcon(props: React.SVGProps<SVGSVGElement>) {
     </svg>
   )
 }
+

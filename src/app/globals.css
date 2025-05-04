@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -181,4 +182,20 @@ body {
   animation: grow-root 5s ease-in-out forwards; /* Adjust duration as needed */
   z-index: 50; /* Ensure it's above other content if needed */
   mix-blend-mode: overlay; /* Optional blend mode */
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
 }

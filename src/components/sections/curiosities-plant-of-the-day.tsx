@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -5,6 +6,8 @@ import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Lightbulb, Award, Droplet, Bone, CalendarHeart } from 'lucide-react'; // Added CalendarHeart for Plant of the Day
+import { cn } from '@/lib/utils';
+
 
 // Define types for data
 type Curiosity = {
@@ -119,9 +122,9 @@ export function CuriositiesPlantOfTheDay() {
              <CalendarHeart className="w-7 h-7 text-accent"/> Planta do Dia
           </h3>
           {currentPlant ? (
-            <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10">
+            <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
               <div className="grid md:grid-cols-2 items-center">
-                <div className="relative aspect-video md:aspect-auto md:h-full">
+                <div className="relative aspect-video md:aspect-auto md:h-full overflow-hidden">
                   <Image
                     src={currentPlant.image}
                     alt={`Imagem da Planta do Dia: ${currentPlant.name}`}
@@ -130,6 +133,7 @@ export function CuriositiesPlantOfTheDay() {
                     data-ai-hint={currentPlant.imageHint}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     priority // Prioritize loading the main image
+                    className="transition-transform duration-500 ease-in-out hover:scale-105"
                   />
                 </div>
                 <div className="p-6">
@@ -166,8 +170,8 @@ export function CuriositiesPlantOfTheDay() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {curiositiesData.map((curiosity, index) => (
-              <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300 flex flex-col">
-                <div className="relative aspect-video">
+              <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1">
+                <div className="relative aspect-video overflow-hidden">
                   <Image
                     src={curiosity.image}
                     alt={`Imagem sobre ${curiosity.title}`}
@@ -175,11 +179,12 @@ export function CuriositiesPlantOfTheDay() {
                     style={{ objectFit: 'cover' }}
                     data-ai-hint={curiosity.imageHint}
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                    className="transition-transform duration-500 ease-in-out group-hover:scale-105"
                   />
                 </div>
                 <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
-                   <curiosity.icon className="w-5 h-5 text-primary" />
-                  <CardTitle className="text-lg font-semibold">{curiosity.title}</CardTitle>
+                   <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
+                  <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
                   <p className="text-sm text-foreground/90">{curiosity.fact}</p>
@@ -194,3 +199,4 @@ export function CuriositiesPlantOfTheDay() {
     </section>
   );
 }
+
