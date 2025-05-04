@@ -22,7 +22,7 @@ type PlantOfTheDay = {
 };
 
 // Sample Data (Replace with actual data fetching or CMS integration later)
-const curiositiesData: Curiosity[] = [
+const allCuriositiesData: Curiosity[] = [
   {
     title: 'Plantas Carnívoras',
     fact: 'Evoluíram em solos pobres em nutrientes, <strong class="font-semibold">capturando insetos</strong> para obter <i class="text-foreground/90">nitrogênio</i>.',
@@ -63,6 +63,26 @@ const curiositiesData: Curiosity[] = [
     fact: 'No deserto, plantas armazenam água, <strong class="font-semibold">maximizando recursos</strong>. Use o que você tem ao máximo.',
     icon: Lightbulb,
   },
+    {
+    title: 'Fósseis Vivos',
+    fact: 'O *Ginkgo biloba* é uma árvore cujos fósseis datam de 270 milhões de anos, um <strong class="font-semibold">testemunho da resistência</strong> e adaptação.',
+    icon: Award,
+  },
+  {
+    title: 'Mimetismo Vegetal',
+    fact: 'Algumas orquídeas imitam a aparência e o odor de insetos fêmeas para <strong class="font-semibold">atrair machos</strong> e garantir a polinização.',
+    icon: Lightbulb,
+  },
+  {
+    title: 'Movimento Lento',
+    fact: 'A "planta sensível" (*Mimosa pudica*) fecha suas folhas rapidamente ao toque, um <strong class="font-semibold">mecanismo de defesa</strong> contra herbívoros.',
+    icon: Lightbulb,
+  },
+   {
+    title: 'Gigantes da Água',
+    fact: 'Algas marinhas como o *Kelp* podem crescer até <strong class="font-semibold">60 cm por dia</strong>, formando vastas florestas submarinas.',
+    icon: Award,
+   },
 ];
 
 const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
@@ -111,37 +131,68 @@ const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
     scientificName: 'Cactaceae',
     message: 'Conserve sua energia, como o Cacto no deserto. Use seus recursos com sabedoria!',
    },
+    {
+    name: 'Musgo (Bryophyta)',
+    scientificName: 'Bryophyta',
+    message: 'Pequeno mas resiliente, o musgo prospera onde outros não conseguem. Encontre força na humildade e adaptabilidade.',
+   },
+    {
+    name: 'Ginkgo Biloba',
+    scientificName: 'Ginkgo biloba',
+    message: 'Como o Ginkgo, um fóssil vivo, conecte-se com sua história e resista às mudanças. Sua herança é sua força.',
+    },
+    {
+    name: 'Bambu (Bambusoideae)',
+    scientificName: 'Bambusoideae',
+    message: 'Seja flexível como o bambu, que se curva com o vento mas não quebra. A flexibilidade é essencial para o crescimento.',
+   },
 ];
+
+const NUMBER_OF_VISIBLE_CURIOSITIES = 4;
 
 export function CuriositiesPlantOfTheDay() {
     // State for the current Plant of the Day
     const [currentPlantIndex, setCurrentPlantIndex] = useState(0);
     const [currentPlant, setCurrentPlant] = useState<PlantOfTheDay | null>(null);
-    const [curiosities, setCuriosities] = useState(curiositiesData);
+    // State for the VISIBLE curiosities
+    const [visibleCuriosities, setVisibleCuriosities] = useState<Curiosity[]>([]);
+    // State to keep track of the full shuffled list to avoid immediate repetition
+    const [shuffledCuriosities, setShuffledCuriosities] = useState([...allCuriositiesData]);
 
-    // Function to refresh curiosities
-    const refreshCuriosities = () => {
-      setCuriosities(prev => [...prev].sort(() => 0.5 - Math.random())); // Simple shuffle
+    // Function to shuffle an array (Fisher-Yates algorithm)
+    const shuffleArray = (array: any[]) => {
+        let currentIndex = array.length, randomIndex;
+        while (currentIndex !== 0) {
+            randomIndex = Math.floor(Math.random() * currentIndex);
+            currentIndex--;
+            [array[currentIndex], array[randomIndex]] = [
+                array[randomIndex], array[currentIndex]];
+        }
+        return array;
     };
 
-    // Effect to handle client-side randomization/selection
+    // Function to refresh VISIBLE curiosities
+    const refreshCuriosities = () => {
+      // Shuffle the full list
+      const newlyShuffled = shuffleArray([...allCuriositiesData]);
+      setShuffledCuriosities(newlyShuffled);
+      // Take the first N items for display
+      setVisibleCuriosities(newlyShuffled.slice(0, NUMBER_OF_VISIBLE_CURIOSITIES));
+    };
+
+    // Effect to handle client-side randomization/selection on initial load
     useEffect(() => {
-        // Select a random plant on initial client load to avoid hydration mismatch
-        const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
-        setCurrentPlantIndex(randomIndex);
-        setCurrentPlant(plantOfTheDayData[randomIndex]);
+        // Select a random plant on initial client load
+        const randomPlantIndex = Math.floor(Math.random() * plantOfTheDayData.length);
+        setCurrentPlantIndex(randomPlantIndex);
+        setCurrentPlant(plantOfTheDayData[randomPlantIndex]);
 
-        // Optional: Implement rotation logic here (e.g., using setInterval)
-        // const intervalId = setInterval(() => {
-        //     setCurrentPlantIndex(prevIndex => (prevIndex + 1) % plantOfTheDayData.length);
-        // }, 24 * 60 * 60 * 1000); // Change daily
-        // return () => clearInterval(intervalId);
+        // Initial shuffle and selection of visible curiosities
+        refreshCuriosities();
 
-        // Initial shuffle
-        setCuriosities(prev => [...prev].sort(() => 0.5 - Math.random()));
     }, []); // Empty dependency array ensures this runs once on mount (client-side)
 
-    // Update currentPlant when index changes (needed if using interval rotation)
+    // Update currentPlant when index changes (useful if implementing rotation later)
     useEffect(() => {
         setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
     }, [currentPlantIndex]);
@@ -192,29 +243,45 @@ export function CuriositiesPlantOfTheDay() {
           )}
         </div>
 
-        {/* Curiosities Grid/Carousel */}
+        {/* Curiosities Grid */}
         <div>
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
             <Lightbulb className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Fatos Curiosos</strong>
-             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors">
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors ml-2">
                 <RefreshCw className="w-4 h-4" />
                 <span className="sr-only">Recarregar Curiosidades</span>
              </Button>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {curiosities.map((curiosity, index) => (
-              <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1">
-                <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
-                   <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
-                  <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex-grow">
-                  <p className="text-sm text-foreground/90" dangerouslySetInnerHTML={{ __html: curiosity.fact }}/>
-                </CardContent>
-              </Card>
-            ))}
+            {/* Render only the visibleCuriosities */}
+            {visibleCuriosities.length > 0 ? (
+                visibleCuriosities.map((curiosity, index) => (
+                <Card key={`${curiosity.title}-${index}`} className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+                    <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
+                    <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
+                    <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="flex-grow">
+                    <p className="text-sm text-foreground/90" dangerouslySetInnerHTML={{ __html: curiosity.fact }}/>
+                    </CardContent>
+                </Card>
+                ))
+            ) : (
+                // Loading skeletons
+                Array.from({ length: NUMBER_OF_VISIBLE_CURIOSITIES }).map((_, index) => (
+                    <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse">
+                        <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
+                            <div className="w-5 h-5 bg-muted rounded-full"></div>
+                            <div className="h-5 bg-muted rounded w-3/4"></div>
+                        </CardHeader>
+                        <CardContent className="flex-grow space-y-2">
+                            <div className="h-4 bg-muted rounded w-full"></div>
+                            <div className="h-4 bg-muted rounded w-5/6"></div>
+                        </CardContent>
+                    </Card>
+                ))
+            )}
           </div>
-            {/* Optional: Add Carousel controls if using a carousel library */}
         </div>
 
       </div>

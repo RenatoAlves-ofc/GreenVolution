@@ -100,11 +100,11 @@ export default {
             animationTimingFunction: 'cubic-bezier(0,0,0.2,1)',
           },
         },
-         // Root animation keyframes - already in globals.css, keep consistent
+         // Root animation keyframes - refined
          'grow-root': {
-          '0%': { transform: 'scaleY(0)', opacity: '0' },
-          '5%': { opacity: '1'},
-          '100%': { transform: 'scaleY(1)', opacity: '1' },
+            '0%': { transform: 'scaleY(0)', opacity: '0' },
+            '5%': { opacity: '1' },
+            '100%': { transform: 'scaleY(1)', opacity: '1' },
         },
         // Fade-in animation keyframes
         'fade-in': {
@@ -116,11 +116,10 @@ export default {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'bounce': 'bounce 1s infinite', // Add bounce animation utility
-        'grow-root': 'grow-root 5s ease-in-out forwards', // Ensure consistency
+        'grow-root': 'grow-root 6s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards', // Updated duration and easing
         'fade-in': 'fade-in 0.5s ease-out forwards', // Add fade-in utility
       }
     }
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
-

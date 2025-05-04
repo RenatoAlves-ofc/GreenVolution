@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useTransition } from 'react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
-import { ArrowDown } from 'lucide-react';
+import { ArrowDown, Trees } from 'lucide-react'; // Using Trees as a more generic plant icon if Leaf is not suitable everywhere
 
 export function Header() {
   const [isAnimating, setIsAnimating] = useState(false);
@@ -14,17 +14,18 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of scrolls with pauses
+      // Sequence of scrolls with pauses - These determine where the "root" appears to stop
       const sequence = [
-        { id: '#plant-groups', delay: 700 }, // Scroll to Plant Groups after .7s
-        { id: '#evolution', delay: 900 },    // Scroll to Evolution after .9s
-        { id: '#curiosities', delay: 900 }, // Scroll to Curiosities after .9s
-        { id: '#games', delay: 700 },       // Scroll to Games after .7s
-        { id: '#chatbot', delay: 700 },     // Scroll to Chatbot after .7s
-        { id: '#introduction', delay: 900 } // Scroll back to top after .9s
+        { id: '#plant-groups', delay: 1000 }, // Scroll to Plant Groups after 1s
+        { id: '#evolution', delay: 1200 },    // Scroll to Evolution after 1.2s
+        { id: '#curiosities', delay: 1200 }, // Scroll to Curiosities after 1.2s
+        { id: '#games', delay: 1000 },       // Scroll to Games after 1s
+        { id: '#chatbot', delay: 1000 },     // Scroll to Chatbot after 1s
+        { id: '#introduction', delay: 1200 } // Scroll back to top after 1.2s
       ];
 
       let cumulativeDelay = 0;
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0);
 
       sequence.forEach(item => {
         cumulativeDelay += item.delay;
@@ -33,19 +34,26 @@ export function Header() {
           if (element) {
             element.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
-          // Reset animation state after the last scroll
+          // Reset animation state after the last scroll animation is likely finished
           if (item.id === '#introduction') {
-             setTimeout(() => setIsAnimating(false), 300); // Small delay before removing animation class
+             // Wait a bit after the final scroll command before hiding the animation
+             setTimeout(() => setIsAnimating(false), 500);
           }
         }, cumulativeDelay);
       });
 
-      // Optionally, remove the animation class after the animation duration + last scroll delay
-       const totalAnimationTime = sequence.reduce((sum, item) => sum + item.delay, 0) + 5000; // 5s for CSS animation + delays
-       setTimeout(() => {
-         // It might be better to let the last scroll finish and then reset
-         // setIsAnimating(false); // Already handled in the loop
-       }, totalAnimationTime);
+      // Fallback to ensure animation stops eventually, even if scrolling fails
+      const cssAnimationDuration = 6000; // Match the 6s duration in globals.css
+      setTimeout(() => {
+         // Check if still animating, then force stop
+         setIsAnimating(current => {
+            if (current) {
+              console.log("Forcing animation stop via timeout.");
+              return false;
+            }
+            return current;
+          });
+       }, totalScrollDuration + cssAnimationDuration + 1000); // Total scroll sequence + CSS animation + buffer
     });
   };
 
@@ -70,7 +78,7 @@ export function Header() {
           size="lg"
           className="bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-8 py-3 text-lg font-semibold transition-transform duration-300 ease-in-out hover:scale-105 shadow-lg"
           onClick={handleExploreClick}
-          disabled={isAnimating}
+          disabled={isAnimating || pending} // Disable button also during transition setup
         >
           {isAnimating ? 'Explorando...' : 'Vamos explorar'}
           {!isAnimating && <ArrowDown className="ml-2 h-5 w-5 animate-bounce" />}
@@ -79,31 +87,10 @@ export function Header() {
 
        {/* Optional: decorative elements */}
        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-       <LeafIcon className="absolute bottom-10 left-10 text-primary/10 dark:text-primary/5 w-24 h-24 rotate-[-20deg] opacity-50 transition-opacity duration-500 ease-in-out" />
-       <LeafIcon className="absolute top-20 right-10 text-accent/10 dark:text-accent/5 w-16 h-16 rotate-[30deg] opacity-50 transition-opacity duration-500 ease-in-out" />
+       {/* Using Trees icon as an alternative */}
+       <Trees className="absolute bottom-10 left-10 text-primary/10 dark:text-primary/5 w-24 h-24 rotate-[-20deg] opacity-50 transition-opacity duration-500 ease-in-out" />
+       <Trees className="absolute top-20 right-10 text-accent/10 dark:text-accent/5 w-16 h-16 rotate-[30deg] opacity-50 transition-opacity duration-500 ease-in-out" />
 
     </header>
   );
-}
-
-
-// Simple Leaf Icon SVG Component
-function LeafIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg
-      {...props}
-      xmlns="http://www.w3.org/2000/svg"
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-      <path d="M2 21c0-3 1.85-5.36 5.08-6 C9.5 14.52 12 13 13 12" />
-    </svg>
-  )
 }
