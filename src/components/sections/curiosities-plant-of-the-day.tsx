@@ -1,11 +1,10 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Lightbulb, Award, Droplet, Bone, CalendarHeart } from 'lucide-react'; // Added CalendarHeart for Plant of the Day
+import { Lightbulb, Award, Droplet, Bone, CalendarHeart, RefreshCw } from 'lucide-react'; // Added RefreshCw icon
 import { cn } from '@/lib/utils';
 
 
@@ -14,8 +13,6 @@ type Curiosity = {
   title: string;
   fact: string;
   icon: React.ElementType;
-  image: string;
-  imageHint: string;
 };
 
 type PlantOfTheDay = {
@@ -31,29 +28,21 @@ const curiositiesData: Curiosity[] = [
     title: 'Plantas Carnívoras',
     fact: 'Evoluíram em solos pobres em nutrientes, <strong class="font-semibold">capturando insetos</strong> para obter <i class="text-foreground/90">nitrogênio</i>.',
     icon: Bone, // Representing capture/consumption
-    image: 'https://picsum.photos/seed/carnivorous/400/300',
-    imageHint: 'carnivorous plant insect',
   },
   {
     title: 'Plantas Medicinais',
     fact: 'Muitos medicamentos modernos derivam de compostos encontrados em plantas, como a <strong class="font-semibold">aspirina</strong> (<i class="text-foreground/90">salgueiro</i>).',
     icon: Droplet, // Representing extracts/medicine
-    image: 'https://picsum.photos/seed/medicinal/400/300',
-    imageHint: 'herbs mortar pestle',
   },
   {
     title: 'Plantas Recordistas',
     fact: 'A <strong class="font-semibold">Sequoia-gigante</strong> é a <u class="decoration-accent decoration-1 underline-offset-2">maior árvore em volume</u>, enquanto a <strong class="font-semibold">Vitória-régia</strong> possui a <u class="decoration-accent decoration-1 underline-offset-2">maior folha flutuante</u>.',
     icon: Award,
-    image: 'https://picsum.photos/seed/record/400/300',
-    imageHint: 'giant sequoia tree',
   },
    {
     title: 'Plantas do Deserto',
     fact: '<strong class="font-semibold">Cactos</strong> armazenam água em seus caules e possuem <i class="text-foreground/90">espinhos</i> (folhas modificadas) para <u class="decoration-accent decoration-1 underline-offset-2">reduzir a perda de água</u> e proteger contra herbívoros.',
     icon: Droplet, // Can reuse or find a more specific one
-    image: 'https://picsum.photos/seed/desert/400/300',
-    imageHint: 'cactus desert sunset',
   },
 ];
 
@@ -82,6 +71,12 @@ export function CuriositiesPlantOfTheDay() {
     // State for the current Plant of the Day
     const [currentPlantIndex, setCurrentPlantIndex] = useState(0);
     const [currentPlant, setCurrentPlant] = useState<PlantOfTheDay | null>(null);
+    const [curiosities, setCuriosities] = useState(curiositiesData);
+
+    // Function to refresh curiosities
+    const refreshCuriosities = () => {
+      setCuriosities(prev => [...prev].sort(() => 0.5 - Math.random())); // Simple shuffle
+    };
 
     // Effect to handle client-side randomization/selection
     useEffect(() => {
@@ -96,6 +91,8 @@ export function CuriositiesPlantOfTheDay() {
         // }, 24 * 60 * 60 * 1000); // Change daily
         // return () => clearInterval(intervalId);
 
+        // Initial shuffle
+        setCuriosities(prev => [...prev].sort(() => 0.5 - Math.random()));
     }, []); // Empty dependency array ensures this runs once on mount (client-side)
 
     // Update currentPlant when index changes (needed if using interval rotation)
@@ -165,21 +162,14 @@ export function CuriositiesPlantOfTheDay() {
         <div>
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
             <Lightbulb className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Fatos Curiosos</strong>
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors">
+                <RefreshCw className="w-4 h-4" />
+                <span className="sr-only">Recarregar Curiosidades</span>
+             </Button>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {curiositiesData.map((curiosity, index) => (
+            {curiosities.map((curiosity, index) => (
               <Card key={index} className="overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1">
-                <div className="relative aspect-video overflow-hidden">
-                  <Image
-                    src={curiosity.image}
-                    alt={`Imagem sobre ${curiosity.title}`}
-                    fill
-                    style={{ objectFit: 'cover' }}
-                    data-ai-hint={curiosity.imageHint}
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="transition-transform duration-500 ease-in-out group-hover:scale-105"
-                  />
-                </div>
                 <CardHeader className="pb-2 pt-4 flex flex-row items-center gap-2">
                    <curiosity.icon className="w-5 h-5 text-primary transition-colors duration-300 group-hover:text-accent" />
                   <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
@@ -197,4 +187,3 @@ export function CuriositiesPlantOfTheDay() {
     </section>
   );
 }
-
