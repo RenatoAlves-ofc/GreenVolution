@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -10,6 +11,15 @@ import type { PlantGroupData } from '@/types/plant-group-types'; // Import types
 
 interface PlantGroupDetailsProps {
   group: PlantGroupData;
+}
+
+function formatText(text: string): string {
+  // Apply basic formatting (bold, italic, underline)
+  // Simple replacements for demonstration; consider a more robust Markdown parser if needed
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>') // Bold
+    .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>') // Italic
+    .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>'); // Underline
 }
 
 export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
@@ -72,11 +82,11 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
           <Card className="border-primary/30">
              <CardHeader>
                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Info size={18}/> Introdução Detalhada</CardTitle>
-                <CardDescription>{group.scientificName}</CardDescription>
+                <CardDescription><i className="text-muted-foreground">{group.scientificName}</i></CardDescription>
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none">
                 {group.details.introduction.split('\n').map((paragraph, index) => (
-                  <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                  <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} />
                 ))}
              </CardContent>
           </Card>
@@ -90,7 +100,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
             </CardHeader>
             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
                  {group.details.anatomy.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                    <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} />
                  ))}
                  {/* Placeholder for future table */}
                  {/* <p className="text-xs italic text-muted-foreground">(Tabela comparativa a ser adicionada)</p> */}
@@ -107,7 +117,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
                 {group.details.reproduction.split('\n').map((paragraph, index) => (
                     // Handle list items specifically if needed, otherwise render as paragraphs
-                     <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                     <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} />
                  ))}
                 {/* Placeholder for future animation button */}
                 {/* <Button variant="outline" size="sm" disabled>Ver Animação (Em breve)</Button> */}
@@ -123,14 +133,14 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-4">
                  <div>
-                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h4>
-                    <p>{group.details.ecology.distribution}</p>
+                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><MapPin size={16} className="text-muted-foreground"/> <strong className="font-semibold">Distribuição:</strong></h4>
+                    <p dangerouslySetInnerHTML={{ __html: formatText(group.details.ecology.distribution) }} />
                  </div>
                 <div>
-                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h4>
+                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><Leaf size={16} className="text-muted-foreground"/> <strong className="font-semibold">Funções Ecológicas:</strong></h4>
                     <ul className="list-disc list-inside space-y-1 pl-4">
                         {group.details.ecology.ecologicalFunctions.map((func, index) => (
-                            <li key={index}>{func}</li>
+                            <li key={index} dangerouslySetInnerHTML={{ __html: formatText(func) }} />
                         ))}
                     </ul>
                 </div>
@@ -146,7 +156,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              </CardHeader>
              <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
                   {group.details.importance.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                    <p key={index} className="mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} />
                   ))}
              </CardContent>
           </Card>
@@ -161,7 +171,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
              <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none">
                  <ul className="list-disc list-inside space-y-2 pl-4">
                     {group.details.curiosities.map((fact, index) => (
-                        <li key={index}>{fact}</li>
+                        <li key={index} dangerouslySetInnerHTML={{ __html: formatText(fact) }} />
                     ))}
                  </ul>
              </CardContent>
@@ -173,7 +183,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
           <Card className="border-accent/50">
              <CardHeader>
                 <CardTitle className="text-lg font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
-                <CardDescription>Teste seus conhecimentos sobre {group.commonName}!</CardDescription>
+                <CardDescription>Teste seus conhecimentos sobre <strong className="font-semibold">{group.commonName}</strong>!</CardDescription>
              </CardHeader>
             <CardContent>
               {!quizComplete ? (
@@ -208,8 +218,8 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                       isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
                                 : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                     )}>
-                      {isCorrect ? "Correto!" : `Incorreto. A resposta correta é: ${currentQuestion.correctAnswer}`}
-                       {currentQuestion.explanation && <span className="block mt-1 text-xs opacity-90">{currentQuestion.explanation}</span>}
+                      {isCorrect ? <strong className="font-semibold">Correto!</strong> : <> <strong className="font-semibold">Incorreto.</strong> A resposta correta é: <i className="text-current/90">{currentQuestion.correctAnswer}</i></>}
+                       {currentQuestion.explanation && <span className="block mt-1 text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }}/>}
                     </p>
                   )}
                 </div>
@@ -217,7 +227,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                 <div className="text-center space-y-4 py-6">
                   <CheckCircle className="w-12 h-12 text-green-500 mx-auto"/>
                   <p className="text-xl font-semibold">Quiz Completo!</p>
-                  <p className="text-muted-foreground">Você acertou {score} de {group.details.quiz.length} perguntas.</p>
+                  <p className="text-muted-foreground">Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{group.details.quiz.length}</strong> perguntas.</p>
                   <Button onClick={resetQuiz} variant="outline">
                       <Recycle className="mr-2 h-4 w-4"/>
                       Tentar Novamente

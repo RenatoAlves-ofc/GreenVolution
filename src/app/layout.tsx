@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import { Inter, Poppins, Playfair_Display, JetBrains_Mono, IBM_Plex_Mono } from 'next/font/google';
 import './globals.css';
@@ -34,9 +35,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'GreenVolution.bio - Explore the World of Plants',
-  description: 'An educational website dedicated to the study of major plant groups: bryophytes, pteridophytes, gymnosperms, and angiosperms.',
-  keywords: 'plants, botany, bryophytes, pteridophytes, gymnosperms, angiosperms, plant evolution, education, biology, greenvolution',
+  title: 'GreenVolution.bio - Explore o Mundo das Plantas',
+  description: 'Um site educacional dedicado ao estudo dos principais grupos vegetais: briófitas, pteridófitas, gimnospermas e angiospermas.',
+  keywords: 'plantas, botânica, briófitas, pteridófitas, gimnospermas, angiospermas, evolução das plantas, educação, biologia, greenvolution',
 };
 
 export default function RootLayout({
@@ -58,8 +59,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light" // Set default to light or dark
+          // enableSystem={false} // Remove enableSystem
           disableTransitionOnChange
         >
           {/* Base layout structure can go here if needed, e.g., header, footer */}

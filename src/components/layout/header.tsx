@@ -57,11 +57,11 @@ export function Header() {
 
       <div className="z-10 space-y-6 max-w-3xl">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl font-display leading-tight text-primary dark:text-primary-foreground">
-          Descubra como as plantas moldam o planeta –{' '}
-          <span className="text-accent">e o seu conhecimento!</span>
+          Descubra como as <span className="underline decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</span> –{' '}
+          <span className="text-accent italic">e o seu conhecimento!</span>
         </h1>
         <p className="text-lg text-foreground/80 dark:text-foreground/70 max-w-xl mx-auto">
-          Explore a fascinante jornada evolutiva dos grupos vegetais e desvende os segredos do reino Plantae.
+          Explore a <strong className="font-semibold text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90">reino Plantae</i>.
         </p>
         <Button
           size="lg"

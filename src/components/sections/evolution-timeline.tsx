@@ -11,7 +11,7 @@ const timelineEvents = [
   {
     title: 'Origem Aquática',
     group: 'Algas Verdes',
-    description: 'Ancestrais das plantas terrestres, vivendo em ambientes aquáticos. Desenvolveram clorofila a e b.',
+    description: 'Ancestrais das plantas terrestres, vivendo em ambientes aquáticos. Desenvolveram <strong class="font-semibold">clorofila a e b</strong>.',
     era: '~1 bilhão de anos atrás',
     icon: Waves,
     color: 'text-blue-500 dark:text-blue-400', // Azul Natural reference
@@ -19,32 +19,32 @@ const timelineEvents = [
   {
     title: 'Colonização Terrestre',
     group: 'Briófitas',
-    description: 'Primeiras plantas a habitar o ambiente terrestre firme. Pequenas, avasculares e dependentes de água para reprodução.',
-    era: '~470 milhões de anos atrás (Ordoviciano)',
+    description: 'Primeiras plantas a habitar o ambiente <strong class="font-semibold">terrestre firme</strong>. Pequenas, <i class="text-foreground/90">avasculares</i> e dependentes de água para reprodução.',
+    era: '~470 milhões de anos atrás (<i class="text-muted-foreground">Ordoviciano</i>)',
     icon: LandPlot,
     color: 'text-green-600 dark:text-green-500', // Verde Folha reference
   },
   {
     title: 'Surgimento Vascular',
     group: 'Pteridófitas',
-    description: 'Desenvolvimento de tecidos condutores (xilema e floema), permitindo maior porte e eficiência no transporte de água.',
-    era: '~425 milhões de anos atrás (Siluriano)',
+    description: 'Desenvolvimento de <strong class="font-semibold">tecidos condutores</strong> (xilema e floema), permitindo maior porte e eficiência no transporte de água.',
+    era: '~425 milhões de anos atrás (<i class="text-muted-foreground">Siluriano</i>)',
     icon: Trees, // Using Trees, can be adjusted
     color: 'text-emerald-600 dark:text-emerald-500', // Verde Claro reference
   },
   {
     title: 'Evolução da Semente',
     group: 'Gimnospermas',
-    description: 'Surgimento da semente ("nua"), uma estrutura protetora e nutritiva para o embrião, liberando a dependência da água para fecundação.',
-    era: '~360 milhões de anos atrás (Devoniano)',
+    description: 'Surgimento da <strong class="font-semibold">semente</strong> (<i class="text-foreground/90">"nua"</i>), uma estrutura protetora e nutritiva para o embrião, liberando a dependência da água para fecundação.',
+    era: '~360 milhões de anos atrás (<i class="text-muted-foreground">Devoniano</i>)',
     icon: Sprout, // Replaced Seedling with Sprout
     color: 'text-amber-700 dark:text-amber-600', // Marrom Tronco reference
   },
   {
     title: 'Flores e Frutos',
     group: 'Angiospermas',
-    description: 'Desenvolvimento de flores (atração de polinizadores) e frutos (proteção e dispersão da semente), levando a uma enorme diversificação.',
-    era: '~140 milhões de anos atrás (Cretáceo)',
+    description: 'Desenvolvimento de <strong class="font-semibold">flores</strong> (atração de polinizadores) e <strong class="font-semibold">frutos</strong> (proteção e dispersão da semente), levando a uma <i class="text-foreground/90">enorme diversificação</i>.',
+    era: '~140 milhões de anos atrás (<i class="text-muted-foreground">Cretáceo</i>)',
     icon: Flower,
     color: 'text-pink-500 dark:text-pink-400', // Accent (Terracotta) or other suitable color
   },
@@ -82,10 +82,10 @@ export function EvolutionTimeline() {
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
-            A Jornada Evolutiva das Plantas
+            A <span className="underline decoration-accent decoration-2 underline-offset-4">Jornada Evolutiva</span> das Plantas
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Uma linha do tempo visual mostrando os marcos cruciais na história das plantas.
+            Uma linha do tempo visual mostrando os <strong className="font-semibold text-foreground">marcos cruciais</strong> na história das plantas.
           </p>
         </div>
 
@@ -125,12 +125,12 @@ export function EvolutionTimeline() {
                    </div>
                   <div className="flex-1">
                     <CardTitle className={`text-xl font-semibold ${event.color}`}>{event.title}</CardTitle>
-                    <CardDescription className="text-sm text-muted-foreground">{event.era}</CardDescription>
+                    <CardDescription className="text-sm text-muted-foreground" dangerouslySetInnerHTML={{ __html: event.era }}/>
                   </div>
                 </CardHeader>
                 <CardContent className="pt-2">
                   <p className="font-medium mb-1 text-primary">{event.group}</p>
-                  <p className="text-sm text-foreground/90">{event.description}</p>
+                  <p className="text-sm text-foreground/90" dangerouslySetInnerHTML={{ __html: event.description }}/>
                 </CardContent>
               </Card>
 
@@ -146,3 +146,4 @@ export function EvolutionTimeline() {
     </section>
   );
 }
+

@@ -29,28 +29,28 @@ type PlantOfTheDay = {
 const curiositiesData: Curiosity[] = [
   {
     title: 'Plantas Carnívoras',
-    fact: 'Evoluíram em solos pobres em nutrientes, capturando insetos para obter nitrogênio.',
+    fact: 'Evoluíram em solos pobres em nutrientes, <strong class="font-semibold">capturando insetos</strong> para obter <i class="text-foreground/90">nitrogênio</i>.',
     icon: Bone, // Representing capture/consumption
     image: 'https://picsum.photos/seed/carnivorous/400/300',
     imageHint: 'carnivorous plant insect',
   },
   {
     title: 'Plantas Medicinais',
-    fact: 'Muitos medicamentos modernos derivam de compostos encontrados em plantas, como a aspirina (salgueiro).',
+    fact: 'Muitos medicamentos modernos derivam de compostos encontrados em plantas, como a <strong class="font-semibold">aspirina</strong> (<i class="text-foreground/90">salgueiro</i>).',
     icon: Droplet, // Representing extracts/medicine
     image: 'https://picsum.photos/seed/medicinal/400/300',
     imageHint: 'herbs mortar pestle',
   },
   {
     title: 'Plantas Recordistas',
-    fact: 'A Sequoia-gigante é a maior árvore em volume, enquanto a Vitória-régia possui a maior folha flutuante.',
+    fact: 'A <strong class="font-semibold">Sequoia-gigante</strong> é a <u class="decoration-accent decoration-1 underline-offset-2">maior árvore em volume</u>, enquanto a <strong class="font-semibold">Vitória-régia</strong> possui a <u class="decoration-accent decoration-1 underline-offset-2">maior folha flutuante</u>.',
     icon: Award,
     image: 'https://picsum.photos/seed/record/400/300',
     imageHint: 'giant sequoia tree',
   },
    {
     title: 'Plantas do Deserto',
-    fact: 'Cactos armazenam água em seus caules e possuem espinhos (folhas modificadas) para reduzir a perda de água e proteger contra herbívoros.',
+    fact: '<strong class="font-semibold">Cactos</strong> armazenam água em seus caules e possuem <i class="text-foreground/90">espinhos</i> (folhas modificadas) para <u class="decoration-accent decoration-1 underline-offset-2">reduzir a perda de água</u> e proteger contra herbívoros.',
     icon: Droplet, // Can reuse or find a more specific one
     image: 'https://picsum.photos/seed/desert/400/300',
     imageHint: 'cactus desert sunset',
@@ -60,19 +60,19 @@ const curiositiesData: Curiosity[] = [
 const plantOfTheDayData: PlantOfTheDay[] = [ // Array for potential rotation
   {
     name: 'Girassol (Helianthus annuus)',
-    fact: 'Segue o movimento do sol durante o dia (heliotropismo) para maximizar a fotossíntese.',
+    fact: 'Segue o movimento do sol durante o dia (<strong class="font-semibold">heliotropismo</strong>) para <u class="decoration-accent decoration-1 underline-offset-2">maximizar a fotossíntese</u>.',
     image: 'https://picsum.photos/seed/sunflower/600/400',
     imageHint: 'sunflower field sun',
   },
    {
     name: 'Orquídea Fantasma (Dendrophylax lindenii)',
-    fact: 'Não possui folhas e realiza fotossíntese através de suas raízes verdes achatadas.',
+    fact: '<strong class="font-semibold">Não possui folhas</strong> e realiza fotossíntese através de suas <i class="text-foreground/90">raízes verdes achatadas</i>.',
     image: 'https://picsum.photos/seed/ghostorchid/600/400',
     imageHint: 'ghost orchid flower',
    },
     {
     name: 'Baobá (Adansonia)',
-    fact: 'Conhecido como "árvore da vida", armazena grandes quantidades de água em seu tronco espesso para sobreviver em climas áridos.',
+    fact: 'Conhecido como "<i class="text-foreground/90">árvore da vida</i>", armazena grandes quantidades de água em seu <strong class="font-semibold">tronco espesso</strong> para sobreviver em climas áridos.',
     image: 'https://picsum.photos/seed/baobab/600/400',
     imageHint: 'baobab tree africa sunset',
    },
@@ -109,17 +109,17 @@ export function CuriositiesPlantOfTheDay() {
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
-            Curiosidades e Destaques do Reino Vegetal
+            <span className="underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> e <span className="underline decoration-accent decoration-2 underline-offset-4">Destaques</span> do Reino Vegetal
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Descubra fatos incríveis e conheça a planta em destaque hoje!
+            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e conheça a <i className="text-foreground/90">planta em destaque</i> hoje!
           </p>
         </div>
 
         {/* Plant of the Day */}
         <div className="mb-16">
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
-             <CalendarHeart className="w-7 h-7 text-accent"/> Planta do Dia
+             <CalendarHeart className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Planta do Dia</strong>
           </h3>
           {currentPlant ? (
             <Card className="max-w-3xl mx-auto overflow-hidden shadow-lg border-accent border-2 bg-gradient-to-br from-card to-accent/10 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1">
@@ -138,9 +138,7 @@ export function CuriositiesPlantOfTheDay() {
                 </div>
                 <div className="p-6">
                   <CardTitle className="text-xl font-bold mb-2 text-primary">{currentPlant.name}</CardTitle>
-                  <CardDescription className="text-base text-foreground/90">
-                    {currentPlant.fact}
-                  </CardDescription>
+                  <CardDescription className="text-base text-foreground/90" dangerouslySetInnerHTML={{ __html: currentPlant.fact }} />
                    {/* "Editor Update" info - purely illustrative */}
                    <p className="text-xs text-muted-foreground mt-4 italic">
                       Atualizado manualmente pelo editor.
@@ -166,7 +164,7 @@ export function CuriositiesPlantOfTheDay() {
         {/* Curiosities Grid/Carousel */}
         <div>
           <h3 className="text-2xl font-semibold tracking-tight text-center mb-8 flex items-center justify-center gap-2">
-            <Lightbulb className="w-7 h-7 text-accent"/> Fatos Curiosos
+            <Lightbulb className="w-7 h-7 text-accent"/> <strong className="font-semibold text-primary">Fatos Curiosos</strong>
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {curiositiesData.map((curiosity, index) => (
@@ -187,7 +185,7 @@ export function CuriositiesPlantOfTheDay() {
                   <CardTitle className="text-lg font-semibold transition-colors duration-300 group-hover:text-primary">{curiosity.title}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                  <p className="text-sm text-foreground/90">{curiosity.fact}</p>
+                  <p className="text-sm text-foreground/90" dangerouslySetInnerHTML={{ __html: curiosity.fact }}/>
                 </CardContent>
               </Card>
             ))}

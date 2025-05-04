@@ -111,7 +111,7 @@ export function MainNavbar() {
                       href={item.href}
                        className={cn(
                           "text-base font-medium rounded-md px-4 py-2 transition-colors duration-200",
-                           activeSection === item.href ? "bg-accent/10 text-accent" : "text-foreground hover:bg-muted/50 hover:text-primary"
+                           activeSection === item.href ? "bg-accent/10 text-accent font-semibold" : "text-foreground hover:bg-muted/50 hover:text-primary"
                        )}
                       onClick={(e) => {
                         setIsSheetOpen(false);
@@ -145,15 +145,18 @@ function ThemeToggle() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme('light')} className="cursor-pointer hover:bg-muted/50">
+        <DropdownMenuItem onClick={() => setTheme('light')} className={cn("cursor-pointer hover:bg-muted/50", theme === 'light' && 'font-semibold text-primary')}>
           Claro
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme('dark')} className="cursor-pointer hover:bg-muted/50">
+        <DropdownMenuItem onClick={() => setTheme('dark')} className={cn("cursor-pointer hover:bg-muted/50", theme === 'dark' && 'font-semibold text-primary')}>
           Escuro
         </DropdownMenuItem>
+        {/* Removed System option */}
+        {/*
         <DropdownMenuItem onClick={() => setTheme('system')} className="cursor-pointer hover:bg-muted/50">
           Sistema
         </DropdownMenuItem>
+         */}
       </DropdownMenuContent>
     </DropdownMenu>
   );

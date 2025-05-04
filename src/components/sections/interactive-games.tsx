@@ -14,17 +14,17 @@ type GameInfo = {
 const gamesData: GameInfo[] = [
   {
     title: 'Quiz Geral de Identificação',
-    description: 'Teste seus conhecimentos identificando a qual grupo pertence cada planta.',
+    description: 'Teste seus conhecimentos identificando a qual <strong class="font-semibold text-foreground">grupo</strong> pertence cada planta.',
     icon: Brain,
   },
   {
     title: 'Jogo do Ciclo Evolutivo',
-    description: 'Organize os marcos evolutivos das plantas na ordem correta.',
+    description: 'Organize os <strong class="font-semibold text-foreground">marcos evolutivos</strong> das plantas na <i class="text-foreground/90">ordem correta</i>.',
     icon: Workflow,
   },
    {
     title: 'Desafio da Estrutura',
-    description: 'Associe as estruturas (raiz, caule, flor) aos grupos de plantas corretos.',
+    description: 'Associe as <strong class="font-semibold text-foreground">estruturas</strong> (<i class="text-foreground/90">raiz, caule, flor</i>) aos grupos de plantas corretos.',
     icon: Gamepad2, // Using Gamepad2 for another game type
   },
 ];
@@ -36,10 +36,10 @@ export function InteractiveGames() {
         <div className="max-w-3xl mx-auto text-center mb-12">
            <Gamepad2 className="w-12 h-12 mx-auto text-accent mb-4" />
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
-            Jogos Interativos Educativos
+            Jogos <span className="underline decoration-accent decoration-2 underline-offset-4">Interativos Educativos</span>
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Aprenda sobre plantas de forma divertida e desafiadora! (Jogos em desenvolvimento)
+            Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90">desafiadora</i>! (Jogos em desenvolvimento)
           </p>
         </div>
 
@@ -48,7 +48,7 @@ export function InteractiveGames() {
             <Card
               key={index}
               className={cn(
-                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out",
+                  "flex flex-col items-center text-center p-6 shadow-md bg-card transition-all duration-300 ease-in-out group", // Added group class for hover effects on children
                   "hover:shadow-xl hover:-translate-y-1.5 hover:scale-[1.03]" // Hover effect
               )}
             >
@@ -59,9 +59,7 @@ export function InteractiveGames() {
                 <CardTitle className="text-xl font-semibold">{game.title}</CardTitle>
               </CardHeader>
               <CardContent className="flex-grow">
-                <CardDescription className="text-base text-foreground/90">
-                  {game.description}
-                </CardDescription>
+                <CardDescription className="text-base text-foreground/90" dangerouslySetInnerHTML={{ __html: game.description }}/>
               </CardContent>
                <Button disabled variant="secondary" className="mt-4 cursor-not-allowed">
                   Em Breve
@@ -75,9 +73,10 @@ export function InteractiveGames() {
           ))}
         </div>
          <p className="text-center text-sm text-muted-foreground mt-8">
-            Nossos jogos são baseados em HTML5 e não requerem login. Fique atento às novidades!
+            Nossos jogos são baseados em <i className="text-foreground/90">HTML5</i> e não requerem login. Fique atento às novidades!
          </p>
       </div>
     </section>
   );
 }
+

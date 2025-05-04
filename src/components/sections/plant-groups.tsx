@@ -69,16 +69,16 @@ export function PlantGroups() {
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-12">
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary">
-            Explore os Grandes Grupos Vegetais
+            Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
           </h2>
           <p className="mt-4 text-lg text-foreground/80">
-            Conheça as características únicas de Briófitas, Pteridófitas, Gimnospermas e Angiospermas.
+            Conheça as características únicas de <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> e <strong className="font-semibold text-foreground">Angiospermas</strong>.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
           {plantGroupsData.map((group) => (
-            <Card key={group.id} className="flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/50 hover:-translate-y-1">
+            <Card key={group.id} className="flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/50 hover:-translate-y-1 group">
               <CardHeader className="pb-4">
                 <CardTitle className="text-2xl font-bold text-primary">{group.commonName}</CardTitle>
                 <CardDescription className="italic text-muted-foreground">{group.scientificName}</CardDescription>
@@ -95,7 +95,9 @@ export function PlantGroups() {
                       data-ai-hint={group.imageHint}
                     />
                  </div>
-                <p className="text-base text-foreground/90">{group.description}</p>
+                 {/* Apply bold and italic styling to descriptions */}
+                 <p className="text-base text-foreground/90" dangerouslySetInnerHTML={{ __html: group.description.replace(/avasculares|pioneiras|vasculares|sementes "nuas"|flores e frutos/g, '<strong>$&</strong>').replace(/musgos, hepáticas e antóceros|samambaias, avencas, cavalinhas e licopódios|pinheiros, cicadáceas, ginkgo e gnetófitos/g, '<i>$&</i>') }} />
+
 
                 <Separator />
 
@@ -141,7 +143,7 @@ export function PlantGroups() {
           ))}
         </div>
          <p className="text-center text-sm text-muted-foreground mt-8 max-w-3xl mx-auto">
-             Cada grupo apresenta uma vasta diversidade interna. As características aqui resumem os traços gerais distintivos.
+             Cada grupo apresenta uma vasta <i className="text-foreground/90">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
          </p>
       </div>
     </section>

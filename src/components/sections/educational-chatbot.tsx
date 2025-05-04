@@ -120,7 +120,7 @@ export function EducationalChatbot() {
                          <AvatarFallback><Bot size={18}/></AvatarFallback>
                       </Avatar>
                       <div className="bg-muted rounded-lg p-3 max-w-[80%]">
-                        <p className="text-sm">Olá! Sou seu assistente GreenVolution. Pergunte-me sobre briófitas, pteridófitas, gimnospermas ou angiospermas!</p>
+                        <p className="text-sm">Olá! Sou seu assistente GreenVolution. Pergunte-me sobre <strong className="font-semibold text-foreground">briófitas</strong>, <strong className="font-semibold text-foreground">pteridófitas</strong>, <strong className="font-semibold text-foreground">gimnospermas</strong> ou <strong className="font-semibold text-foreground">angiospermas</strong>!</p>
                       </div>
                     </div>
                   )}
@@ -189,15 +189,16 @@ export function EducationalChatbot() {
         {/* Fallback content if chat is not the main focus */}
          <div className="container px-4 md:px-6 text-center">
              <h2 className="text-3xl font-bold tracking-tight sm:text-4xl font-display text-primary mb-4">
-                Tem Dúvidas?
+                Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>
              </h2>
              <p className="mt-4 text-lg text-foreground/80 max-w-2xl mx-auto mb-8">
-                Utilize nosso Chatbot Educativo clicando no ícone <MessageSquare className="inline-block w-5 h-5 text-accent align-middle mx-1"/> no canto inferior direito para tirar suas dúvidas sobre os grupos vegetais!
+                Utilize nosso <strong className="font-semibold text-foreground">Chatbot Educativo</strong> clicando no ícone <MessageSquare className="inline-block w-5 h-5 text-accent align-middle mx-1"/> no canto inferior direito para tirar suas dúvidas sobre os grupos vegetais!
              </p>
-             <p className="text-muted-foreground">Exemplos: "Qual a diferença entre gimnospermas e angiospermas?", "Onde vivem as briófitas?".</p>
+             <p className="text-muted-foreground">Exemplos: "<i className="text-foreground/90">Qual a diferença entre gimnospermas e angiospermas?</i>", "<i className="text-foreground/90">Onde vivem as briófitas?</i>".</p>
 
          </div>
 
     </section>
   );
 }
+
