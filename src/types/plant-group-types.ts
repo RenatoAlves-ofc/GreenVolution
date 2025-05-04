@@ -3,6 +3,7 @@ export type QuizQuestion = {
   question: string;
   options: string[];
   correctAnswer: string;
+  explanation?: string; // Optional explanation for the answer
 };
 
 export type PlantGroupDetailsData = {
@@ -35,3 +36,4 @@ export type PlantGroupData = {
   habitat: string;
   details: PlantGroupDetailsData; // Added nested details structure
 };
+

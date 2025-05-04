@@ -1,13 +1,12 @@
-
 'use client';
 
 import React, { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, HelpCircle, XCircle, Lightbulb, Atom, Recycle, MapPin, Users, Dna } from 'lucide-react';
+import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CheckCircle, HelpCircle, XCircle, Lightbulb, Atom, Recycle, MapPin, Users, Dna, Info, Milestone, Leaf, Brain } from 'lucide-react'; // Added more relevant icons
 import { cn } from '@/lib/utils';
-import type { PlantGroupData, QuizQuestion } from '@/types/plant-group-types'; // Import types
+import type { PlantGroupData } from '@/types/plant-group-types'; // Import types
 
 interface PlantGroupDetailsProps {
   group: PlantGroupData;
@@ -55,31 +54,41 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
   const isCorrect = selectedAnswer === currentQuestion.correctAnswer;
 
   return (
-    <div className="space-y-6 p-2">
-      {/* 1. Introdução Detalhada */}
-      <section className="prose prose-sm sm:prose dark:prose-invert max-w-none bg-muted/30 p-4 rounded-lg border border-border/50">
-        <h3 className="text-lg font-semibold text-primary mb-2 flex items-center gap-2"><Atom size={18}/> Introdução Expandida</h3>
-        {group.details.introduction.split('\n').map((paragraph, index) => (
-          <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
-        ))}
-      </section>
-
-      <Tabs defaultValue="morfologia" className="w-full">
-        <TabsList className="grid w-full grid-cols-3 sm:grid-cols-5 mb-4">
-          <TabsTrigger value="morfologia">Morfologia</TabsTrigger>
-          <TabsTrigger value="reproducao">Reprodução</TabsTrigger>
-          <TabsTrigger value="ecologia">Ecologia</TabsTrigger>
-          <TabsTrigger value="curiosidades">Curiosidades</TabsTrigger>
-          <TabsTrigger value="quiz">Quiz</TabsTrigger>
+    <div className="space-y-6 p-1 md:p-2"> {/* Reduced padding slightly */}
+      {/* 1. Introdução Detalhada - Moved inside the Tabs structure */}
+      <Tabs defaultValue="introducao" className="w-full">
+        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 mb-4 h-auto flex-wrap sm:h-10">
+          <TabsTrigger value="introducao" className="text-xs sm:text-sm">Introdução</TabsTrigger>
+          <TabsTrigger value="morfologia" className="text-xs sm:text-sm">Morfologia</TabsTrigger>
+          <TabsTrigger value="reproducao" className="text-xs sm:text-sm">Reprodução</TabsTrigger>
+          <TabsTrigger value="ecologia" className="text-xs sm:text-sm">Ecologia</TabsTrigger>
+          <TabsTrigger value="importancia" className="text-xs sm:text-sm">Importância</TabsTrigger>
+          <TabsTrigger value="curiosidades" className="text-xs sm:text-sm">Curiosidades</TabsTrigger>
+          <TabsTrigger value="quiz" className="text-xs sm:text-sm">Quiz</TabsTrigger>
         </TabsList>
 
+         {/* 1. Introdução Detalhada */}
+        <TabsContent value="introducao">
+          <Card className="border-primary/30">
+             <CardHeader>
+                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Info size={18}/> Introdução Detalhada</CardTitle>
+                <CardDescription>{group.scientificName}</CardDescription>
+             </CardHeader>
+             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none">
+                {group.details.introduction.split('\n').map((paragraph, index) => (
+                  <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                ))}
+             </CardContent>
+          </Card>
+        </TabsContent>
+
         {/* 2. Anatomia & Morfologia */}
-        <TabsContent value="morfologia" className="prose prose-sm sm:prose dark:prose-invert max-w-none">
-          <Card>
+        <TabsContent value="morfologia">
+          <Card className="border-primary/30">
             <CardHeader>
                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3">
+            <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
                  {group.details.anatomy.split('\n').map((paragraph, index) => (
                     <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
                  ))}
@@ -90,14 +99,15 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         </TabsContent>
 
         {/* 3. Reprodução e Ciclo de Vida */}
-        <TabsContent value="reproducao" className="prose prose-sm sm:prose dark:prose-invert max-w-none">
-          <Card>
+        <TabsContent value="reproducao">
+          <Card className="border-primary/30">
              <CardHeader>
                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
              </CardHeader>
-             <CardContent className="space-y-3">
+             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
                 {group.details.reproduction.split('\n').map((paragraph, index) => (
-                    <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                    // Handle list items specifically if needed, otherwise render as paragraphs
+                     <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
                  ))}
                 {/* Placeholder for future animation button */}
                 {/* <Button variant="outline" size="sm" disabled>Ver Animação (Em breve)</Button> */}
@@ -106,104 +116,126 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         </TabsContent>
 
         {/* 4. Ecologia e Distribuição */}
-        <TabsContent value="ecologia" className="prose prose-sm sm:prose dark:prose-invert max-w-none">
-          <Card>
+        <TabsContent value="ecologia">
+          <Card className="border-primary/30">
              <CardHeader>
                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
              </CardHeader>
-             <CardContent className="space-y-3">
-                <p>{group.details.ecology.distribution}</p>
+             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-4">
+                 <div>
+                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h4>
+                    <p>{group.details.ecology.distribution}</p>
+                 </div>
                 <div>
-                    <h4 className="font-medium text-foreground mb-1">Funções Ecológicas:</h4>
-                    <ul className="list-disc list-inside space-y-1">
-                    {group.details.ecology.ecologicalFunctions.map((func, index) => (
-                        <li key={index}>{func}</li>
-                    ))}
+                    <h4 className="font-medium text-foreground mb-1 flex items-center gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h4>
+                    <ul className="list-disc list-inside space-y-1 pl-4">
+                        {group.details.ecology.ecologicalFunctions.map((func, index) => (
+                            <li key={index}>{func}</li>
+                        ))}
                     </ul>
                 </div>
              </CardContent>
           </Card>
         </TabsContent>
 
-        {/* 5. Curiosidades & Fatos Rápidos + Importância */}
-        <TabsContent value="curiosidades" className="prose prose-sm sm:prose dark:prose-invert max-w-none">
-          <Card>
+         {/* 5. Importância Biológica e Cultural */}
+        <TabsContent value="importancia">
+          <Card className="border-primary/30">
              <CardHeader>
-                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Importância</CardTitle>
+                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
              </CardHeader>
-             <CardContent className="space-y-4">
-                <div>
-                    <h4 className="font-medium text-foreground mb-2 flex items-center gap-1"><Users size={16}/> Importância Biológica e Cultural:</h4>
-                    {group.details.importance.split('\n').map((paragraph, index) => (
-                        <p key={index} className="mb-2 last:mb-0">{paragraph}</p>
-                    ))}
-                 </div>
-                 <div>
-                    <h4 className="font-medium text-foreground mb-2">Fatos Rápidos:</h4>
-                    <ul className="list-disc list-inside space-y-1">
+             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none space-y-3">
+                  {group.details.importance.split('\n').map((paragraph, index) => (
+                    <p key={index} className="mb-3 last:mb-0">{paragraph}</p>
+                  ))}
+             </CardContent>
+          </Card>
+        </TabsContent>
+
+        {/* 6. Curiosidades & Fatos Rápidos */}
+        <TabsContent value="curiosidades">
+          <Card className="border-primary/30">
+             <CardHeader>
+                 <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
+             </CardHeader>
+             <CardContent className="prose prose-sm sm:prose dark:prose-invert max-w-none">
+                 <ul className="list-disc list-inside space-y-2 pl-4">
                     {group.details.curiosities.map((fact, index) => (
                         <li key={index}>{fact}</li>
                     ))}
-                    </ul>
-                 </div>
+                 </ul>
              </CardContent>
           </Card>
         </TabsContent>
 
         {/* 7. MiniQuiz Interativo */}
         <TabsContent value="quiz">
-          <Card>
+          <Card className="border-accent/50">
              <CardHeader>
-                <CardTitle className="text-lg font-semibold text-primary flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz</CardTitle>
+                <CardTitle className="text-lg font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
+                <CardDescription>Teste seus conhecimentos sobre {group.commonName}!</CardDescription>
              </CardHeader>
             <CardContent>
               {!quizComplete ? (
                 <div className="space-y-4">
-                  <p className="font-medium">{currentQuestionIndex + 1}. {currentQuestion.question}</p>
+                  <p className="font-medium text-base">{currentQuestionIndex + 1}. {currentQuestion.question}</p>
                   <div className="space-y-2">
                     {currentQuestion.options.map((option) => (
                       <Button
                         key={option}
-                        variant={selectedAnswer === option ? "default" : "outline"}
+                        variant={selectedAnswer === option ? "secondary" : "outline"} // Use secondary for selected but not checked yet
                         className={cn(
-                            "w-full justify-start text-left h-auto py-2",
-                            showFeedback && option === currentQuestion.correctAnswer && "bg-green-200 border-green-400 text-green-900 hover:bg-green-200",
-                            showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && "bg-red-200 border-red-400 text-red-900 hover:bg-red-200",
-                            showFeedback && "cursor-not-allowed"
+                            "w-full justify-start text-left h-auto py-2 px-4 text-sm", // Adjust padding/text size
+                            showFeedback && option === currentQuestion.correctAnswer && "bg-green-100 border-green-400 text-green-900 dark:bg-green-900/30 dark:border-green-700 dark:text-green-300 hover:bg-green-100 dark:hover:bg-green-900/30",
+                            showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && "bg-red-100 border-red-400 text-red-900 dark:bg-red-900/30 dark:border-red-700 dark:text-red-300 hover:bg-red-100 dark:hover:bg-red-900/30",
+                            showFeedback && "cursor-not-allowed opacity-80"
                         )}
                         onClick={() => handleAnswerSelect(option)}
                         disabled={showFeedback}
+                        aria-pressed={selectedAnswer === option}
                       >
-                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2 h-4 w-4"/>}
-                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2 h-4 w-4"/>}
+                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2 h-4 w-4 text-green-700 dark:text-green-400"/>}
+                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2 h-4 w-4 text-red-700 dark:text-red-400"/>}
+                         {!showFeedback && selectedAnswer === option && <Brain className="mr-2 h-4 w-4 text-primary/70" />} {/* Icon for selected */}
+                         {!showFeedback && selectedAnswer !== option && <div className="mr-2 h-4 w-4"></div>} {/* Placeholder for alignment */}
                         {option}
                       </Button>
                     ))}
                   </div>
                   {showFeedback && (
                     <p className={cn(
-                      "text-sm font-medium p-2 rounded",
-                      isCorrect ? "bg-green-100 text-green-800" : "bg-red-100 text-red-800"
+                      "text-sm font-medium p-3 rounded border mt-4",
+                      isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
+                                : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                     )}>
                       {isCorrect ? "Correto!" : `Incorreto. A resposta correta é: ${currentQuestion.correctAnswer}`}
+                       {currentQuestion.explanation && <span className="block mt-1 text-xs opacity-90">{currentQuestion.explanation}</span>}
                     </p>
                   )}
                 </div>
               ) : (
-                <div className="text-center space-y-4">
+                <div className="text-center space-y-4 py-6">
+                  <CheckCircle className="w-12 h-12 text-green-500 mx-auto"/>
                   <p className="text-xl font-semibold">Quiz Completo!</p>
-                  <p>Você acertou {score} de {group.details.quiz.length} perguntas.</p>
-                  <Button onClick={resetQuiz}>Tentar Novamente</Button>
+                  <p className="text-muted-foreground">Você acertou {score} de {group.details.quiz.length} perguntas.</p>
+                  <Button onClick={resetQuiz} variant="outline">
+                      <Recycle className="mr-2 h-4 w-4"/>
+                      Tentar Novamente
+                  </Button>
                 </div>
               )}
             </CardContent>
-             <CardFooter className="flex justify-end">
+             <CardFooter className="flex justify-end border-t pt-4 mt-4">
                 {!quizComplete && !showFeedback && (
-                    <Button onClick={checkAnswer} disabled={!selectedAnswer}>Verificar Resposta</Button>
+                    <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[120px]">
+                       {isLoading ? <Milestone className="mr-2 h-4 w-4 animate-spin"/> : <CheckCircle className="mr-2 h-4 w-4"/>}
+                        Verificar
+                    </Button>
                 )}
                 {!quizComplete && showFeedback && (
-                     <Button onClick={nextQuestion}>
+                     <Button onClick={nextQuestion} className="min-w-[120px]">
                          {currentQuestionIndex < group.details.quiz.length - 1 ? "Próxima Pergunta" : "Ver Resultado"}
+                         <Milestone className="ml-2 h-4 w-4"/>
                      </Button>
                 )}
              </CardFooter>
@@ -213,3 +245,5 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
     </div>
   );
 }
+ // Added dummy isLoading state for button feedback demonstration
+ const isLoading = false;
