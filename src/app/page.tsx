@@ -1,6 +1,7 @@
+
 import { Header } from '@/components/layout/header';
 import { PlantGroups } from '@/components/sections/plant-groups';
-import { EvolutionTimeline } from '@/components/sections/evolution-timeline';
+import { EvolutionTimeline } from '@/components/sections/evolution-timeline'; // Corrected path if needed
 import { CuriositiesPlantOfTheDay } from '@/components/sections/curiosities-plant-of-the-day';
 import { InteractiveGames } from '@/components/sections/interactive-games';
 import { EducationalChatbot } from '@/components/sections/educational-chatbot';
@@ -23,3 +24,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

@@ -17,9 +17,10 @@ type Message = {
   sender: 'user' | 'bot';
 };
 
-// Helper function to format bot messages with basic markdown
+// Helper function to format bot messages with markdown-like emphasis
 const formatBotMessage = (text: string): string => {
     if (!text) return '';
+    // Process markdown-like formatting
     return text
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>') // Bold
         .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>') // Italic
@@ -33,20 +34,18 @@ export function EducationalChatbot() {
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [isChatOpen, setIsChatOpen] = useState(false);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null); // Ref for the viewport
 
 
-  // Scroll to bottom when messages change or chat opens
+  // Scroll to bottom when messages change or chat opens/loads
   useEffect(() => {
     if (isChatOpen && viewportRef.current) {
-        // Use requestAnimationFrame for smoother scrolling after render
-        requestAnimationFrame(() => {
-            if (viewportRef.current) {
-                viewportRef.current.scrollTo({ top: viewportRef.current.scrollHeight, behavior: 'smooth' });
-            }
-        });
+        const viewport = viewportRef.current;
+        // Use setTimeout to allow the DOM to update before scrolling
+        setTimeout(() => {
+            viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
+        }, 100); // Small delay can help ensure rendering is complete
     }
   }, [messages, isChatOpen]);
 
@@ -89,9 +88,11 @@ export function EducationalChatbot() {
     } finally {
       setIsLoading(false);
        // Refocus input after bot responds
-      if (isChatOpen) {
-         inputRef.current?.focus();
-      }
+      requestAnimationFrame(() => {
+          if (isChatOpen) {
+             inputRef.current?.focus();
+          }
+      });
     }
   };
 
@@ -122,27 +123,23 @@ export function EducationalChatbot() {
            "fixed bottom-24 right-6 z-40 transition-all duration-300 ease-out",
            isChatOpen ? "opacity-100 transform translate-y-0" : "opacity-0 transform translate-y-10 pointer-events-none"
         )}>
-          {/* Adjusted height: flexible max-height */}
-          {/* Set explicit height or max-height for the Card to contain the ScrollArea */}
+          {/* Card takes full height defined, internal elements manage scrolling */}
           <Card className="w-[350px] sm:w-[380px] h-[65svh] max-h-[700px] shadow-xl flex flex-col border-accent/80 border-2 rounded-lg overflow-hidden bg-card">
-            {/* Chat Header */}
+            {/* Chat Header - Non-scrollable */}
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2 border-b p-4 bg-muted/50 shrink-0">
               <CardTitle className="text-lg font-semibold flex items-center gap-2">
                  <Bot className="w-5 h-5 text-primary"/> Chatbot Educativo
               </CardTitle>
-              {/* Use Minus icon for minimizing/closing */}
               <Button variant="ghost" size="icon" onClick={toggleChat} className="h-7 w-7 rounded-full hover:bg-accent/20" aria-label="Fechar Chat">
                  <Minus className="h-4 w-4"/>
                  <span className="sr-only">Fechar Chat</span>
               </Button>
             </CardHeader>
 
-            {/* Chat Content & Messages */}
-            {/* Ensure CardContent allows ScrollArea to grow */}
-            <CardContent className="p-0 flex-grow flex flex-col overflow-hidden">
-              {/* ScrollArea should take up the available space */}
-              <ScrollArea className="flex-1" ref={scrollAreaRef} viewportRef={viewportRef}>
-                <div className="space-y-4 px-4 py-4"> {/* Add padding inside the scroll area */}
+            {/* Chat Content & Messages - Scrollable */}
+            <CardContent className="p-0 flex-grow overflow-hidden"> {/* Allow content to grow and hide overflow */}
+              <ScrollArea className="h-full" viewportRef={viewportRef}> {/* ScrollArea takes full height of parent */}
+                <div className="space-y-4 px-4 py-4"> {/* Padding inside the scrollable area */}
                   {/* Initial Bot Message */}
                   {messages.length === 0 && (
                     <div className="flex items-start gap-3 animate-fade-in">
@@ -207,7 +204,9 @@ export function EducationalChatbot() {
                    )}
                 </div>
               </ScrollArea>
-              {/* Input Form */}
+            </CardContent>
+
+             {/* Input Form - Non-scrollable */}
               <form onSubmit={handleSendMessage} className="flex items-center gap-2 p-4 border-t bg-background shrink-0">
                 <Input
                   ref={inputRef}
@@ -224,7 +223,6 @@ export function EducationalChatbot() {
                   <span className="sr-only">Enviar mensagem</span>
                 </Button>
               </form>
-            </CardContent>
           </Card>
        </div>
 
@@ -244,3 +242,4 @@ export function EducationalChatbot() {
   );
 }
 
+    

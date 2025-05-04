@@ -105,14 +105,22 @@ export default {
           from: { opacity: '0', transform: 'translateY(5px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
+        // Pulse animation
+        'pulse': {
+           '0%, 100%': { opacity: '1' },
+           '50%': { opacity: '.5' },
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'bounce': 'bounce 1s infinite', // Add bounce animation utility
         'fade-in': 'fade-in 0.5s ease-out forwards', // Add fade-in utility
+        'pulse': 'pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite', // Add pulse utility
       }
     }
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+
+    
