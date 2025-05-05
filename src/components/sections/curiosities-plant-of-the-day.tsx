@@ -252,14 +252,14 @@ export function CuriositiesPlantOfTheDay() {
           "py-12 md:py-20 lg:py-24 bg-background transition-opacity duration-1000 ease-out", // Adjusted padding
            isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
-      style={{ transitionDelay: isVisible ? '300ms' : '0ms' }} // Section fade-in delay, using transitionDelay
+      style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties} // Section fade-in delay, using transitionDelay
     >
       <div className="container px-4 md:px-6">
         <div className={cn(
             "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
            )}
-           style={{ transitionDelay: isVisible ? '100ms' : '0ms' }}
+           style={{ transitionDelay: isVisible ? '100ms' : '0ms' } as React.CSSProperties}
         > {/* Adjusted margin, conditional animation */}
            {/* Simplified Heading */}
            <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size, removed animation class */}
@@ -272,7 +272,7 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '200ms' : '0ms' }}> {/* Adjusted delay and margin, conditional animation */}
+        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '200ms' : '0ms' } as React.CSSProperties}> {/* Adjusted delay and margin, conditional animation */}
           <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin, ensure text-foreground */}
              <CalendarHeart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
@@ -301,7 +301,7 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Curiosities Grid */}
-        <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' }}> {/* Adjusted delay, conditional animation */}
+        <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}> {/* Adjusted delay, conditional animation */}
            <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text, ensure text-foreground */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
@@ -319,7 +319,7 @@ export function CuriositiesPlantOfTheDay() {
                      "transition-opacity-transform duration-700 ease-out",
                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                    )}
-                   style={{ animationDelay: isVisible ? `${350 + index * 100}ms` : '0ms', transitionDelay: isVisible ? `${350 + index * 100}ms` : '0ms' }} // Adjusted stagger animation delay
+                   style={{ transitionDelay: isVisible ? `${350 + index * 100}ms` : '0ms' } as React.CSSProperties} // Adjusted stagger animation delay
                 >
                     <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
                       <curiosity.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary transition-colors duration-300 group-hover:text-accent shrink-0" /> {/* Responsive icon size, Added shrink-0 */}

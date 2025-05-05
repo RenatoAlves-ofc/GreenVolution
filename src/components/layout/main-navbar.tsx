@@ -246,4 +246,3 @@ export const scrollToSection = (
       console.error(`Invalid selector for scroll target: ${validId}`, e);
   }
 };
-

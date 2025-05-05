@@ -1,3 +1,4 @@
+
 import { Header } from '@/components/layout/header';
 import { PlantGroups } from '@/components/sections/plant-groups';
 import { EvolutionTimeline } from '@/components/sections/evolution-timeline'; // Re-added import

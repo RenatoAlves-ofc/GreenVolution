@@ -19,7 +19,7 @@ function formatText(text: string): string {
   // Use standard markdown processing for global styles
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80">$1</em>') // Use <em> for italics
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80 dark:text-foreground/85">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -73,14 +73,32 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
 
                 entries.forEach((entry) => {
                     // Prioritize fully visible or most visible entry near center
-                    if (entry.intersectionRatio > maxRatio) {
-                        maxRatio = entry.intersectionRatio;
-                        mostVisibleEntry = entry;
+                    if (entry.isIntersecting && entry.intersectionRatio > maxRatio) {
+                         // Check if the element is reasonably centered horizontally
+                        const container = scrollContainerRef.current;
+                        if (container) {
+                            const containerRect = container.getBoundingClientRect();
+                            const entryRect = entry.boundingClientRect;
+                            const containerCenter = containerRect.left + containerRect.width / 2;
+                            const entryCenter = entryRect.left + entryRect.width / 2;
+                            const centerOffset = Math.abs(containerCenter - entryCenter);
+
+                            // Consider it centered if offset is less than half the container width (adjustable)
+                            // AND if it has the highest intersection ratio so far
+                             if (centerOffset < containerRect.width / 3) {
+                                 maxRatio = entry.intersectionRatio;
+                                 mostVisibleEntry = entry;
+                             } else if (entry.intersectionRatio > maxRatio && !mostVisibleEntry) {
+                                // Fallback to most visible if none are centered yet
+                                 maxRatio = entry.intersectionRatio;
+                                 mostVisibleEntry = entry;
+                             }
+                        }
                     }
                 });
 
                  // Update visible step if a valid entry is found and visibility is significant
-                 if (mostVisibleEntry && maxRatio > 0.5) { // Increased threshold slightly to 50%
+                 if (mostVisibleEntry && maxRatio > 0.3) { // Reduced threshold slightly to 30% for flexibility
                      const stepIndex = parseInt(mostVisibleEntry.target.getAttribute('data-step-index') || '0', 10);
                      // Only update if the step index actually changes
                      if (stepIndex !== visibleStep) {
@@ -90,10 +108,10 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
             },
             {
                  // Increased threshold array for more granular visibility checks
-                 threshold: [0.5, 0.7, 0.9, 1.0], // Start threshold at 0.5
+                 threshold: [0.3, 0.5, 0.7, 0.9, 1.0], // Start threshold lower
                  root: scrollContainerRef.current,
                  // Adjusted rootMargin slightly for better centering detection
-                 rootMargin: "0px -35% 0px -35%"
+                 rootMargin: "0px -30% 0px -30%" // Slightly wider center area detection
             }
         );
 

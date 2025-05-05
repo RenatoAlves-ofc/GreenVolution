@@ -136,7 +136,7 @@ export function EvolutionTimeline() {
                 "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out", // Adjusted margin, increased duration
                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
              )}
-             style={{ transitionDelay: isVisible ? '100ms' : '0ms' }} // Adjusted section fade-in delay
+             style={{ transitionDelay: isVisible ? '100ms' : '0ms' } as React.CSSProperties} // Adjusted section fade-in delay
         >
            <Dna className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-primary mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading, ensure foreground */}
@@ -169,7 +169,7 @@ export function EvolutionTimeline() {
                          "flex-col md:flex-row",
                          isLeft ? "md:justify-start" : "md:justify-end" // Use justify for positioning card container
                       )}
-                      style={{ transitionDelay: isVisible ? `${200 + index * 150}ms` : '0ms' }} // Adjusted stagger delay to 150ms
+                      style={{ transitionDelay: isVisible ? `${200 + index * 150}ms` : '0ms' } as React.CSSProperties} // Adjusted stagger delay to 150ms
                     >
                         {/* Card Container Wrapper - Needed for correct alternating layout */}
                         <div className={cn(
@@ -220,7 +220,7 @@ export function EvolutionTimeline() {
                              isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                              'transition-all duration-500 ease-out'
                             )}
-                            style={{ transitionDelay: isVisible ? `${200 + index * 150 + 150}ms` : '0ms' }} // Delay slightly after card
+                            style={{ transitionDelay: isVisible ? `${200 + index * 150 + 150}ms` : '0ms' } as React.CSSProperties} // Delay slightly after card
                             aria-hidden="true">
                         </div>
 
@@ -241,4 +241,3 @@ export function EvolutionTimeline() {
     </section>
   );
 }
-

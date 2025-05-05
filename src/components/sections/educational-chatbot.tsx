@@ -4,7 +4,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { ScrollArea } from '@/components/ui/scroll-area';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area'; // Import ScrollBar
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Send, MessageSquare, Bot, User, Loader2, X, Minus } from 'lucide-react';
 import { askBot, type AskBotInput, type AskBotOutput } from '@/ai/flows/educational-chatbot';
@@ -139,7 +139,7 @@ export function EducationalChatbot() {
            "py-12 md:py-20 lg:py-24 bg-background relative transition-opacity duration-1000 ease-out", // Adjusted padding
            isVisible ? "opacity-100" : "opacity-0"
        )}
-       style={{ transitionDelay: isVisible ? '400ms' : '0ms' }} // Adjust delay as needed
+       style={{ transitionDelay: isVisible ? '400ms' : '0ms' } as React.CSSProperties} // Adjust delay as needed
     >
         {/* Chat Toggle Button */}
         <Button
@@ -151,7 +151,7 @@ export function EducationalChatbot() {
                "transition-opacity-transform duration-700 ease-out",
                isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
-            style={{ transitionDelay: isVisible ? '500ms' : '0ms' }} // Delay button appearance
+            style={{ transitionDelay: isVisible ? '500ms' : '0ms' } as React.CSSProperties} // Delay button appearance
             onClick={toggleChat}
             aria-label={isChatOpen ? "Fechar Chatbot" : "Abrir Chatbot"}
             aria-expanded={isChatOpen}
@@ -175,7 +175,7 @@ export function EducationalChatbot() {
               <CardTitle className="text-base sm:text-lg font-semibold flex items-center gap-1.5 sm:gap-2"> {/* Responsive text and gap */}
                  <Bot className="w-4 h-4 sm:w-5 sm:h-5 text-primary"/> Chatbot Educativo
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-6 w-6 sm:h-7 sm:w-7 rounded-full hover:bg-accent/20 shrink-0" aria-label="Fechar Chat"> {/* Responsive size, Added shrink-0 */}
+              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-6 w-6 sm:h-7 sm:h-7 rounded-full hover:bg-accent/20 shrink-0" aria-label="Fechar Chat"> {/* Responsive size, Added shrink-0 */}
                  <Minus className="h-3.5 w-3.5 sm:h-4 sm:h-4"/> {/* Responsive size */}
                  <span className="sr-only">Fechar Chat</span>
               </Button>
@@ -224,7 +224,7 @@ export function EducationalChatbot() {
                         >
                           {/* Use dangerouslySetInnerHTML for bot messages */}
                           {message.sender === 'bot' ? (
-                              <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-strong:text-foreground dark:prose-strong:text-foreground prose-em:text-foreground/90 dark:prose-em:text-foreground/90 prose-u:decoration-accent" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose, custom prose styles
+                              <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-strong:text-foreground dark:prose-strong:text-foreground prose-em:text-foreground/90 dark:prose-em:text-foreground/90 prose-u:decoration-accent chatbot-prose" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose, custom prose styles, added chatbot-prose class
                           ) : (
                               <p className="text-xs sm:text-sm">{message.text}</p> // Responsive text
                           )}
@@ -249,6 +249,7 @@ export function EducationalChatbot() {
                       </div>
                     )}
                   </div>
+                   <ScrollBar orientation="vertical" /> {/* Explicitly add ScrollBar */}
                 </ScrollArea>
               ) : (
                 // Placeholder or loading state until mounted
@@ -273,7 +274,7 @@ export function EducationalChatbot() {
                   autoComplete="off"
                 />
                 <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim() || !hasMounted} className="transition-colors bg-primary hover:bg-primary/90 shrink-0 h-9 w-9 sm:h-10 sm:w-10" aria-label="Enviar mensagem"> {/* Responsive size */}
-                  {isLoading ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} {/* Responsive icon */}
+                  {isLoading ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:w-4 animate-spin" /> : <Send className="w-3.5 h-3.5 sm:w-4 sm:w-4" />} {/* Responsive icon */}
                   <span className="sr-only">Enviar mensagem</span>
                 </Button>
               </form>
@@ -285,7 +286,7 @@ export function EducationalChatbot() {
              "container px-4 md:px-6 text-center transition-opacity-transform duration-700 ease-out",
              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
-            style={{ transitionDelay: isVisible ? '450ms' : '0ms' }}
+            style={{ transitionDelay: isVisible ? '450ms' : '0ms' } as React.CSSProperties}
           >
              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary mb-3 sm:mb-4"> {/* Responsive heading */}
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>

@@ -71,14 +71,14 @@ export function InteractiveGames() {
         "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/10 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
         isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
-      style={{ transitionDelay: isVisible ? '0ms' : '0ms' }} // Removed delay for section, applied to children
+      style={{ transitionDelay: isVisible ? '0ms' : '0ms' } as React.CSSProperties} // Removed delay for section, applied to children
     >
       <div className="container px-4 md:px-6">
         <div className={cn(
             "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
            )}
-           style={{ transitionDelay: isVisible ? '50ms' : '0ms' }}
+           style={{ transitionDelay: isVisible ? '50ms' : '0ms' } as React.CSSProperties}
         > {/* Adjusted margin, conditional animation */}
            <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4"/> {/* Responsive size, removed animation class */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary"> {/* Responsive heading */}
@@ -100,7 +100,7 @@ export function InteractiveGames() {
                    "transition-opacity-transform duration-700 ease-out",
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
-              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Stagger animation delay relative to section
+              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' } as React.CSSProperties} // Stagger animation delay relative to section
             >
               <CardHeader className="p-0 mb-3 sm:mb-4"> {/* Responsive margin */}
                  <div className="p-2.5 sm:p-3 rounded-full bg-accent text-accent-foreground mb-2.5 sm:mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale, responsive padding */}
@@ -160,7 +160,7 @@ export function InteractiveGames() {
              "text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 transition-opacity-transform duration-700 ease-out",
              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
-            style={{ transitionDelay: isVisible ? `${150 + gamesData.length * 150 + 100}ms` : '0ms' }}
+            style={{ transitionDelay: isVisible ? `${150 + gamesData.length * 150 + 100}ms` : '0ms' } as React.CSSProperties}
          > {/* Delayed paragraph fade-in, responsive margin and text, conditional animation */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
@@ -168,4 +168,3 @@ export function InteractiveGames() {
     </section>
   );
 }
-

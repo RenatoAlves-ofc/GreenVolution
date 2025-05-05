@@ -110,14 +110,14 @@ export function PlantGroups() {
           "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/5 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
           isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
-       style={{ transitionDelay: isVisible ? '0ms' : '0ms' }} // Removed section delay
+       style={{ transitionDelay: isVisible ? '0ms' : '0ms' } as React.CSSProperties} // Removed section delay
     >
       <div className="container px-4 md:px-6">
         <div className={cn(
             "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
            )}
-           style={{ transitionDelay: isVisible ? '100ms' : '0ms' }}
+           style={{ transitionDelay: isVisible ? '100ms' : '0ms' } as React.CSSProperties}
         > {/* Adjusted bottom margin, conditional animation */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary"> {/* Responsive heading */}
             Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
@@ -137,7 +137,7 @@ export function PlantGroups() {
                   "transition-opacity-transform duration-700 ease-out",
                   isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
-              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
+              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' } as React.CSSProperties} // Adjusted stagger card animation delay
             >
               <CardHeader className="pb-3 sm:pb-4 pt-4 sm:pt-5 px-4 sm:px-6"> {/* Responsive padding */}
                 <CardTitle className="text-lg sm:text-xl md:text-2xl font-bold text-primary">{group.commonName}</CardTitle> {/* Responsive text */}
@@ -209,7 +209,7 @@ export function PlantGroups() {
              "text-center text-xs sm:text-sm text-muted-foreground mt-10 md:mt-12 max-w-3xl mx-auto transition-opacity-transform duration-700 ease-out",
              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
             )}
-            style={{ transitionDelay: isVisible ? `${150 + plantGroupsData.length * 150 + 100}ms` : '0ms' }}
+            style={{ transitionDelay: isVisible ? `${150 + plantGroupsData.length * 150 + 100}ms` : '0ms' } as React.CSSProperties}
          > {/* Responsive margin and text size, conditional animation */}
              Cada grupo apresenta uma vasta <i className="text-foreground/90 dark:text-foreground/85">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
          </p>
