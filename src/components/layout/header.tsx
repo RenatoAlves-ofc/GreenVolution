@@ -16,40 +16,41 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, adjusted delays for ~10.5 second total duration
+      // Sequence of sections to scroll to, adjusted delays for ~15 second total duration
       const sequence = [
-        { id: '#plant-groups', delay: 1750 }, // 10500ms / 6 steps = 1750ms per step
-        { id: '#evolution', delay: 1750 },
-        { id: '#curiosities', delay: 1750 },
-        { id: '#games', delay: 1750 },
-        { id: '#chatbot', delay: 1750 },
-        { id: '#introduction', delay: 1750 } // Return to top
+        { id: '#plant-groups', delay: 2500 }, // 15000ms / 6 steps = 2500ms per step
+        { id: '#evolution', delay: 2500 },
+        { id: '#curiosities', delay: 2500 },
+        { id: '#games', delay: 2500 },
+        { id: '#chatbot', delay: 2500 },
+        { id: '#introduction', delay: 2500 } // Return to top
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 10500ms
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 15000ms
 
       sequence.forEach(item => {
         setTimeout(() => {
           scrollToSection(item.id); // Use the imported helper function
-          if (item.id === '#introduction') {
-             // Wait a bit longer after the last scroll finishes
-             setTimeout(() => setIsAnimating(false), 1200);
-          }
         }, cumulativeDelay);
         cumulativeDelay += item.delay; // Accumulate delay
       });
 
-       // Force reset timeout, slightly longer buffer
+       // Set timeout to stop animation slightly after the last scroll should have finished
+      setTimeout(() => {
+         setIsAnimating(false);
+       }, totalScrollDuration + 500); // Add a small buffer
+
+       // Backup timeout to prevent getting stuck in animating state
       setTimeout(() => {
          setIsAnimating(current => {
             if (current) {
-              console.log("Forcing scroll animation stop via timeout.");
+              console.log("Forcing scroll animation stop via backup timeout.");
               return false;
             }
             return current;
           });
-       }, totalScrollDuration + 3000); // Increased buffer
+       }, totalScrollDuration + 4000); // Increased backup buffer
 
     });
   };
@@ -77,8 +78,8 @@ export function Header() {
           Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
-        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/75 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted delay and max-width */}
-          Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/80">reino Plantae</i>.
+        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/80 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted delay and max-width */}
+          Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/85">reino Plantae</i>.
         </p>
         <Button
           size="lg"
@@ -105,3 +106,4 @@ export function Header() {
     </header>
   );
 }
+
