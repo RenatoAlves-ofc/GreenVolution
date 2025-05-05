@@ -16,18 +16,18 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, adjusted delays for ~15 second total duration
+      // Sequence of sections to scroll to, adjusted delays for ~30 second total duration
       const sequence = [
-        { id: '#plant-groups', delay: 2500 }, // 15000ms / 6 steps = 2500ms per step
-        { id: '#evolution', delay: 2500 },
-        { id: '#curiosities', delay: 2500 },
-        { id: '#games', delay: 2500 },
-        { id: '#chatbot', delay: 2500 },
-        { id: '#introduction', delay: 2500 } // Return to top
+        { id: '#plant-groups', delay: 5000 }, // 30000ms / 6 steps = 5000ms per step
+        { id: '#evolution', delay: 5000 },
+        { id: '#curiosities', delay: 5000 },
+        { id: '#games', delay: 5000 },
+        { id: '#chatbot', delay: 5000 },
+        { id: '#introduction', delay: 5000 } // Return to top
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 15000ms
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 30000ms
 
       sequence.forEach(item => {
         setTimeout(() => {
