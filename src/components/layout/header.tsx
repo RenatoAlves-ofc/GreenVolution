@@ -16,18 +16,18 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, adjusted delays for ~7.5 second total duration
+      // Sequence of sections to scroll to, adjusted delays for ~10.5 second total duration
       const sequence = [
-        { id: '#plant-groups', delay: 1250 }, // 7500ms / 6 steps = 1250ms per step
-        { id: '#evolution', delay: 1250 },
-        { id: '#curiosities', delay: 1250 },
-        { id: '#games', delay: 1250 },
-        { id: '#chatbot', delay: 1250 },
-        { id: '#introduction', delay: 1250 } // Return to top
+        { id: '#plant-groups', delay: 1750 }, // 10500ms / 6 steps = 1750ms per step
+        { id: '#evolution', delay: 1750 },
+        { id: '#curiosities', delay: 1750 },
+        { id: '#games', delay: 1750 },
+        { id: '#chatbot', delay: 1750 },
+        { id: '#introduction', delay: 1750 } // Return to top
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 7500ms
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 10500ms
 
       sequence.forEach(item => {
         setTimeout(() => {
@@ -70,14 +70,14 @@ export function Header() {
       <div className="z-10 space-y-6 sm:space-y-8 max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
         <h1
           className={cn(
-              "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-primary-foreground animate-fade-in" // Ensure dark mode uses foreground
+              "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode text color to foreground for better contrast
           )}
           style={{ animationDelay: '50ms', '--fade-in-duration': '0.7s' } as React.CSSProperties} // Slightly faster initial delay
         >
           Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
-        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/70 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted delay and max-width */}
+        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/75 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted delay and max-width */}
           Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/80">reino Plantae</i>.
         </p>
         <Button
