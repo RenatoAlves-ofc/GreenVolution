@@ -67,7 +67,7 @@ export function EducationalChatbot() {
               observer.unobserve(currentRef);
           }
       };
-  }, []);
+  }, []); // Keep dependencies empty
 
   // Scroll to bottom when messages change or chat opens/loads
   useEffect(() => {
@@ -78,7 +78,7 @@ export function EducationalChatbot() {
             viewport.scrollTo({ top: viewport.scrollHeight, behavior: 'smooth' });
         }, 100); // Small delay can help ensure rendering is complete
     }
-  }, [messages, isChatOpen]);
+  }, [messages, isChatOpen]); // Removed hasMounted, scroll should happen if chat opens
 
 
   // Focus input when chat opens
@@ -139,13 +139,19 @@ export function EducationalChatbot() {
            "py-12 md:py-20 lg:py-24 bg-background relative transition-opacity duration-1000 ease-out", // Adjusted padding
            isVisible ? "opacity-100" : "opacity-0"
        )}
-       style={{ transitionDelay: isVisible ? '900ms' : '0ms' }} // Adjust delay as needed
+       style={{ transitionDelay: isVisible ? '400ms' : '0ms' }} // Adjust delay as needed
     >
         {/* Chat Toggle Button */}
         <Button
             variant="default"
             size="lg"
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 rounded-full shadow-lg w-14 h-14 sm:w-16 sm:h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90 transition-transform duration-300 ease-in-out hover:scale-110 active:scale-100 animate-subtle-pulse" // Responsive size and position
+            className={cn(
+               "fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 rounded-full shadow-lg w-14 h-14 sm:w-16 sm:h-16 p-0 flex items-center justify-center bg-accent hover:bg-accent/90 transition-transform duration-300 ease-in-out hover:scale-110 active:scale-100 animate-subtle-pulse", // Responsive size and position
+               // Apply visibility animation based on section visibility
+               "transition-opacity-transform duration-700 ease-out",
+               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}
+            style={{ transitionDelay: isVisible ? '500ms' : '0ms' }} // Delay button appearance
             onClick={toggleChat}
             aria-label={isChatOpen ? "Fechar Chatbot" : "Abrir Chatbot"}
             aria-expanded={isChatOpen}
@@ -275,7 +281,12 @@ export function EducationalChatbot() {
        </div>
 
         {/* Section Content (Visible when chat is closed/background) */}
-         <div className="container px-4 md:px-6 text-center">
+         <div className={cn(
+             "container px-4 md:px-6 text-center transition-opacity-transform duration-700 ease-out",
+             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}
+            style={{ transitionDelay: isVisible ? '450ms' : '0ms' }}
+          >
              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary mb-3 sm:mb-4"> {/* Responsive heading */}
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>
              </h2>
@@ -289,9 +300,3 @@ export function EducationalChatbot() {
     </section>
   );
 }
-
-
-```]></content>
-  </change>
-  <change>
-    <file>src/components/sections/interactive-games.tsx</file

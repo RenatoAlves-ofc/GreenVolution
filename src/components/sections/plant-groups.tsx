@@ -100,7 +100,7 @@ export function PlantGroups() {
               observer.unobserve(currentRef);
           }
       };
-  }, []);
+  }, []); // Keep dependencies empty
 
   return (
     <section
@@ -110,13 +110,19 @@ export function PlantGroups() {
           "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/5 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
           isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
+       style={{ transitionDelay: isVisible ? '0ms' : '0ms' }} // Removed section delay
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted bottom margin */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in"> {/* Responsive heading */}
+        <div className={cn(
+            "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+           )}
+           style={{ transitionDelay: isVisible ? '100ms' : '0ms' }}
+        > {/* Adjusted bottom margin, conditional animation */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary"> {/* Responsive heading */}
             Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '150ms' }}>
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80">
             Conheça as características únicas de <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> e <strong className="font-semibold text-foreground">Angiospermas</strong>.
           </p>
         </div>
@@ -128,9 +134,10 @@ export function PlantGroups() {
               className={cn(
                   "flex flex-col overflow-hidden shadow-lg border-border/50 hover:shadow-xl transition-all duration-300 ease-in-out hover:border-primary/60 hover:-translate-y-1.5 group bg-card hover:scale-[1.02]", // Added hover:scale
                   // Apply staggered fade-in to cards once section is visible
-                  isVisible ? "animate-fade-in" : "opacity-0"
+                  "transition-opacity-transform duration-700 ease-out",
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
-              style={{ animationDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
+              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
             >
               <CardHeader className="pb-3 sm:pb-4 pt-4 sm:pt-5 px-4 sm:px-6"> {/* Responsive padding */}
                 <CardTitle className="text-lg sm:text-xl md:text-2xl font-bold text-primary">{group.commonName}</CardTitle> {/* Responsive text */}
@@ -176,14 +183,14 @@ export function PlantGroups() {
                      </Button>
                    </DialogTrigger>
                    <DialogContent className="w-[95vw] sm:max-w-3xl lg:max-w-5xl max-h-[90svh] flex flex-col p-0"> {/* Responsive width, slightly larger max-width */}
-                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Responsive padding */}
-                        <div>
-                           <DialogTitle className="text-base sm:text-lg md:text-2xl text-primary">{group.commonName}</DialogTitle> {/* Responsive text size */}
-                           <DialogDescription className="italic mt-0.5 sm:mt-1 text-xs sm:text-sm">{group.scientificName}</DialogDescription> {/* Responsive text size and margin */}
+                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center shrink-0"> {/* Responsive padding, added shrink-0 */}
+                        <div className="flex-grow min-w-0"> {/* Allow title to shrink */}
+                           <DialogTitle className="text-base sm:text-lg md:text-2xl text-primary truncate">{group.commonName}</DialogTitle> {/* Responsive text size, truncate */}
+                           <DialogDescription className="italic mt-0.5 sm:mt-1 text-xs sm:text-sm truncate">{group.scientificName}</DialogDescription> {/* Responsive text size and margin, truncate */}
                         </div>
                         {/* Explicit Close Button */}
-                        <DialogClose asChild>
-                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
+                        <DialogClose asChild className="ml-2 shrink-0"> {/* Added margin left and shrink-0 */}
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8"> {/* Responsive size */}
                             <CircleX className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Changed to CircleX */}
                             <span className="sr-only">Fechar</span>
                           </Button>
@@ -198,12 +205,15 @@ export function PlantGroups() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-10 md:mt-12 max-w-3xl mx-auto animate-fade-in" style={{ animationDelay: `${150 + plantGroupsData.length * 150 + 100}ms` }}> {/* Responsive margin and text size */}
-             Cada grupo apresenta uma vasta <i className="text-foreground/90">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
+         <p className={cn(
+             "text-center text-xs sm:text-sm text-muted-foreground mt-10 md:mt-12 max-w-3xl mx-auto transition-opacity-transform duration-700 ease-out",
+             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}
+            style={{ transitionDelay: isVisible ? `${150 + plantGroupsData.length * 150 + 100}ms` : '0ms' }}
+         > {/* Responsive margin and text size, conditional animation */}
+             Cada grupo apresenta uma vasta <i className="text-foreground/90 dark:text-foreground/85">diversidade interna</i>. As características aqui resumem os <strong className="font-semibold text-foreground">traços gerais distintivos</strong>.
          </p>
       </div>
     </section>
   );
 }
-
-    

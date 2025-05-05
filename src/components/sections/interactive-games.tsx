@@ -61,7 +61,7 @@ export function InteractiveGames() {
               observer.unobserve(currentRef);
           }
       };
-  }, []);
+  }, []); // Keep dependencies empty
 
   return (
     <section
@@ -74,12 +74,17 @@ export function InteractiveGames() {
       style={{ transitionDelay: isVisible ? '0ms' : '0ms' }} // Removed delay for section, applied to children
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
-           <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '50ms' : '0ms' }}/> {/* Responsive size, conditional animation delay */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: isVisible ? '150ms' : '0ms' }}> {/* Responsive heading, conditional animation delay */}
+        <div className={cn(
+            "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+           )}
+           style={{ transitionDelay: isVisible ? '50ms' : '0ms' }}
+        > {/* Adjusted margin, conditional animation */}
+           <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4"/> {/* Responsive size, removed animation class */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary"> {/* Responsive heading */}
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}> {/* Responsive text, adjusted opacity, conditional animation delay */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90"> {/* Responsive text, adjusted opacity */}
             Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90 dark:text-foreground/85">desafiadora</i>!
           </p>
         </div>
@@ -92,9 +97,10 @@ export function InteractiveGames() {
                   "flex flex-col items-center text-center p-4 sm:p-6 shadow-md bg-card transition-all duration-300 ease-in-out group", // Responsive padding
                   "hover:shadow-lg hover:-translate-y-1 hover:border-primary/40 border border-transparent hover:scale-[1.03]", // Adjusted hover effect
                   // Apply staggered fade-in to game cards once section is visible
-                  isVisible ? "animate-fade-in" : "opacity-0"
+                   "transition-opacity-transform duration-700 ease-out",
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
               )}
-              style={{ animationDelay: isVisible ? `${300 + index * 150}ms` : '0ms' }} // Stagger animation delay relative to section
+              style={{ transitionDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Stagger animation delay relative to section
             >
               <CardHeader className="p-0 mb-3 sm:mb-4"> {/* Responsive margin */}
                  <div className="p-2.5 sm:p-3 rounded-full bg-accent text-accent-foreground mb-2.5 sm:mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale, responsive padding */}
@@ -150,7 +156,12 @@ export function InteractiveGames() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 animate-fade-in" style={{ animationDelay: isVisible ? `${300 + gamesData.length * 150 + 100}ms` : '0ms' }}> {/* Delayed paragraph fade-in, responsive margin and text */}
+         <p className={cn(
+             "text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 transition-opacity-transform duration-700 ease-out",
+             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+            )}
+            style={{ transitionDelay: isVisible ? `${150 + gamesData.length * 150 + 100}ms` : '0ms' }}
+         > {/* Delayed paragraph fade-in, responsive margin and text, conditional animation */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>
@@ -158,5 +169,3 @@ export function InteractiveGames() {
   );
 }
 
-
-```]></content>

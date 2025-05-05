@@ -11,7 +11,7 @@ function formatText(text: string): string {
   if (!text) return '';
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80">$1</em>') // Use <em> for italics
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80 dark:text-foreground/85">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -127,19 +127,19 @@ export function EvolutionTimeline() {
                 observer.unobserve(currentRef);
             }
         };
-    }, []);
+    }, []); // Keep dependencies empty as observer setup needs to run only once
 
   return (
     <section id="evolution" className="py-12 md:py-20 lg:py-24 bg-muted/40" ref={sectionRef}> {/* Adjusted padding */}
       <div className="container px-4 md:px-6">
         <div className={cn(
-                "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity duration-1000 ease-out", // Adjusted margin, increased duration
-                 isVisible ? "opacity-100" : "opacity-0"
+                "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out", // Adjusted margin, increased duration
+                 isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
              )}
              style={{ transitionDelay: isVisible ? '100ms' : '0ms' }} // Adjusted section fade-in delay
         >
            <Dna className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-primary mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading, ensure foreground */}
             A Jornada <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
           <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90"> {/* Responsive text, adjusted opacity */}
@@ -159,7 +159,7 @@ export function EvolutionTimeline() {
                     <div
                       key={event.id}
                       className={cn(
-                        "relative flex items-center w-full transition-all duration-1000 ease-out transform", // Base transition classes, duration 1000ms
+                        "relative flex items-center w-full transition-all duration-700 ease-out transform", // Base transition classes, duration 700ms
                         // Apply animation based on visibility
                         isVisible ? `opacity-100 translate-y-0 translate-x-0` : 'opacity-0',
                          // Initial position for animation based on side
@@ -169,7 +169,7 @@ export function EvolutionTimeline() {
                          "flex-col md:flex-row",
                          isLeft ? "md:justify-start" : "md:justify-end" // Use justify for positioning card container
                       )}
-                      style={{ transitionDelay: isVisible ? `${250 + index * 200}ms` : '0ms' }} // Adjusted stagger delay to 200ms
+                      style={{ transitionDelay: isVisible ? `${200 + index * 150}ms` : '0ms' }} // Adjusted stagger delay to 150ms
                     >
                         {/* Card Container Wrapper - Needed for correct alternating layout */}
                         <div className={cn(
@@ -220,7 +220,7 @@ export function EvolutionTimeline() {
                              isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                              'transition-all duration-500 ease-out'
                             )}
-                            style={{ transitionDelay: isVisible ? `${250 + index * 200 + 150}ms` : '0ms' }} // Delay slightly after card
+                            style={{ transitionDelay: isVisible ? `${200 + index * 150 + 150}ms` : '0ms' }} // Delay slightly after card
                             aria-hidden="true">
                         </div>
 
@@ -234,4 +234,11 @@ export function EvolutionTimeline() {
 
                     </div>
                 );
-            
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+

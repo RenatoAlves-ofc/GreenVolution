@@ -27,7 +27,7 @@ function formatText(text: string): string {
   if (!text) return '';
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="text-foreground/90">$1</em>') // Use <em> for italics
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/90 dark:text-foreground/85">$1</em>') // Use <em> for italics with adjusted dark mode contrast
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -137,7 +137,7 @@ const plantOfTheDayData: PlantOfTheDay[] = [
     scientificName: 'Bromeliaceae',
     message: '<strong class="font-semibold">Adapte-se</strong> ao ambiente, como a Bromélia que encontra água nas alturas. Use sua __inteligência para superar desafios!__',
    },
-    {
+   {
     name: 'Cacto (Cactaceae)',
     scientificName: 'Cactaceae',
     message: '<strong class="font-semibold">Conserve sua energia</strong>, como o Cacto no deserto. __Use seus recursos com sabedoria!__',
@@ -255,19 +255,24 @@ export function CuriositiesPlantOfTheDay() {
       style={{ transitionDelay: isVisible ? '300ms' : '0ms' }} // Section fade-in delay, using transitionDelay
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
+        <div className={cn(
+            "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity-transform duration-700 ease-out",
+            isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+           )}
+           style={{ transitionDelay: isVisible ? '100ms' : '0ms' }}
+        > {/* Adjusted margin, conditional animation */}
            {/* Simplified Heading */}
-           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/> {/* Responsive size, conditional animation delay */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Use foreground, conditional animation delay */}
+           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size, removed animation class */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Use foreground */}
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text, adjusted opacity, conditional animation delay */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90"> {/* Responsive text, adjusted opacity */}
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay and margin, conditional animation delay */}
+        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '200ms' : '0ms' }}> {/* Adjusted delay and margin, conditional animation */}
           <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin, ensure text-foreground */}
              <CalendarHeart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
@@ -296,7 +301,7 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Curiosities Grid */}
-        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay, conditional animation delay */}
+        <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' }}> {/* Adjusted delay, conditional animation */}
            <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text, ensure text-foreground */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
@@ -311,9 +316,10 @@ export function CuriositiesPlantOfTheDay() {
                 <Card key={`${curiosity.title}-${index}`} className={cn(
                     "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card hover:scale-[1.03]", // Added hover scale
                      // Apply staggered fade-in to curiosity cards once section is visible
-                    isVisible ? "animate-fade-in" : "opacity-0"
+                     "transition-opacity-transform duration-700 ease-out",
+                     isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                    )}
-                   style={{ animationDelay: isVisible ? `${900 + index * 120}ms` : '0ms' }} // Adjusted stagger animation delay
+                   style={{ animationDelay: isVisible ? `${350 + index * 100}ms` : '0ms', transitionDelay: isVisible ? `${350 + index * 100}ms` : '0ms' }} // Adjusted stagger animation delay
                 >
                     <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
                       <curiosity.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary transition-colors duration-300 group-hover:text-accent shrink-0" /> {/* Responsive icon size, Added shrink-0 */}
@@ -347,8 +353,3 @@ export function CuriositiesPlantOfTheDay() {
     </section>
   );
 }
-
-
-```]></content>
-  </change>
-  <
