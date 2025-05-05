@@ -156,7 +156,7 @@ body {
    }
 
   /* Responsive Heading Sizes & Margins */
-  h1 { @apply text-4xl sm:text-5xl lg:text-6xl mb-4 md:mb-6; } /* Base size, adjusted margins */
+  h1 { @apply text-4xl sm:text-5xl lg:text-6xl xl:text-7xl mb-4 md:mb-6; } /* Base size, adjusted margins */
   h2 { @apply text-3xl sm:text-4xl mt-10 mb-4 md:mt-12 md:mb-6; } /* Base size, adjusted margins */
   h3 { @apply text-2xl sm:text-3xl mt-8 mb-3 md:mt-10 md:mb-4; } /* Base size, adjusted margins */
   h4 { @apply text-xl sm:text-2xl mt-6 mb-2 md:mt-8 md:mb-3; } /* Base size, adjusted margins */
@@ -251,9 +251,9 @@ body {
    animation: subtle-pulse 2.5s ease-in-out infinite;
 }
 
-/* Smooth transition for general elements */
+/* Smooth transition for general elements - Increased default duration */
 button, a, input, select, textarea, .transition-smooth {
-  @apply transition-all duration-250 ease-in-out; /* Standardized duration */
+  @apply transition-all duration-300 ease-in-out; /* Standardized duration - increased to 300ms */
 }
 
 /* Specific smooth opacity/transform transition */
@@ -262,3 +262,5 @@ button, a, input, select, textarea, .transition-smooth {
     transition-timing-function: ease-out;
     transition-duration: 700ms;
 }
+
+    
