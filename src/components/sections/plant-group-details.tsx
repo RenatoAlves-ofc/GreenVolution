@@ -5,7 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CheckCircle, HelpCircle, XCircle, Lightbulb, Atom, Recycle, MapPin, Users, Dna, Info, Milestone, Leaf, Brain, Loader2, ArrowRight, BookOpen } from 'lucide-react';
+import { CheckCircle, HelpCircle, CircleX, Lightbulb, Atom, Recycle, MapPin, Users, Dna, Info, Milestone, Leaf, Brain, Loader2, ArrowRight, BookOpen } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { PlantGroupData, LifeCycleStep } from '@/types/plant-group-types'; // Import types
 
@@ -406,7 +406,7 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                         aria-pressed={selectedAnswer === option}
                       >
                          {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-green-700 dark:text-green-400"/>} {/* Responsive icon and margin */}
-                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-red-700 dark:text-red-400"/>} {/* Responsive icon and margin */}
+                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <CircleX className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-red-700 dark:text-red-400"/>} {/* Responsive icon and margin */}
                          {/* Use a placeholder div for consistent alignment when no icon is shown */}
                          {!showFeedback && <div className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 w-4 shrink-0" />} {/* Responsive placeholder */}
 
@@ -458,4 +458,11 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                         Tentar Novamente
                     </Button>
                  )}
-             
+             </CardFooter>
+          </Card>
+        </TabsContent>
+
+      </Tabs>
+    </div>
+  );
+}

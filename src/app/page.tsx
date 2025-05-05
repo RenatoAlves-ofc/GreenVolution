@@ -18,4 +18,8 @@ export default function Home() {
         <CuriositiesPlantOfTheDay />
         <InteractiveGames />
         <EducationalChatbot />
-      </main
+      </main>
+      <Footer />
+    </div>
+  );
+}

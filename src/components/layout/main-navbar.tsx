@@ -247,9 +247,3 @@ export const scrollToSection = (
   }
 };
 
-
-
-```]></content>
-  </change>
-  <change>
-    <file>src/components/layout
