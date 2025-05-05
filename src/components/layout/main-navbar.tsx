@@ -53,12 +53,12 @@ function ThemeToggleButton() {
     >
       {/* Animated Sun Icon - Smoother transition */}
        <Sun className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Increased duration, eased timing
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-out", // Increased duration, eased timing
           theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0' // Animate in/out
        )}/>
        {/* Animated Moon Icon - Smoother transition */}
        <Moon className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-in-out", // Increased duration, eased timing
+          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-out", // Increased duration, eased timing
           theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0' // Animate in/out
         )}/>
       <span className="sr-only">Toggle theme</span>
@@ -225,6 +225,7 @@ export const scrollToSection = (
        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
        const offsetPosition = elementPosition - navbarHeight - 24; // Add 24px padding below navbar
 
+       // This already uses the browser's native smooth scrolling
        window.scrollTo({
           top: offsetPosition,
           behavior: 'smooth'
@@ -241,3 +242,4 @@ export const scrollToSection = (
       console.error(`Invalid selector for scroll target: ${validId}`, e);
   }
 };
+
