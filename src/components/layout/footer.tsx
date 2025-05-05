@@ -2,9 +2,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Leaf, Share2, Copy, QrCode, Check } from "lucide-react";
+import { Leaf, Share2, Copy, QrCode, Check, Expand } from "lucide-react";
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'; // Added Dialog imports
 import QRCode from 'qrcode.react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -15,6 +16,7 @@ export function Footer() {
   const [copied, setCopied] = useState(false);
   const [isQrVisible, setIsQrVisible] = useState(false);
   const [popoverOpen, setPopoverOpen] = useState(false);
+  const [qrDialogOpen, setQrDialogOpen] = useState(false); // State for QR Dialog
   const { toast } = useToast();
   const currentYear = new Date().getFullYear();
 
@@ -77,14 +79,36 @@ export function Footer() {
                    {isQrVisible ? 'Esconder QR Code' : 'Mostrar QR Code'}
                  </Button>
                  {isQrVisible && currentUrl && (
-                   <div className="p-4 bg-background rounded-md flex justify-center items-center border">
-                     <QRCode
-                       value={currentUrl}
-                       size={128} // Adjust size as needed
-                       level={"H"} // Error correction level
-                       includeMargin={true}
-                     />
-                   </div>
+                  <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
+                    <DialogTrigger asChild>
+                      <div className="relative p-2 bg-background rounded-md flex justify-center items-center border cursor-pointer group">
+                        <QRCode
+                          value={currentUrl}
+                          size={96} // Smaller size in popover
+                          level={"H"}
+                          includeMargin={false}
+                        />
+                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md">
+                          <Expand className="h-6 w-6 text-white" />
+                        </div>
+                        <span className="sr-only">Ampliar QR Code</span>
+                      </div>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[300px] p-6 flex flex-col items-center">
+                       <DialogHeader className="mb-4">
+                          <DialogTitle className="text-center">QR Code da Página</DialogTitle>
+                       </DialogHeader>
+                       <div className="p-4 bg-white rounded-lg border shadow-md">
+                         <QRCode
+                            value={currentUrl}
+                            size={256} // Larger size in dialog
+                            level={"H"}
+                            includeMargin={true}
+                         />
+                       </div>
+                       <p className="text-xs text-muted-foreground mt-4 text-center break-all">{currentUrl}</p>
+                    </DialogContent>
+                  </Dialog>
                  )}
               </PopoverContent>
             </Popover>
