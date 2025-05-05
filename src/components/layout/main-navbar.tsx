@@ -31,11 +31,12 @@ function ThemeToggleButton() {
     setTheme(theme === 'light' ? 'dark' : 'light');
   };
 
-  // Render a placeholder button server-side or before mount
+  // Render a placeholder button server-side or before mount to avoid hydration mismatch
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" disabled className="h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0"> {/* Added shrink-0 */}
+      <Button variant="ghost" size="icon" disabled className="h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0">
         <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
+         <span className="sr-only">Carregando tema...</span>
       </Button>
     );
   }
@@ -171,7 +172,7 @@ export function MainNavbar() {
                   </Link>
                   {/* Explicit Close Button */}
                   <SheetClose asChild>
-                    <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
+                    <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
                       <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                       <span className="sr-only">Fechar</span>
                     </Button>
@@ -243,3 +244,5 @@ export const scrollToSection = (
       console.error(`Invalid selector for scroll target: ${validId}`, e);
   }
 };
+
+    

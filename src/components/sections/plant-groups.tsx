@@ -11,8 +11,8 @@ import {
   Droplets,
   Sprout,
   Info,
-  CheckCircle2,
-  XCircle,
+  CheckCircle, // Changed from CheckCircle2
+  CircleX, // Changed from XCircle
   BookOpen,
   CalendarDays, // Changed from Info for Dominant Phase
   MapPin, // Keep for Habitat
@@ -48,7 +48,7 @@ const renderFeature = (label: string, icon: React.ElementType, value: boolean | 
     let valueAlignment = 'justify-self-end text-right'; // Default alignment for badge/text
 
     if (typeof value === 'boolean') {
-        displayValue = value ? <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-500 shrink-0" /> : <XCircle className="w-4 h-4 sm:w-5 sm:h-5 text-red-600 dark:text-red-500 shrink-0" />; // Responsive icon size
+        displayValue = value ? <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-500 shrink-0" /> : <CircleX className="w-4 h-4 sm:w-5 sm:h-5 text-red-600 dark:text-red-500 shrink-0" />; // Responsive icon size, // Use CircleX and CircleCheck
         valueColor = value ? 'text-green-700 dark:text-green-400' : 'text-red-700 dark:text-red-400';
         valueAlignment = 'justify-self-center'; // Center icons
     } else {
@@ -184,7 +184,7 @@ export function PlantGroups() {
                         {/* Explicit Close Button */}
                         <DialogClose asChild>
                           <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
-                            <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
+                            <CircleX className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Changed to CircleX */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                         </DialogClose>
@@ -205,3 +205,5 @@ export function PlantGroups() {
     </section>
   );
 }
+
+    

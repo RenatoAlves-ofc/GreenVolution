@@ -1,10 +1,12 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Lightbulb, Award, Droplet, Bone, CalendarHeart, RefreshCw } from 'lucide-react';
+import { Lightbulb, Award, Droplet, Bone, CalendarHeart, RefreshCw, CircleHelp, Leaf } from 'lucide-react'; // Using CircleHelp instead of Bone for carnivourous plants
+import { Skeleton } from '@/components/ui/skeleton'; // Import Skeleton
 import { cn } from '@/lib/utils';
 
 // Define types for data
@@ -35,7 +37,7 @@ const allCuriositiesData: Curiosity[] = [
   {
     title: 'Plantas Carnívoras',
     fact: 'Evoluíram em solos **pobres em nutrientes**, <strong class="font-semibold">capturando insetos</strong> para obter *nitrogênio*.',
-    icon: Bone,
+    icon: CircleHelp, // Using CircleHelp icon
   },
   {
     title: 'Plantas Medicinais',
@@ -50,7 +52,7 @@ const allCuriositiesData: Curiosity[] = [
    {
     title: 'Plantas do Deserto',
     fact: '<strong class="font-semibold">Cactos</strong> armazenam água nos caules e têm *espinhos* (folhas modificadas) para __reduzir a perda d\'água__.',
-    icon: Droplet,
+    icon: Leaf, // Changed to Leaf icon for relevance
   },
   {
     title: 'Fósseis Vivos',
@@ -167,7 +169,16 @@ export function CuriositiesPlantOfTheDay() {
     const [isRefreshing, setIsRefreshing] = useState(false); // State for refresh animation
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = React.useRef<HTMLDivElement>(null);
+    const [hasMounted, setHasMounted] = useState(false); // Track client mount
 
+    // Ensure randomization happens only client-side
+    useEffect(() => {
+      setHasMounted(true);
+      const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
+      setCurrentPlantIndex(randomIndex);
+      setCurrentPlant(plantOfTheDayData[randomIndex]);
+      refreshCuriosities(); // Initial shuffle on mount
+    }, []);
 
     const shuffleArray = (array: any[]) => {
         let currentIndex = array.length, randomIndex;
@@ -181,6 +192,7 @@ export function CuriositiesPlantOfTheDay() {
     };
 
     const refreshCuriosities = () => {
+      if (!hasMounted) return; // Don't run shuffle on server
       setIsRefreshing(true); // Start animation
       // Add a small delay for visual feedback before changing content
       setTimeout(() => {
@@ -216,19 +228,13 @@ export function CuriositiesPlantOfTheDay() {
         };
     }, []);
 
-
+    // Update currentPlant when index changes (useful if we add next/prev plant functionality later)
+    // This should also run only after mounting to prevent hydration issues if index changes server-side vs client-side
     useEffect(() => {
-        // Select a random plant on initial client load to avoid hydration mismatch
-        const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
-        setCurrentPlantIndex(randomIndex);
-        setCurrentPlant(plantOfTheDayData[randomIndex]);
-        refreshCuriosities(); // Initial shuffle
-    }, []);
-
-    useEffect(() => {
-        // Update currentPlant when index changes (useful if we add next/prev plant functionality later)
-        setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
-    }, [currentPlantIndex]);
+        if (hasMounted) {
+           setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
+        }
+    }, [currentPlantIndex, hasMounted]);
 
 
   return (
@@ -239,33 +245,33 @@ export function CuriositiesPlantOfTheDay() {
           "py-12 md:py-20 lg:py-24 bg-background transition-opacity duration-1000 ease-out", // Adjusted padding
            isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
-      style={{ animationDelay: isVisible ? '300ms' : '0ms' }} // Section fade-in delay
+      style={{ transitionDelay: isVisible ? '300ms' : '0ms' }} // Section fade-in delay, using transitionDelay
     >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
            {/* Simplified Heading */}
-           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 mx-auto text-accent mb-2 md:mb-3 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/> {/* Responsive size */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Use foreground */}
+           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '350ms' : '0ms' }}/> {/* Responsive size, conditional animation delay */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Use foreground, conditional animation delay */}
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text, adjusted opacity */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text, adjusted opacity, conditional animation delay */}
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay and margin */}
+        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay and margin, conditional animation delay */}
           <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin, ensure text-foreground */}
              <CalendarHeart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
-          {currentPlant ? (
+           {hasMounted && currentPlant ? ( // Render only after mount and if currentPlant is available
             <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]"> {/* Added hover scale */}
               <div className="p-5 sm:p-6 md:p-8"> {/* Increased padding */}
                 <CardTitle as="h4" className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-1.5 text-foreground">{currentPlant.name}</CardTitle> {/* Responsive text */}
                 <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription> {/* Responsive text */}
                 {/* Use prose for better text formatting */}
                 <div
-                    className="text-sm sm:text-base text-foreground/90 dark:text-foreground/90 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Responsive prose, adjusted opacity
+                    className="text-base text-foreground/90 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Adjusted opacity, removed sm:text-base for global consistency
                     dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
                 />
               </div>
@@ -273,27 +279,27 @@ export function CuriositiesPlantOfTheDay() {
           ) : (
              <Card className="max-w-2xl mx-auto animate-pulse bg-muted/50">
                 <div className="p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4"> {/* Responsive padding and spacing */}
-                    <div className="h-5 sm:h-6 bg-muted rounded w-3/4"></div>
-                    <div className="h-3 sm:h-4 bg-muted rounded w-1/2"></div>
-                    <div className="h-3 sm:h-4 bg-muted rounded w-full"></div>
-                    <div className="h-3 sm:h-4 bg-muted rounded w-5/6"></div>
+                    <Skeleton className="h-6 bg-muted rounded w-3/4"/>
+                    <Skeleton className="h-4 bg-muted rounded w-1/2"/>
+                    <Skeleton className="h-4 bg-muted rounded w-full"/>
+                    <Skeleton className="h-4 bg-muted rounded w-5/6"/>
                 </div>
              </Card>
           )}
         </div>
 
         {/* Curiosities Grid */}
-        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay */}
-          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
+        <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay, conditional animation delay */}
+           <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text, ensure text-foreground */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
-             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing}> {/* Responsive size */}
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing || !hasMounted}> {/* Responsive size, disable until mounted */}
                 <RefreshCw className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground", isRefreshing && "animate-spin")} /> {/* Responsive icon size */}
              </Button>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"> {/* Responsive gap */}
-            {visibleCuriosities.length > 0 ? (
+            {hasMounted && visibleCuriosities.length > 0 ? ( // Render only after mount
                 visibleCuriosities.map((curiosity, index) => (
                 <Card key={`${curiosity.title}-${index}`} className={cn(
                     "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card hover:scale-[1.03]", // Added hover scale
@@ -313,16 +319,16 @@ export function CuriositiesPlantOfTheDay() {
                 </Card>
                 ))
             ) : (
-                // Loading skeletons
+                // Loading skeletons (can show these before mount too)
                 Array.from({ length: NUMBER_OF_VISIBLE_CURIOSITIES }).map((_, index) => (
                     <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse bg-muted/50">
                         <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
-                            <div className="w-4 h-4 sm:w-5 sm:h-5 bg-muted rounded-full"></div>
-                            <div className="h-4 sm:h-5 bg-muted rounded w-3/4"></div>
+                            <Skeleton className="w-5 h-5 rounded-full"/>
+                            <Skeleton className="h-5 w-3/4"/>
                         </CardHeader>
                         <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4 space-y-1.5 sm:space-y-2"> {/* Responsive padding and space */}
-                            <div className="h-3 sm:h-4 bg-muted rounded w-full"></div>
-                            <div className="h-3 sm:h-4 bg-muted rounded w-5/6"></div>
+                            <Skeleton className="h-4 w-full"/>
+                            <Skeleton className="h-4 w-5/6"/>
                         </CardContent>
                     </Card>
                 ))
@@ -334,3 +340,5 @@ export function CuriositiesPlantOfTheDay() {
     </section>
   );
 }
+
+    

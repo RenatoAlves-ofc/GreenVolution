@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Send, MessageSquare, Bot, User, Loader2, X, Minus } from 'lucide-react';
 import { askBot, type AskBotInput, type AskBotOutput } from '@/ai/flows/educational-chatbot';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Skeleton } from '@/components/ui/skeleton'; // Import Skeleton
 import { cn } from '@/lib/utils';
 
 type Message = {
@@ -38,9 +39,12 @@ export function EducationalChatbot() {
   const viewportRef = useRef<HTMLDivElement>(null); // Ref for the viewport
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = React.useRef<HTMLDivElement>(null);
+  const [hasMounted, setHasMounted] = useState(false); // State to track client mount
 
 
   useEffect(() => {
+      setHasMounted(true); // Set mounted state on client
+
       const observer = new IntersectionObserver(
           (entries) => {
               entries.forEach((entry) => {
@@ -173,72 +177,81 @@ export function EducationalChatbot() {
 
             {/* Chat Content & Messages - Scrollable */}
             <CardContent className="p-0 flex-grow overflow-hidden"> {/* Allow content to grow and hide overflow */}
-              <ScrollArea className="h-full thin-scrollbar" viewportRef={viewportRef}> {/* Pass viewportRef here, added thin scrollbar */}
-                <div className="space-y-3 sm:space-y-4 px-3 py-3 sm:px-4 sm:py-4"> {/* Responsive padding and spacing */}
-                  {/* Initial Bot Message */}
-                  {messages.length === 0 && (
-                    <div className="flex items-start gap-2 sm:gap-3 animate-fade-in">
-                      <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
-                         <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
-                      </Avatar>
-                      <div className="bg-muted rounded-lg p-2.5 sm:p-3.5 max-w-[85%] shadow-sm"> {/* Responsive padding */}
-                        <p className="text-xs sm:text-sm text-muted-foreground">Olá! Sou o GreenBot. Pergunte-me sobre os 4 principais grupos de plantas: <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> ou <strong className="font-semibold text-foreground">Angiospermas</strong>!</p> {/* Responsive text */}
-                      </div>
-                    </div>
-                  )}
-                  {/* Rendered Messages */}
-                  {messages.map((message) => (
-                    <div
-                      key={message.id}
-                      className={cn(
-                        'flex items-end gap-2 sm:gap-2.5 animate-fade-in', // Responsive gap
-                        message.sender === 'user' ? 'justify-end' : 'justify-start'
-                      )}
-                      style={{ animationDuration: '350ms' }} // Slightly longer message fade-in
-                    >
-                      {/* Bot Avatar */}
-                      {message.sender === 'bot' && (
+              {hasMounted ? ( // Conditionally render ScrollArea only on client
+                <ScrollArea className="h-full thin-scrollbar" viewportRef={viewportRef}> {/* Pass viewportRef here, added thin scrollbar */}
+                  <div className="space-y-3 sm:space-y-4 px-3 py-3 sm:px-4 sm:py-4"> {/* Responsive padding and spacing */}
+                    {/* Initial Bot Message */}
+                    {messages.length === 0 && (
+                      <div className="flex items-start gap-2 sm:gap-3 animate-fade-in">
                         <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
                           <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
                         </Avatar>
-                      )}
-                      {/* Message Bubble */}
+                        <div className="bg-muted rounded-lg p-2.5 sm:p-3.5 max-w-[85%] shadow-sm"> {/* Responsive padding */}
+                          <p className="text-xs sm:text-sm text-muted-foreground">Olá! Sou o GreenBot. Pergunte-me sobre os 4 principais grupos de plantas: <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> ou <strong className="font-semibold text-foreground">Angiospermas</strong>!</p> {/* Responsive text */}
+                        </div>
+                      </div>
+                    )}
+                    {/* Rendered Messages */}
+                    {messages.map((message) => (
                       <div
+                        key={message.id}
                         className={cn(
-                          'rounded-lg p-2 sm:p-3 max-w-[85%] shadow-sm break-words', // Responsive padding
-                          message.sender === 'user'
-                            ? 'bg-primary text-primary-foreground'
-                            : 'bg-muted text-muted-foreground'
+                          'flex items-end gap-2 sm:gap-2.5 animate-fade-in', // Responsive gap
+                          message.sender === 'user' ? 'justify-end' : 'justify-start'
                         )}
+                        style={{ animationDuration: '350ms' }} // Slightly longer message fade-in
                       >
-                        {/* Use dangerouslySetInnerHTML for bot messages */}
-                        {message.sender === 'bot' ? (
-                            <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose
-                        ) : (
-                            <p className="text-xs sm:text-sm">{message.text}</p> // Responsive text
+                        {/* Bot Avatar */}
+                        {message.sender === 'bot' && (
+                          <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
+                            <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
+                          </Avatar>
+                        )}
+                        {/* Message Bubble */}
+                        <div
+                          className={cn(
+                            'rounded-lg p-2 sm:p-3 max-w-[85%] shadow-sm break-words', // Responsive padding
+                            message.sender === 'user'
+                              ? 'bg-primary text-primary-foreground'
+                              : 'bg-muted text-muted-foreground'
+                          )}
+                        >
+                          {/* Use dangerouslySetInnerHTML for bot messages */}
+                          {message.sender === 'bot' ? (
+                              <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose
+                          ) : (
+                              <p className="text-xs sm:text-sm">{message.text}</p> // Responsive text
+                          )}
+                        </div>
+                        {/* User Avatar */}
+                        {message.sender === 'user' && (
+                          <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border shrink-0"> {/* Responsive avatar */}
+                          <AvatarFallback><User size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
+                          </Avatar>
                         )}
                       </div>
-                      {/* User Avatar */}
-                      {message.sender === 'user' && (
-                        <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border shrink-0"> {/* Responsive avatar */}
-                         <AvatarFallback><User size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
+                    ))}
+                    {/* Loading Indicator */}
+                    {isLoading && (
+                      <div className="flex items-start gap-2 sm:gap-3 animate-fade-in">
+                        <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
+                          <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
                         </Avatar>
-                      )}
-                    </div>
-                  ))}
-                   {/* Loading Indicator */}
-                   {isLoading && (
-                    <div className="flex items-start gap-2 sm:gap-3 animate-fade-in">
-                      <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
-                         <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
-                      </Avatar>
-                      <div className="bg-muted rounded-lg p-2.5 sm:p-3 max-w-[80%]">
-                        <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin text-primary" /> {/* Responsive icon */}
+                        <div className="bg-muted rounded-lg p-2.5 sm:p-3 max-w-[80%]">
+                          <Loader2 className="w-4 h-4 sm:w-5 sm:h-5 animate-spin text-primary" /> {/* Responsive icon */}
+                        </div>
                       </div>
-                    </div>
-                   )}
+                    )}
+                  </div>
+                </ScrollArea>
+              ) : (
+                // Placeholder or loading state until mounted
+                <div className="p-4 space-y-4">
+                  <Skeleton className="h-16 w-full" />
+                  <Skeleton className="h-10 w-3/4" />
+                  <Skeleton className="h-10 w-1/2 ml-auto" />
                 </div>
-              </ScrollArea>
+              )}
             </CardContent>
 
              {/* Input Form - Non-scrollable */}
@@ -249,11 +262,11 @@ export function EducationalChatbot() {
                   onChange={(e) => setInputValue(e.target.value)}
                   placeholder="Pergunte algo..."
                   className="flex-1 h-9 sm:h-10 text-sm sm:text-base" // Responsive height and text
-                  disabled={isLoading}
+                  disabled={isLoading || !hasMounted} // Disable input until mounted
                   aria-label="Digite sua pergunta"
                   autoComplete="off"
                 />
-                <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim()} className="transition-colors bg-primary hover:bg-primary/90 shrink-0 h-9 w-9 sm:h-10 sm:w-10" aria-label="Enviar mensagem"> {/* Responsive size */}
+                <Button type="submit" size="icon" disabled={isLoading || !inputValue.trim() || !hasMounted} className="transition-colors bg-primary hover:bg-primary/90 shrink-0 h-9 w-9 sm:h-10 sm:w-10" aria-label="Enviar mensagem"> {/* Responsive size */}
                   {isLoading ? <Loader2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 animate-spin" /> : <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />} {/* Responsive icon */}
                   <span className="sr-only">Enviar mensagem</span>
                 </Button>
@@ -276,3 +289,5 @@ export function EducationalChatbot() {
     </section>
   );
 }
+
+    

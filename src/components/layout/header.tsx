@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -15,18 +16,18 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, adjusted delays for ~60 second total duration
+      // Sequence of sections to scroll to, doubled delays for ~120 second total duration
       const sequence = [
-        { id: '#plant-groups', delay: 10000 },
-        { id: '#evolution', delay: 10000 },
-        { id: '#curiosities', delay: 10000 },
-        { id: '#games', delay: 10000 },
-        { id: '#chatbot', delay: 10000 },
-        { id: '#introduction', delay: 10000 } // Return to top
+        { id: '#plant-groups', delay: 20000 },
+        { id: '#evolution', delay: 20000 },
+        { id: '#curiosities', delay: 20000 },
+        { id: '#games', delay: 20000 },
+        { id: '#chatbot', delay: 20000 },
+        { id: '#introduction', delay: 20000 } // Return to top
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 60000ms
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 120000ms
 
       sequence.forEach(item => {
         setTimeout(() => {
@@ -38,7 +39,7 @@ export function Header() {
        // Set timeout to stop animation slightly after the last scroll should have finished
       setTimeout(() => {
          setIsAnimating(false);
-       }, totalScrollDuration + 500); // Add a small buffer
+       }, totalScrollDuration + 1000); // Increased buffer for smoother finish
 
        // Backup timeout to prevent getting stuck in animating state
       setTimeout(() => {
@@ -49,7 +50,7 @@ export function Header() {
             }
             return current;
           });
-       }, totalScrollDuration + 4000); // Increased backup buffer
+       }, totalScrollDuration + 5000); // Increased backup buffer
 
     });
   };
@@ -70,7 +71,7 @@ export function Header() {
       <div className="z-10 space-y-6 sm:space-y-8 max-w-xl md:max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
         <h1
           className={cn(
-              "text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode color to foreground
+              "text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Use foreground for better dark mode contrast
           )}
           style={{ animationDelay: '100ms', '--fade-in-duration': '0.7s' } as React.CSSProperties} // Adjusted delay
         >
@@ -99,9 +100,17 @@ export function Header() {
 
        {/* Optional: decorative elements - Adjusted opacity and position */}
        <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-40 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-       <Leaf className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 md:bottom-12 md:left-16 text-primary/10 dark:text-primary/5 w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1] animate-fade-in" style={{ animationDelay: '600ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size and position */}
-       <Trees className="absolute top-12 right-4 sm:top-16 sm:right-8 md:top-24 md:right-16 text-accent/10 dark:text-accent/5 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out animate-fade-in" style={{ animationDelay: '700ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size and position */}
+       <Leaf
+        className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 md:bottom-12 md:left-16 text-primary/10 dark:text-primary/5 w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1] animate-fade-in"
+        style={{ animationDelay: '600ms', '--fade-in-duration': '1s' } as React.CSSProperties}
+       /> {/* Responsive size and position */}
+       <Trees
+        className="absolute top-12 right-4 sm:top-16 sm:right-8 md:top-24 md:right-16 text-accent/10 dark:text-accent/5 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out animate-fade-in"
+        style={{ animationDelay: '700ms', '--fade-in-duration': '1s' } as React.CSSProperties}
+       /> {/* Responsive size and position */}
 
     </header>
   );
 }
+
+    

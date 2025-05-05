@@ -74,11 +74,11 @@ export function InteractiveGames() {
     >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
-           <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/> {/* Responsive size */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}> {/* Responsive heading */}
+           <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: isVisible ? '50ms' : '0ms' }}/> {/* Responsive size, conditional animation delay */}
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: isVisible ? '150ms' : '0ms' }}> {/* Responsive heading, conditional animation delay */}
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: '250ms' }}> {/* Responsive text */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}> {/* Responsive text, conditional animation delay */}
             Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90">desafiadora</i>!
           </p>
         </div>
@@ -146,10 +146,12 @@ export function InteractiveGames() {
             </Card>
           ))}
         </div>
-         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 animate-fade-in" style={{ animationDelay: `${300 + gamesData.length * 150 + 100}ms` }}> {/* Delayed paragraph fade-in, responsive margin and text */}
+         <p className="text-center text-xs sm:text-sm text-muted-foreground mt-8 md:mt-10 lg:mt-12 animate-fade-in" style={{ animationDelay: isVisible ? `${300 + gamesData.length * 150 + 100}ms` : '0ms' }}> {/* Delayed paragraph fade-in, responsive margin and text */}
             Nossos jogos são projetados para serem educativos e divertidos. Fique atento às novidades!
          </p>
       </div>
     </section>
   );
 }
+
+    
