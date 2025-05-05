@@ -20,8 +20,6 @@ export function Footer() {
   const { toast } = useToast();
   const [currentYear, setCurrentYear] = useState<number | null>(null);
 
-  // Removed useEffect hook that used window.location.href
-
   // Set currentYear only on client side after mount
   useEffect(() => {
     setCurrentYear(new Date().getFullYear());
@@ -118,7 +116,10 @@ export function Footer() {
              {/* QR Code Dialog - Triggered manually */}
               <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
                 {/* DialogTrigger is not needed here as we open it programmatically */}
-                <DialogContent className="w-[90vw] max-w-[300px] sm:max-w-[300px] p-4 sm:p-6 flex flex-col items-center"> {/* Adjusted width and padding */}
+                <DialogContent
+                  hideCloseButton={true} // Hide the default 'X' button
+                  className="w-[90vw] max-w-[300px] sm:max-w-[300px] p-4 sm:p-6 flex flex-col items-center"
+                > {/* Adjusted width and padding */}
                    <DialogHeader className="mb-3 sm:mb-4 w-full"> {/* Adjusted margin, w-full for centering title */}
                       <DialogTitle className="text-center text-base sm:text-lg">QR Code da Página</DialogTitle> {/* Responsive title */}
                    </DialogHeader>
@@ -135,11 +136,6 @@ export function Footer() {
                      />
                    </div>
                    {/* Removed the URL display from the dialog */}
-                   {/*
-                   <p className="text-[10px] sm:text-xs text-muted-foreground mt-3 sm:mt-4 text-center break-all max-w-full px-2">
-                       {currentUrl}
-                   </p>
-                   */}
                    {/* Explicit Close button at the bottom */}
                    <DialogClose asChild>
                        <Button variant="outline" size="sm" className="mt-4 sm:mt-5 w-full sm:w-auto"> {/* Responsive size and margin */}
