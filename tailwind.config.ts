@@ -127,5 +127,7 @@ export default {
       }
     }
   },
-  plugins: [require("tailwindcss-animate")],
+   // Add typography plugin for prose styling
+  plugins: [require("tailwindcss-animate"), require('@tailwindcss/typography')],
 } satisfies Config;
+

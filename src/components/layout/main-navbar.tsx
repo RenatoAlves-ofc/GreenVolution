@@ -234,8 +234,10 @@ export const scrollToSection = (
        });
 
        // Optional: Update URL hash without full navigation (improves accessibility)
-       // Debounce or throttle this if it causes performance issues with the observer
-       // history.pushState(null, '', validId);
+       // Only update hash for non-programmatic scrolls if desired
+       // if (event) {
+       //    history.pushState(null, '', validId);
+       // }
 
     } else {
         console.warn(`Scroll target element not found for id: ${validId}`);
@@ -245,4 +247,9 @@ export const scrollToSection = (
   }
 };
 
-    
+
+
+```]></content>
+  </change>
+  <change>
+    <file>src/components/layout

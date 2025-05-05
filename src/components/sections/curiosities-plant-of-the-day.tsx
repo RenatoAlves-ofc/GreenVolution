@@ -176,9 +176,9 @@ export function CuriositiesPlantOfTheDay() {
       setHasMounted(true);
       const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
       setCurrentPlantIndex(randomIndex);
-      setCurrentPlant(plantOfTheDayData[randomIndex]);
+      // setCurrentPlant is handled by the next useEffect based on currentPlantIndex and hasMounted
       refreshCuriosities(); // Initial shuffle on mount
-    }, []);
+    }, []); // Empty dependency array ensures this runs only once on mount
 
     const shuffleArray = (array: any[]) => {
         let currentIndex = array.length, randomIndex;
@@ -228,13 +228,20 @@ export function CuriositiesPlantOfTheDay() {
         };
     }, []);
 
-    // Update currentPlant when index changes (useful if we add next/prev plant functionality later)
-    // This should also run only after mounting to prevent hydration issues if index changes server-side vs client-side
+    // Update currentPlant when index changes or when component mounts client-side
     useEffect(() => {
         if (hasMounted) {
-           setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
+           // Ensure index is valid before accessing data
+           if (currentPlantIndex >= 0 && currentPlantIndex < plantOfTheDayData.length) {
+                setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
+           } else {
+               // Handle invalid index, perhaps reset to 0 or log error
+               console.warn("Invalid plant index:", currentPlantIndex);
+               setCurrentPlantIndex(0); // Reset to 0 as a fallback
+               setCurrentPlant(plantOfTheDayData[0]);
+           }
         }
-    }, [currentPlantIndex, hasMounted]);
+    }, [currentPlantIndex, hasMounted]); // Dependency array includes hasMounted
 
 
   return (
@@ -271,7 +278,7 @@ export function CuriositiesPlantOfTheDay() {
                 <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription> {/* Responsive text */}
                 {/* Use prose for better text formatting */}
                 <div
-                    className="text-base text-foreground/90 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Adjusted opacity, removed sm:text-base for global consistency
+                    className="text-base text-foreground/90 dark:text-foreground/95 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Adjusted opacity, ensured dark mode has better contrast
                     dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
                 />
               </div>
@@ -341,4 +348,7 @@ export function CuriositiesPlantOfTheDay() {
   );
 }
 
-    
+
+```]></content>
+  </change>
+  <

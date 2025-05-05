@@ -18,9 +18,15 @@ export function Footer() {
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [qrDialogOpen, setQrDialogOpen] = useState(false); // State for QR Dialog
   const { toast } = useToast();
-  const currentYear = new Date().getFullYear();
+  const [currentYear, setCurrentYear] = useState<number | null>(null);
 
   // Removed useEffect hook that used window.location.href
+
+  // Set currentYear only on client side after mount
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
+
 
   const handleCopyLink = async () => {
     if (!currentUrl) return;
@@ -142,11 +148,20 @@ export function Footer() {
               </Dialog>
 
         </div>
-        <p className="text-xs sm:text-sm text-muted-foreground text-center md:text-right"> {/* Responsive text size */}
-          © {currentYear} GreenVolution.bio. Todos os direitos reservados. <br className="sm:hidden"/>
-          Um projeto educacional sobre o fascinante mundo das plantas.
-        </p>
+         <p className="text-xs sm:text-sm text-muted-foreground text-center md:text-right"> {/* Responsive text size */}
+           {currentYear ? (
+             <>
+               © {currentYear} GreenVolution.bio. Todos os direitos reservados. <br className="sm:hidden"/>
+               Um projeto educacional sobre o fascinante mundo das plantas.
+             </>
+           ) : (
+             // Placeholder or loading text before year is available
+             <span>Carregando informações do rodapé...</span>
+           )}
+         </p>
       </div>
     </footer>
   );
 }
+
+```

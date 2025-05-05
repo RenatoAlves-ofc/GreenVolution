@@ -80,17 +80,20 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                 });
 
                  // Update visible step if a valid entry is found and visibility is significant
-                 if (mostVisibleEntry && maxRatio > 0.4) { // Require 40% visibility threshold
+                 if (mostVisibleEntry && maxRatio > 0.5) { // Increased threshold slightly to 50%
                      const stepIndex = parseInt(mostVisibleEntry.target.getAttribute('data-step-index') || '0', 10);
-                     setVisibleStep(prev => prev !== stepIndex ? stepIndex : prev);
+                     // Only update if the step index actually changes
+                     if (stepIndex !== visibleStep) {
+                         setVisibleStep(stepIndex);
+                     }
                  }
             },
             {
                  // Increased threshold array for more granular visibility checks
-                 threshold: [0.4, 0.6, 0.8, 1.0],
+                 threshold: [0.5, 0.7, 0.9, 1.0], // Start threshold at 0.5
                  root: scrollContainerRef.current,
-                 // Reduced rootMargin slightly to ensure focus is more central
-                 rootMargin: "0px -30% 0px -30%"
+                 // Adjusted rootMargin slightly for better centering detection
+                 rootMargin: "0px -35% 0px -35%"
             }
         );
 
@@ -104,7 +107,8 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                 if (item) observer.unobserve(item);
             });
         }
-    }, [groupId, steps]); // Re-run observer setup if groupId or steps change
+        // Dependencies: Re-run observer if steps or groupId change, and include visibleStep to update correctly
+    }, [steps, groupId, visibleStep]);
 
     // --- Dragging Logic ---
     const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -160,8 +164,8 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                                 // Active state: Slightly larger scale, full opacity, strong border
                                 index === visibleStep
                                     ? 'scale-105 opacity-100 shadow-lg border-primary/90'
-                                    // Inactive state: Normal scale, reduced opacity, subtle border, full opacity on hover
-                                    : 'scale-100 opacity-90 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40', // Changed scale-98 to scale-100, opacity-90 to opacity-90
+                                    // Inactive state: Normal scale, slightly reduced opacity, subtle border, full opacity on hover
+                                    : 'scale-100 opacity-85 border-border/30 hover:opacity-100 hover:shadow-md hover:border-primary/40', // Opacity 85 for inactive
                                 // Change cursor only on non-active steps to indicate clickability
                                 index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
                             )}
@@ -179,7 +183,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                             )}>{step.title}</p>
                             <p className={cn(
                                 "text-xs transition-colors duration-300", // Consistent text size
-                                index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/80' // Slightly lighter for inactive
+                                index === visibleStep ? 'text-muted-foreground' : 'text-muted-foreground/70' // Slightly lighter for inactive
                             )}>{step.description}</p>
                         </div>
                         {/* Arrow animation */}
@@ -454,10 +458,4 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                         Tentar Novamente
                     </Button>
                  )}
-             </CardFooter>
-          </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
-  );
-}
+             

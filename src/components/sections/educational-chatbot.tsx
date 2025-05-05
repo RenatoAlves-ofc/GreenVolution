@@ -24,7 +24,7 @@ const formatBotMessage = (text: string): string => {
     // Process markdown-like formatting
     return text
         .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>') // Bold
-        .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>') // Italic
+        .replace(/\*(.*?)\*/g, '<i class="text-foreground/90 dark:text-foreground/85">$1</i>') // Italic with adjusted dark mode contrast
         .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>') // Underline
         .replace(/\n/g, '<br />'); // Newlines
 };
@@ -83,19 +83,19 @@ export function EducationalChatbot() {
 
   // Focus input when chat opens
   useEffect(() => {
-    if (isChatOpen) {
+    if (isChatOpen && hasMounted) { // Ensure focus only happens client-side
       const timer = setTimeout(() => {
         inputRef.current?.focus();
       }, 300); // Delay allows transition to complete
       return () => clearTimeout(timer);
     }
-  }, [isChatOpen]);
+  }, [isChatOpen, hasMounted]);
 
 
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     const text = inputValue.trim();
-    if (!text || isLoading) return;
+    if (!text || isLoading || !hasMounted) return; // Ensure mounted before sending
 
     const userMessage: Message = { id: Date.now().toString(), text, sender: 'user' };
     setMessages((prev) => [...prev, userMessage]);
@@ -118,9 +118,9 @@ export function EducationalChatbot() {
       setMessages((prev) => [...prev, errorMessage]);
     } finally {
       setIsLoading(false);
-       // Refocus input after bot responds
+       // Refocus input after bot responds, ensuring chat is still open
       requestAnimationFrame(() => {
-          if (isChatOpen) {
+          if (isChatOpen && hasMounted) {
              inputRef.current?.focus();
           }
       });
@@ -218,7 +218,7 @@ export function EducationalChatbot() {
                         >
                           {/* Use dangerouslySetInnerHTML for bot messages */}
                           {message.sender === 'bot' ? (
-                              <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose
+                              <div className="text-xs sm:text-sm prose prose-xs sm:prose-sm dark:prose-invert max-w-none prose-p:my-1 prose-strong:text-foreground dark:prose-strong:text-foreground prose-em:text-foreground/90 dark:prose-em:text-foreground/90 prose-u:decoration-accent" dangerouslySetInnerHTML={{ __html: formatBotMessage(message.text) }} /> // Responsive text/prose, custom prose styles
                           ) : (
                               <p className="text-xs sm:text-sm">{message.text}</p> // Responsive text
                           )}
@@ -279,10 +279,10 @@ export function EducationalChatbot() {
              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary mb-3 sm:mb-4"> {/* Responsive heading */}
                 Tem <span className="underline decoration-accent decoration-2 underline-offset-4">Dúvidas?</span>
              </h2>
-             <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 max-w-2xl mx-auto mb-6 sm:mb-8"> {/* Responsive text and margin */}
+             <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 max-w-2xl mx-auto mb-6 sm:mb-8"> {/* Responsive text and margin, adjusted opacity */}
                 Utilize nosso <strong className="font-semibold text-foreground">Chatbot Educativo</strong> clicando no ícone <MessageSquare className="inline-block w-4 h-4 sm:w-5 sm:h-5 text-accent align-middle mx-0.5 sm:mx-1"/> no canto inferior direito para tirar suas dúvidas sobre os grupos vegetais! {/* Responsive icon and margin */}
              </p>
-             <p className="text-muted-foreground text-sm sm:text-base">Exemplos: "<i className="text-foreground/90">Qual a diferença entre gimnospermas e angiospermas?</i>", "<i className="text-foreground/90">Onde vivem as briófitas?</i>".</p> {/* Responsive text */}
+             <p className="text-muted-foreground text-sm sm:text-base">Exemplos: "<i className="text-foreground/90 dark:text-foreground/85">Qual a diferença entre gimnospermas e angiospermas?</i>", "<i className="text-foreground/90 dark:text-foreground/85">Onde vivem as briófitas?</i>".</p> {/* Responsive text, adjusted opacity */}
 
          </div>
 
@@ -290,4 +290,8 @@ export function EducationalChatbot() {
   );
 }
 
-    
+
+```]></content>
+  </change>
+  <change>
+    <file>src/components/sections/interactive-games.tsx</file

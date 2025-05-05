@@ -1,7 +1,7 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect, useRef } from 'react'; // Added useState, useEffect, useRef
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Gamepad2, Brain, Workflow, XCircle } from 'lucide-react'; // Added XCircle
@@ -22,23 +22,23 @@ type GameInfo = {
 const gamesData: GameInfo[] = [
   {
     title: 'Quiz Geral de Identificação',
-    description: 'Teste seus conhecimentos identificando a qual <strong class="font-semibold text-foreground">grupo</strong> pertence cada planta em um <i class="text-foreground/90">desafio completo</i>.',
+    description: 'Teste seus conhecimentos identificando a qual <strong class="font-semibold text-foreground">grupo</strong> pertence cada planta em um <i class="text-foreground/90 dark:text-foreground/85">desafio completo</i>.', // Adjusted dark mode emphasis
     icon: Brain,
     component: GeneralQuiz,
   },
   {
     title: 'Jogo do Ciclo Evolutivo',
-    description: 'Organize os <strong class="font-semibold text-foreground">marcos evolutivos</strong> das plantas na <i class="text-foreground/90">ordem correta</i>.',
+    description: 'Organize os <strong class="font-semibold text-foreground">marcos evolutivos</strong> das plantas na <i class="text-foreground/90 dark:text-foreground/85">ordem correta</i>.', // Adjusted dark mode emphasis
     icon: Workflow,
     component: EvolutionCycleGame,
   },
 ];
 
 export function InteractiveGames() {
-  const [isVisible, setIsVisible] = React.useState(false);
-  const sectionRef = React.useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
       const observer = new IntersectionObserver(
           (entries) => {
               entries.forEach((entry) => {
@@ -71,6 +71,7 @@ export function InteractiveGames() {
         "py-12 md:py-20 lg:py-24 bg-gradient-to-b from-background via-secondary/10 to-background transition-opacity duration-1000 ease-out", // Adjusted padding
         isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
       )}
+      style={{ transitionDelay: isVisible ? '0ms' : '0ms' }} // Removed delay for section, applied to children
     >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
@@ -78,8 +79,8 @@ export function InteractiveGames() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: isVisible ? '150ms' : '0ms' }}> {/* Responsive heading, conditional animation delay */}
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}> {/* Responsive text, conditional animation delay */}
-            Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90">desafiadora</i>!
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '250ms' : '0ms' }}> {/* Responsive text, adjusted opacity, conditional animation delay */}
+            Aprenda sobre plantas de forma <strong className="font-semibold text-foreground">divertida</strong> e <i className="text-foreground/90 dark:text-foreground/85">desafiadora</i>!
           </p>
         </div>
 
@@ -104,7 +105,7 @@ export function InteractiveGames() {
               <CardContent className="flex-grow">
                  {/* Use prose for consistent formatting */}
                  {/* Updated to use a div wrapper for dangerouslySetInnerHTML */}
-                 <div className="text-sm sm:text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/> {/* Responsive prose */}
+                 <div className="text-sm sm:text-base text-foreground/90 dark:text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: game.description }}/> {/* Responsive prose, adjusted opacity */}
               </CardContent>
 
                {/* Conditional rendering with Dialog */}
@@ -115,20 +116,23 @@ export function InteractiveGames() {
                         Jogar Agora
                      </Button>
                    </DialogTrigger>
-                   <DialogContent className="w-[95vw] sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0"> {/* Responsive width */}
-                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center shrink-0"> {/* Added shrink-0 */}
+                   {/* Added padding to DialogContent */}
+                   <DialogContent className="w-[95vw] sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0">
+                     {/* Adjusted Header padding and added flex for alignment */}
+                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center shrink-0">
                        <div className="flex-grow min-w-0"> {/* Ensure title container can shrink */}
                          <DialogTitle className="text-base sm:text-lg md:text-xl lg:text-2xl text-primary truncate">{game.title}</DialogTitle> {/* Responsive text size, Added truncate */}
                          <DialogDescription className="mt-1 text-xs sm:text-sm truncate">Teste seus conhecimentos!</DialogDescription> {/* Responsive text size and margin, Added truncate */}
                        </div>
                        {/* Explicit Close Button */}
                        <DialogClose asChild className="ml-2 shrink-0"> {/* Added margin left and shrink-0 */}
-                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8"> {/* Responsive size */}
                             <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                        </DialogClose>
                      </DialogHeader>
+                     {/* Added padding to scroll container */}
                      <div className="flex-grow overflow-y-auto p-4 sm:p-6 thin-scrollbar"> {/* Use thin-scrollbar, responsive padding */}
                         <game.component />
                      </div>
@@ -154,4 +158,5 @@ export function InteractiveGames() {
   );
 }
 
-    
+
+```]></content>

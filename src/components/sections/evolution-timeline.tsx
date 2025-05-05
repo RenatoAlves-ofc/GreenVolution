@@ -6,12 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Waves, Scaling, LandPlot, Network, Dna, Package, Wind, Flower, Apple, Bug, Milestone, Sparkles, Leaf } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-// Helper function to format text (bold, italic, underline) - Moved outside component
+// Helper function to format text (bold, italic, underline)
 function formatText(text: string): string {
   if (!text) return '';
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<em class="text-foreground/90">$1</em>') // Use <em> for italics
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/80">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -133,7 +133,7 @@ export function EvolutionTimeline() {
     <section id="evolution" className="py-12 md:py-20 lg:py-24 bg-muted/40" ref={sectionRef}> {/* Adjusted padding */}
       <div className="container px-4 md:px-6">
         <div className={cn(
-                "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity duration-700 ease-out", // Adjusted margin
+                "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity duration-1000 ease-out", // Adjusted margin, increased duration
                  isVisible ? "opacity-100" : "opacity-0"
              )}
              style={{ transitionDelay: isVisible ? '100ms' : '0ms' }} // Adjusted section fade-in delay
@@ -142,7 +142,7 @@ export function EvolutionTimeline() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading */}
             A Jornada <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80"> {/* Responsive text */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90"> {/* Responsive text, adjusted opacity */}
             Visualize os marcos cruciais que moldaram o reino vegetal, desde as algas ancestrais até a diversidade atual.
           </p>
         </div>
@@ -159,7 +159,7 @@ export function EvolutionTimeline() {
                     <div
                       key={event.id}
                       className={cn(
-                        "relative flex items-center w-full transition-all duration-700 ease-out transform", // Base transition classes
+                        "relative flex items-center w-full transition-all duration-1000 ease-out transform", // Base transition classes, duration 1000ms
                         // Apply animation based on visibility
                         isVisible ? `opacity-100 translate-y-0 translate-x-0` : 'opacity-0',
                          // Initial position for animation based on side
@@ -169,7 +169,7 @@ export function EvolutionTimeline() {
                          "flex-col md:flex-row",
                          isLeft ? "md:justify-start" : "md:justify-end" // Use justify for positioning card container
                       )}
-                      style={{ transitionDelay: isVisible ? `${250 + index * 180}ms` : '0ms' }} // Slightly adjusted stagger delay
+                      style={{ transitionDelay: isVisible ? `${250 + index * 200}ms` : '0ms' }} // Adjusted stagger delay to 200ms
                     >
                         {/* Card Container Wrapper - Needed for correct alternating layout */}
                         <div className={cn(
@@ -185,10 +185,10 @@ export function EvolutionTimeline() {
                                "flex flex-col"
                             )}>
                                 <CardHeader className={cn(
-                                    "pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex-col items-center gap-1.5 sm:gap-2", // Responsive padding, default column center align
+                                    "pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex-col items-center gap-1.5 sm:gap-2 px-4 sm:px-6", // Responsive padding, default column center align
                                     // Desktop alignment: row, potentially reversed
                                     "md:flex-row md:items-start", // Align items start on desktop row
-                                    isLeft && "md:flex-row-reverse" // Reverse icon/title on LEFT side on desktop
+                                    isLeft ? "md:flex-row-reverse md:pr-4" : "md:pl-4" // Reverse icon/title on LEFT side on desktop, adjust padding
                                     )}>
                                     <div className={cn("p-1.5 sm:p-2 rounded-full bg-muted inline-block border border-border/50", event.color)}> {/* Responsive padding */}
                                         <event.icon className="w-4 h-4 sm:w-5 sm:h-5" /> {/* Responsive icon size */}
@@ -208,7 +208,7 @@ export function EvolutionTimeline() {
                                       "text-center" // Default center for mobile
                                 )}>
                                     {/* Adjust prose size for responsiveness */}
-                                    <div className="text-[11px] xs:text-xs sm:text-sm text-foreground/85 dark:text-foreground/85 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Adjusted text size */}
+                                    <div className="text-[11px] xs:text-xs sm:text-sm text-foreground/85 dark:text-foreground/90 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Adjusted text size and opacity */}
                                 </CardContent>
                             </Card>
                         </div>
@@ -220,7 +220,7 @@ export function EvolutionTimeline() {
                              isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                              'transition-all duration-500 ease-out'
                             )}
-                            style={{ transitionDelay: isVisible ? `${250 + index * 180 + 100}ms` : '0ms' }} // Delay slightly after card
+                            style={{ transitionDelay: isVisible ? `${250 + index * 200 + 150}ms` : '0ms' }} // Delay slightly after card
                             aria-hidden="true">
                         </div>
 
@@ -234,12 +234,4 @@ export function EvolutionTimeline() {
 
                     </div>
                 );
-            })}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-    
+            
