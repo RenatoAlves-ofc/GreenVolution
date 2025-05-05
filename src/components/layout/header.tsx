@@ -16,22 +16,22 @@ export function Header() {
     startTransition(() => {
       setIsAnimating(true);
 
-      // Sequence of sections to scroll to, adjusted delays for ~30 second total duration
+      // Sequence of sections to scroll to, adjusted delays for ~60 second total duration
       const sequence = [
-        { id: '#plant-groups', delay: 5000 }, // 30000ms / 6 steps = 5000ms per step
-        { id: '#evolution', delay: 5000 },
-        { id: '#curiosities', delay: 5000 },
-        { id: '#games', delay: 5000 },
-        { id: '#chatbot', delay: 5000 },
-        { id: '#introduction', delay: 5000 } // Return to top
+        { id: '#plant-groups', delay: 10000 }, // 60000ms / 6 steps = 10000ms per step
+        { id: '#evolution', delay: 10000 },
+        { id: '#curiosities', delay: 10000 },
+        { id: '#games', delay: 10000 },
+        { id: '#chatbot', delay: 10000 },
+        { id: '#introduction', delay: 10000 } // Return to top
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 30000ms
+      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0); // Should be 60000ms
 
       sequence.forEach(item => {
         setTimeout(() => {
-          scrollToSection(item.id); // Use the imported helper function
+          scrollToSection(item.id, undefined, 64, 'smooth'); // Use smooth behavior
         }, cumulativeDelay);
         cumulativeDelay += item.delay; // Accumulate delay
       });
@@ -60,7 +60,7 @@ export function Header() {
     <header
       id="introduction"
       className={cn(
-        "relative flex flex-col items-center justify-center h-[calc(100svh-4rem)] min-h-[500px] sm:min-h-[550px] text-center px-4 py-12 sm:py-16 overflow-hidden", // Adjusted height and padding
+        "relative flex flex-col items-center justify-center h-[calc(100svh-4rem)] min-h-[500px] sm:min-h-[550px] text-center px-4 sm:px-6 md:px-8 py-12 sm:py-16 overflow-hidden", // Adjusted padding
         "bg-gradient-to-br from-background via-secondary/20 to-background", // Subtle gradient change
         "transition-smooth" // Added smooth transition class
       )}
@@ -68,23 +68,23 @@ export function Header() {
       {/* Subtle background pattern */}
       <div className="absolute inset-0 opacity-[3%] dark:opacity-[2%] bg-[url('/images/leaf-pattern.svg')] bg-repeat mix-blend-overlay"></div>
 
-      <div className="z-10 space-y-6 sm:space-y-8 max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
+      <div className="z-10 space-y-6 sm:space-y-8 max-w-xl md:max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
         <h1
           className={cn(
-              "text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode text color to foreground for better contrast
+              "text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-primary-foreground animate-fade-in" // Use primary-foreground for dark mode heading
           )}
           style={{ animationDelay: '50ms', '--fade-in-duration': '0.7s' } as React.CSSProperties} // Slightly faster initial delay
         >
-          Descubra como as <u className="decoration-accent decoration-2 underline-offset-4">plantas moldam o planeta</u> –{' '}
+          Descubra como as <u className="decoration-accent decoration-2 underline-offset-2 sm:underline-offset-4">plantas moldam o planeta</u> –{' '} {/* Adjusted offset */}
           <span className="text-accent italic font-semibold">e o seu conhecimento!</span> {/* Adjusted emphasis */}
         </h1>
-        <p className="text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/80 max-w-xl sm:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted delay and max-width */}
+        <p className="text-base xs:text-lg sm:text-xl lg:text-2xl text-foreground/80 dark:text-foreground/80 max-w-md sm:max-w-xl md:max-w-2xl mx-auto animate-fade-in" style={{ animationDelay: '200ms', '--fade-in-duration': '0.7s' } as React.CSSProperties}> {/* Adjusted max-width */}
           Explore a <strong className="font-semibold text-foreground dark:text-foreground">fascinante jornada evolutiva</strong> dos grupos vegetais e desvende os segredos do <i className="text-foreground/90 dark:text-foreground/85">reino Plantae</i>.
         </p>
         <Button
           size="lg"
           className={cn(
-            "bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-8 py-3 sm:px-10 sm:py-4 text-lg sm:text-xl font-semibold", // Responsive padding and text size
+            "bg-accent hover:bg-accent/90 text-accent-foreground rounded-full px-6 py-2.5 sm:px-8 sm:py-3 text-base sm:text-lg font-semibold", // Responsive padding and text size
             "transition-transform duration-300 ease-in-out transform hover:scale-105 active:scale-100", // Consistent transform classes
             "shadow-lg hover:shadow-md", // Slightly reduce shadow on hover
             "animate-fade-in"
@@ -94,16 +94,15 @@ export function Header() {
           disabled={isAnimating || pending}
         >
           {isAnimating ? 'Explorando...' : 'Vamos explorar'}
-          {!isAnimating && <ArrowDown className="ml-2 h-5 w-5 animate-bounce" />}
+          {!isAnimating && <ArrowDown className="ml-1.5 sm:ml-2 h-4 w-4 sm:h-5 sm:w-5 animate-bounce" />} {/* Responsive icon and margin */}
         </Button>
       </div>
 
        {/* Optional: decorative elements - Adjusted opacity and position */}
        <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-40 bg-gradient-to-t from-background to-transparent pointer-events-none"></div>
-       <Leaf className="absolute bottom-8 left-8 sm:bottom-12 sm:left-16 text-primary/10 dark:text-primary/5 w-20 h-20 sm:w-28 sm:h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1] animate-fade-in" style={{ animationDelay: '500ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size */}
-       <Trees className="absolute top-16 right-8 sm:top-24 sm:right-16 text-accent/10 dark:text-accent/5 w-16 h-16 sm:w-20 sm:h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out animate-fade-in" style={{ animationDelay: '600ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size */}
+       <Leaf className="absolute bottom-4 left-4 sm:bottom-8 sm:left-8 md:bottom-12 md:left-16 text-primary/10 dark:text-primary/5 w-16 h-16 sm:w-20 sm:h-20 md:w-28 md:h-28 rotate-[-25deg] opacity-50 transition-opacity duration-500 ease-in-out transform scale-x-[-1] animate-fade-in" style={{ animationDelay: '500ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size and position */}
+       <Trees className="absolute top-12 right-4 sm:top-16 sm:right-8 md:top-24 md:right-16 text-accent/10 dark:text-accent/5 w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 rotate-[35deg] opacity-50 transition-opacity duration-500 ease-in-out animate-fade-in" style={{ animationDelay: '600ms', '--fade-in-duration': '1s' } as React.CSSProperties}/> {/* Responsive size and position */}
 
     </header>
   );
 }
-

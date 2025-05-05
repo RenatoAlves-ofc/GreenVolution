@@ -11,7 +11,7 @@ function formatText(text: string): string {
   if (!text) return '';
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>')
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/90">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -114,7 +114,7 @@ export function EvolutionTimeline() {
                     }
                 });
             },
-            { threshold: 0.15 } // Trigger when 15% is visible
+            { threshold: 0.1 } // Trigger when 10% is visible
         );
 
         const currentRef = sectionRef.current;
@@ -133,12 +133,12 @@ export function EvolutionTimeline() {
     <section id="evolution" className="py-12 md:py-20 lg:py-24 bg-muted/40" ref={sectionRef}> {/* Adjusted padding */}
       <div className="container px-4 md:px-6">
         <div className={cn(
-                "max-w-3xl mx-auto text-center mb-12 md:mb-16 transition-opacity duration-700 ease-out", // Adjusted margin
+                "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity duration-700 ease-out", // Adjusted margin
                  isVisible ? "opacity-100" : "opacity-0"
              )}
              style={{ transitionDelay: isVisible ? '50ms' : '0ms' }}
         >
-           <Dna className="w-10 h-10 md:w-12 md:h-12 mx-auto text-primary mb-3 md:mb-4"/> {/* Responsive size */}
+           <Dna className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-primary mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading */}
             A Jornada <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Evolutiva</span> das Plantas
           </h2>
@@ -148,11 +148,11 @@ export function EvolutionTimeline() {
         </div>
 
         {/* Timeline visualization - Alternating Left/Right */}
-        <div className="relative w-full max-w-3xl lg:max-w-4xl mx-auto py-6 md:py-8"> {/* Adjusted max-width and padding */}
+        <div className="relative w-full max-w-3xl lg:max-w-4xl mx-auto py-4 md:py-6 lg:py-8"> {/* Adjusted max-width and padding */}
            {/* Central Vertical Line */}
-           <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-border/60 rounded-full -translate-x-1/2 hidden md:block" aria-hidden="true"></div>
+           <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-border/60 rounded-full -translate-x-1/2 hidden md:block" aria-hidden="true"></div> {/* Adjusted width */}
 
-           <div className="space-y-12 md:space-y-0"> {/* Adjusted spacing */}
+           <div className="space-y-10 md:space-y-0"> {/* Adjusted spacing */}
             {timelineEvents.map((event, index) => {
                 const isLeft = index % 2 === 0;
                 return (
@@ -163,74 +163,74 @@ export function EvolutionTimeline() {
                         // Apply animation based on visibility
                         isVisible ? `opacity-100 translate-y-0 translate-x-0` : 'opacity-0',
                          // Initial position for animation based on side
-                         isLeft ? 'md:-translate-x-8' : 'md:translate-x-8', // Horizontal offset for desktop entry
-                         'translate-y-8', // Vertical offset for entry on all screens
+                         isLeft ? 'md:-translate-x-6 lg:-translate-x-8' : 'md:translate-x-6 lg:translate-x-8', // Horizontal offset for desktop entry (responsive)
+                         'translate-y-6 sm:translate-y-8', // Vertical offset for entry (responsive)
                          // Alternating alignment for md+ screens
                          "flex-col md:flex-row",
                          isLeft ? "md:justify-start" : "md:justify-end" // Use justify for positioning card container
                       )}
-                      style={{ transitionDelay: isVisible ? `${250 + index * 200}ms` : '0ms' }} // Adjusted stagger delay
+                      style={{ transitionDelay: isVisible ? `${250 + index * 180}ms` : '0ms' }} // Slightly adjusted stagger delay
                     >
                         {/* Card Container Wrapper - Needed for correct alternating layout */}
                         <div className={cn(
                             "w-full md:w-1/2",
-                            isLeft ? "md:pr-8 lg:pr-10" : "md:pl-8 lg:pl-10", // Responsive padding from center line
+                            isLeft ? "md:pr-6 lg:pr-8" : "md:pl-6 lg:pl-8", // Responsive padding from center line
                              // Text alignment inside the card should match its side
                             isLeft ? "md:text-right" : "md:text-left",
-                            "text-center mb-8 md:mb-0" // Default center for mobile, add bottom margin for mobile only
+                            "text-center mb-6 md:mb-0" // Default center for mobile, add bottom margin for mobile only
                          )}>
                             <Card className={cn(
-                               "shadow-lg hover:shadow-xl border-2 group w-full h-full",
-                               `border-transparent hover:border-primary/30 transition-all duration-300 hover:scale-[1.03] bg-card`, // Use bg-card
+                               "shadow-md hover:shadow-lg border group w-full h-full", // Reduced initial shadow
+                               `border-border/30 hover:border-primary/40 transition-all duration-300 hover:scale-[1.02] bg-card`, // Adjusted hover effect
                                "flex flex-col"
                             )}>
                                 <CardHeader className={cn(
-                                    "pb-2 sm:pb-3 pt-4 sm:pt-5 flex-col items-center gap-2", // Responsive padding, default column center align
+                                    "pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex-col items-center gap-1.5 sm:gap-2", // Responsive padding, default column center align
                                     // Desktop alignment: row, potentially reversed
                                     "md:flex-row md:items-start", // Align items start on desktop row
                                     isLeft && "md:flex-row-reverse" // Reverse icon/title on LEFT side on desktop
                                     )}>
-                                    <div className={cn("p-2 sm:p-2.5 rounded-full bg-muted inline-block border border-border/50", event.color)}>
-                                        <event.icon className="w-5 h-5 sm:w-6 sm:h-6" /> {/* Responsive icon size */}
+                                    <div className={cn("p-1.5 sm:p-2 rounded-full bg-muted inline-block border border-border/50", event.color)}> {/* Responsive padding */}
+                                        <event.icon className="w-4 h-4 sm:w-5 sm:h-5" /> {/* Responsive icon size */}
                                     </div>
                                     <div className={cn(
                                         "flex-grow text-center", // Default center align text
                                         isLeft ? "md:text-right" : "md:text-left" // Align text left/right on desktop
                                         )}>
                                         {/* Ensure title has good contrast in dark mode */}
-                                        <CardTitle as="h4" className="text-base sm:text-lg font-semibold text-primary dark:text-foreground">{event.title}</CardTitle> {/* Responsive text size */}
-                                        <CardDescription className="text-xs sm:text-sm italic text-muted-foreground">{event.group}</CardDescription> {/* Responsive text size */}
+                                        <CardTitle as="h4" className="text-sm sm:text-base md:text-lg font-semibold text-foreground">{event.title}</CardTitle> {/* Responsive text size, use foreground */}
+                                        <CardDescription className="text-[11px] sm:text-xs italic text-muted-foreground">{event.group}</CardDescription> {/* Responsive text size */}
                                     </div>
                                 </CardHeader>
                                 <CardContent className={cn(
-                                     "pt-0 pb-4 sm:pb-5 flex-grow", // Responsive padding
+                                     "pt-0 pb-3 sm:pb-4 flex-grow px-3 sm:px-4", // Responsive padding
                                       isLeft ? "md:text-right" : "md:text-left", // Align content text
                                       "text-center" // Default center for mobile
                                 )}>
                                     {/* Adjust prose size for responsiveness */}
-                                    <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/>
+                                    <div className="text-[11px] xs:text-xs sm:text-sm text-foreground/85 dark:text-foreground/80 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Adjusted text size */}
                                 </CardContent>
                             </Card>
                         </div>
 
                          {/* Central Icon/Dot on the line (visible on md+) */}
                          <div className={cn(
-                             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3.5 h-3.5 md:w-4 md:h-4 bg-primary rounded-full border-3 md:border-4 border-background hidden md:block z-10 shadow", // Responsive size
+                             "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 md:w-3.5 md:h-3.5 bg-primary rounded-full border-2 md:border-3 border-background hidden md:block z-10 shadow", // Responsive size and border
                              // Animate the dot appearance
                              isVisible ? 'scale-100 opacity-100' : 'scale-0 opacity-0',
                              'transition-all duration-500 ease-out'
                             )}
-                            style={{ transitionDelay: isVisible ? `${250 + index * 200 + 100}ms` : '0ms' }} // Delay slightly after card
+                            style={{ transitionDelay: isVisible ? `${250 + index * 180 + 100}ms` : '0ms' }} // Delay slightly after card
                             aria-hidden="true">
                         </div>
 
                         {/* Vertical line connectors for mobile (Simplified) */}
                         {/* Top connector (for all but first) */}
-                         {index > 0 && <div className="absolute left-1/2 -translate-x-1/2 h-8 w-0.5 bg-border/50 top-[-2rem] md:hidden" aria-hidden="true"></div>}
+                         {index > 0 && <div className="absolute left-1/2 -translate-x-1/2 h-6 w-0.5 bg-border/50 top-[-1.5rem] md:hidden" aria-hidden="true"></div>} {/* Adjusted height and position */}
                          {/* Mobile Dot */}
-                         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-3 h-3 bg-primary rounded-full border-2 border-background md:hidden shadow" aria-hidden="true"></div>
+                         <div className="absolute left-1/2 top-0 -translate-x-1/2 w-2.5 h-2.5 bg-primary rounded-full border-2 border-background md:hidden shadow" aria-hidden="true"></div> {/* Adjusted size */}
                          {/* Bottom connector (for all but last) */}
-                         {index < timelineEvents.length - 1 && <div className="absolute left-1/2 -translate-x-1/2 h-8 w-0.5 bg-border/50 bottom-[-2rem] md:hidden" aria-hidden="true"></div>} {/* Adjusted position */}
+                         {index < timelineEvents.length - 1 && <div className="absolute left-1/2 -translate-x-1/2 h-6 w-0.5 bg-border/50 bottom-[-1.5rem] md:hidden" aria-hidden="true"></div>} {/* Adjusted height and position */}
 
                     </div>
                 );

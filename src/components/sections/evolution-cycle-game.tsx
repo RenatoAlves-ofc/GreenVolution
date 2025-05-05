@@ -207,7 +207,7 @@ export function EvolutionCycleGame() {
              <Shuffle className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" /> Reiniciar {/* Responsive icon and margin */}
            </Button>
           {!gameComplete ? (
-            <Button onClick={checkOrder} disabled={isLoading} className="min-w-[100px] sm:min-w-[120px]" size="sm"> {/* Responsive min-width and size */}
+            <Button onClick={checkOrder} disabled={isLoading} className="min-w-[100px] sm:min-w-[120px] w-full sm:w-auto" size="sm"> {/* Responsive min-width and size */}
               {isLoading ? <Loader2 className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4 animate-spin" /> : <CheckCircle className="mr-1.5 h-3.5 w-3.5 sm:mr-2 sm:h-4 sm:w-4" />} {/* Responsive icon and margin */}
               Verificar Ordem
             </Button>

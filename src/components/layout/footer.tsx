@@ -58,15 +58,15 @@ export function Footer() {
 
   return (
     <footer className="py-6 md:py-8 border-t bg-muted/40">
-      <div className="container px-4 md:px-6 flex flex-col md:flex-row items-center justify-between">
+      <div className="container px-4 md:px-6 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-0"> {/* Added gap for mobile */}
         <div className="flex items-center gap-3 mb-4 md:mb-0"> {/* Increased gap */}
-           <Leaf className="h-5 w-5 text-primary" />
-          <span className="text-sm font-medium text-foreground">GreenVolution.bio</span>
+           <Leaf className="h-5 w-5 text-primary shrink-0" /> {/* Added shrink-0 */}
+          <span className="text-sm font-medium text-foreground shrink-0">GreenVolution.bio</span> {/* Added shrink-0 */}
 
            {/* Share Button */}
             <Popover open={popoverOpen} onOpenChange={setPopoverOpen}>
               <PopoverTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-accent/20">
+                <Button variant="ghost" size="icon" className="h-7 w-7 rounded-full hover:bg-accent/20 shrink-0"> {/* Added shrink-0 */}
                    <Share2 className="h-4 w-4 text-muted-foreground hover:text-accent" />
                    <span className="sr-only">Compartilhar Página</span>
                  </Button>
@@ -75,7 +75,7 @@ export function Footer() {
                  <h4 className="text-sm font-medium text-center px-2 text-muted-foreground">Compartilhar</h4>
                  <Button
                    variant="ghost"
-                   className="w-full justify-start h-9"
+                   className="w-full justify-start h-9 text-xs sm:text-sm" // Responsive text
                    onClick={handleCopyLink}
                    disabled={!currentUrl}
                  >
@@ -84,7 +84,7 @@ export function Footer() {
                  </Button>
                  <Button
                    variant="ghost"
-                   className="w-full justify-start h-9"
+                   className="w-full justify-start h-9 text-xs sm:text-sm" // Responsive text
                    onClick={toggleQrVisibility} // Toggle visibility in popover
                  >
                    <QrCode className="mr-2 h-4 w-4" />
@@ -112,15 +112,16 @@ export function Footer() {
              {/* QR Code Dialog - Triggered manually */}
               <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
                 {/* DialogTrigger is not needed here as we open it programmatically */}
-                <DialogContent className="sm:max-w-[300px] p-6 flex flex-col items-center">
-                   <DialogHeader className="mb-4 w-full"> {/* Added w-full for centering title */}
-                      <DialogTitle className="text-center text-lg sm:text-xl">QR Code da Página</DialogTitle> {/* Responsive title */}
+                <DialogContent className="w-[90vw] max-w-[300px] sm:max-w-[300px] p-4 sm:p-6 flex flex-col items-center"> {/* Adjusted width and padding */}
+                   <DialogHeader className="mb-3 sm:mb-4 w-full"> {/* Adjusted margin, w-full for centering title */}
+                      <DialogTitle className="text-center text-base sm:text-lg">QR Code da Página</DialogTitle> {/* Responsive title */}
                    </DialogHeader>
                    {/* Nicely padded white background for the QR code */}
-                   <div className="p-4 bg-white rounded-lg border border-border shadow-md">
+                   <div className="p-3 sm:p-4 bg-white rounded-lg border border-border shadow-md"> {/* Adjusted padding */}
                      <QRCode
                         value={currentUrl || ''} // Ensure value is not null/undefined
-                        size={220} // Slightly smaller for better padding
+                        size={180} // Responsive size for QR code
+                        className="w-full h-auto max-w-[180px] sm:max-w-[220px]" // Ensure it fits
                         level={"H"}
                         includeMargin={true}
                         bgColor="#ffffff"
@@ -128,12 +129,12 @@ export function Footer() {
                      />
                    </div>
                    {/* Display the URL below the QR code */}
-                   <p className="text-xs text-muted-foreground mt-4 text-center break-all max-w-full px-2">
+                   <p className="text-[10px] sm:text-xs text-muted-foreground mt-3 sm:mt-4 text-center break-all max-w-full px-2"> {/* Adjusted text size and margin */}
                        {currentUrl}
                    </p>
                    {/* Explicit Close button at the bottom */}
                    <DialogClose asChild>
-                       <Button variant="outline" className="mt-5 w-full sm:w-auto">
+                       <Button variant="outline" size="sm" className="mt-4 sm:mt-5 w-full sm:w-auto"> {/* Responsive size and margin */}
                            Fechar
                        </Button>
                    </DialogClose>
@@ -141,7 +142,7 @@ export function Footer() {
               </Dialog>
 
         </div>
-        <p className="text-sm text-muted-foreground text-center md:text-right">
+        <p className="text-xs sm:text-sm text-muted-foreground text-center md:text-right"> {/* Responsive text size */}
           © {currentYear} GreenVolution.bio. Todos os direitos reservados. <br className="sm:hidden"/>
           Um projeto educacional sobre o fascinante mundo das plantas.
         </p>

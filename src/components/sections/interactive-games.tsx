@@ -74,7 +74,7 @@ export function InteractiveGames() {
     >
       <div className="container px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted margin */}
-           <Gamepad2 className="w-10 h-10 md:w-12 md:h-12 mx-auto text-accent mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/> {/* Responsive size */}
+           <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 mx-auto text-accent mb-2 sm:mb-3 md:mb-4 animate-fade-in" style={{ animationDelay: '50ms' }}/> {/* Responsive size */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in" style={{ animationDelay: '150ms' }}> {/* Responsive heading */}
             Jogos <u className="decoration-accent decoration-2 underline-offset-4">Interativos Educativos</u>
           </h2>
@@ -97,9 +97,9 @@ export function InteractiveGames() {
             >
               <CardHeader className="p-0 mb-3 sm:mb-4"> {/* Responsive margin */}
                  <div className="p-2.5 sm:p-3 rounded-full bg-accent text-accent-foreground mb-2.5 sm:mb-3 inline-block transition-transform duration-300 group-hover:scale-105"> {/* Smaller scale, responsive padding */}
-                    <game.icon className="w-7 h-7 sm:w-8 sm:h-8" /> {/* Responsive icon size */}
+                    <game.icon className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8" /> {/* Responsive icon size */}
                  </div>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold">{game.title}</CardTitle> {/* Responsive text size */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold">{game.title}</CardTitle> {/* Responsive text size */}
               </CardHeader>
               <CardContent className="flex-grow">
                  {/* Use prose for consistent formatting */}
@@ -111,20 +111,20 @@ export function InteractiveGames() {
                {game.component ? (
                  <Dialog>
                    <DialogTrigger asChild>
-                     <Button variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Responsive size and margin */}
+                     <Button variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100 text-xs sm:text-sm"> {/* Responsive size, margin, text */}
                         Jogar Agora
                      </Button>
                    </DialogTrigger>
-                   <DialogContent className="sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0">
-                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Responsive padding */}
-                       <div>
-                         <DialogTitle className="text-lg sm:text-xl md:text-2xl text-primary">{game.title}</DialogTitle> {/* Responsive text size */}
-                         <DialogDescription className="mt-1 text-xs sm:text-sm">Teste seus conhecimentos!</DialogDescription> {/* Responsive text size and margin */}
+                   <DialogContent className="w-[95vw] sm:max-w-xl md:max-w-2xl lg:max-w-3xl max-h-[90svh] flex flex-col p-0"> {/* Responsive width */}
+                     <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center shrink-0"> {/* Added shrink-0 */}
+                       <div className="flex-grow min-w-0"> {/* Ensure title container can shrink */}
+                         <DialogTitle className="text-base sm:text-lg md:text-xl lg:text-2xl text-primary truncate">{game.title}</DialogTitle> {/* Responsive text size, Added truncate */}
+                         <DialogDescription className="mt-1 text-xs sm:text-sm truncate">Teste seus conhecimentos!</DialogDescription> {/* Responsive text size and margin, Added truncate */}
                        </div>
                        {/* Explicit Close Button */}
-                       <DialogClose asChild>
+                       <DialogClose asChild className="ml-2 shrink-0"> {/* Added margin left and shrink-0 */}
                           <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
-                            <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
+                            <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                        </DialogClose>
@@ -135,11 +135,11 @@ export function InteractiveGames() {
                    </DialogContent>
                  </Dialog>
                ) : game.link ? ( // Fallback for external links if needed later
-                 <Button asChild variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100"> {/* Responsive size and margin */}
+                 <Button asChild variant="default" size="sm" className="mt-3 sm:mt-4 bg-primary hover:bg-primary/90 transition-transform duration-200 hover:scale-105 active:scale-100 text-xs sm:text-sm"> {/* Responsive size, margin, text */}
                     <Link href={game.link}>Jogar Agora</Link>
                  </Button>
                ) : (
-                 <Button disabled variant="secondary" size="sm" className="mt-3 sm:mt-4 cursor-not-allowed"> {/* Responsive size and margin */}
+                 <Button disabled variant="secondary" size="sm" className="mt-3 sm:mt-4 cursor-not-allowed text-xs sm:text-sm"> {/* Responsive size, margin, text */}
                     Em Breve
                  </Button>
                )}

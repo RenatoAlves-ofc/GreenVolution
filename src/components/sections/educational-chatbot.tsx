@@ -165,8 +165,8 @@ export function EducationalChatbot() {
               <CardTitle className="text-base sm:text-lg font-semibold flex items-center gap-1.5 sm:gap-2"> {/* Responsive text and gap */}
                  <Bot className="w-4 h-4 sm:w-5 sm:h-5 text-primary"/> Chatbot Educativo
               </CardTitle>
-              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-6 w-6 sm:h-7 sm:w-7 rounded-full hover:bg-accent/20" aria-label="Fechar Chat"> {/* Responsive size */}
-                 <Minus className="h-3.5 w-3.5 sm:h-4 sm:w-4"/> {/* Responsive size */}
+              <Button variant="ghost" size="icon" onClick={toggleChat} className="h-6 w-6 sm:h-7 sm:w-7 rounded-full hover:bg-accent/20 shrink-0" aria-label="Fechar Chat"> {/* Responsive size, Added shrink-0 */}
+                 <Minus className="h-3.5 w-3.5 sm:h-4 sm:h-4"/> {/* Responsive size */}
                  <span className="sr-only">Fechar Chat</span>
               </Button>
             </CardHeader>
@@ -181,7 +181,7 @@ export function EducationalChatbot() {
                       <Avatar className="w-7 h-7 sm:w-8 sm:h-8 border bg-muted shrink-0"> {/* Responsive avatar */}
                          <AvatarFallback><Bot size={16} className="sm:size-18"/></AvatarFallback> {/* Responsive icon */}
                       </Avatar>
-                      <div className="bg-muted rounded-lg p-3 sm:p-3.5 max-w-[85%] shadow-sm">
+                      <div className="bg-muted rounded-lg p-2.5 sm:p-3.5 max-w-[85%] shadow-sm"> {/* Responsive padding */}
                         <p className="text-xs sm:text-sm text-muted-foreground">Olá! Sou o GreenBot. Pergunte-me sobre os 4 principais grupos de plantas: <strong className="font-semibold text-foreground">Briófitas</strong>, <strong className="font-semibold text-foreground">Pteridófitas</strong>, <strong className="font-semibold text-foreground">Gimnospermas</strong> ou <strong className="font-semibold text-foreground">Angiospermas</strong>!</p> {/* Responsive text */}
                       </div>
                     </div>
@@ -205,7 +205,7 @@ export function EducationalChatbot() {
                       {/* Message Bubble */}
                       <div
                         className={cn(
-                          'rounded-lg p-2.5 sm:p-3 max-w-[85%] shadow-sm break-words', // Responsive padding
+                          'rounded-lg p-2 sm:p-3 max-w-[85%] shadow-sm break-words', // Responsive padding
                           message.sender === 'user'
                             ? 'bg-primary text-primary-foreground'
                             : 'bg-muted text-muted-foreground'

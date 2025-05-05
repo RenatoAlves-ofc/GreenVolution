@@ -34,7 +34,7 @@ function ThemeToggleButton() {
   // Render a placeholder button server-side or before mount
   if (!mounted) {
     return (
-      <Button variant="ghost" size="icon" disabled className="h-8 w-8 sm:h-9 sm:w-9 rounded-full">
+      <Button variant="ghost" size="icon" disabled className="h-8 w-8 sm:h-9 sm:w-9 rounded-full shrink-0"> {/* Added shrink-0 */}
         <Sun className="h-4 w-4 sm:h-5 sm:w-5" />
       </Button>
     );
@@ -46,19 +46,19 @@ function ThemeToggleButton() {
       size="icon"
       onClick={toggleTheme}
       className={cn(
-          "rounded-full h-8 w-8 sm:h-9 sm:w-9 relative overflow-hidden", // Consistent size, relative positioning for absolute icons
+          "rounded-full h-8 w-8 sm:h-9 sm:w-9 relative overflow-hidden shrink-0", // Consistent size, relative positioning for absolute icons, Added shrink-0
           "hover:bg-accent/10 transition-colors duration-200" // Hover effect
       )}
       aria-label={`Mudar para tema ${theme === 'light' ? 'escuro' : 'claro'}`}
     >
       {/* Animated Sun Icon - Smoother transition */}
        <Sun className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-out", // Increased duration, eased timing
+          "h-4 w-4 sm:h-[1.1rem] sm:w-[1.1rem] text-primary absolute transition-all duration-700 ease-out", // Adjusted sm size, Increased duration, eased timing
           theme === 'light' ? 'rotate-0 scale-100 opacity-100' : 'rotate-90 scale-0 opacity-0' // Animate in/out
        )}/>
        {/* Animated Moon Icon - Smoother transition */}
        <Moon className={cn(
-          "h-4 w-4 sm:h-5 sm:h-5 text-primary absolute transition-all duration-500 ease-out", // Increased duration, eased timing
+          "h-4 w-4 sm:h-[1.1rem] sm:w-[1.1rem] text-primary absolute transition-all duration-700 ease-out", // Adjusted sm size, Increased duration, eased timing
           theme === 'dark' ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-0 opacity-0' // Animate in/out
         )}/>
       <span className="sr-only">Toggle theme</span>
@@ -124,19 +124,19 @@ export function MainNavbar() {
         className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur-lg supports-[backdrop-filter]:bg-background/60 transition-shadow duration-300 hover:shadow-md" // Adjusted background opacity
     >
       <div className="container flex h-16 items-center justify-between px-4 md:px-6">
-        <Link href="/" className="flex items-center gap-2.5 font-bold text-lg text-primary hover:text-accent transition-colors duration-300 group">
-          <Leaf className="h-6 w-6 text-primary transition-transform duration-300 group-hover:rotate-[18deg] group-hover:scale-110" />
-          <span className="font-display tracking-tight">GreenVolution.bio</span>
+        <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary hover:text-accent transition-colors duration-300 group shrink-0"> {/* Added shrink-0 */}
+          <Leaf className="h-5 w-5 sm:h-6 sm:w-6 text-primary transition-transform duration-300 group-hover:rotate-[18deg] group-hover:scale-110" /> {/* Responsive icon size */}
+          <span className="font-display tracking-tight text-base sm:text-lg">GreenVolution.bio</span> {/* Responsive text size */}
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center space-x-5 lg:space-x-7">
+        <div className="hidden md:flex items-center space-x-4 lg:space-x-6"> {/* Adjusted spacing */}
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={cn(
-                  "text-[15px] font-medium transition-colors duration-200 relative py-1.5", // Slightly increased text size
+                  "text-xs lg:text-sm font-medium transition-colors duration-200 relative py-1.5", // Responsive text size
                   "after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-full after:origin-center after:scale-x-0 after:bg-primary after:transition-transform after:duration-300",
                   activeSection === item.href
                       ? "text-primary after:scale-x-100" // Active state
@@ -158,32 +158,32 @@ export function MainNavbar() {
            <ThemeToggleButton />
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="ml-2 hover:bg-accent/10 rounded-full transition-colors h-8 w-8 sm:h-9 sm:w-9"> {/* Responsive size */}
+              <Button variant="ghost" size="icon" className="ml-1 sm:ml-2 hover:bg-accent/10 rounded-full transition-colors h-8 w-8 sm:h-9 sm:w-9 shrink-0"> {/* Responsive size, margin, shrink-0 */}
                 <Menu className="h-5 w-5 sm:h-6 sm:w-6" /> {/* Responsive icon size */}
                 <span className="sr-only">Toggle Menu</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[80vw] max-w-[320px] bg-background p-0 flex flex-col"> {/* Adjusted width and max-width */}
                <div className="p-4 sm:p-6 border-b flex justify-between items-center"> {/* Responsive padding, flex layout */}
-                  <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary" onClick={() => setIsSheetOpen(false)}>
+                  <Link href="/" className="flex items-center gap-2 font-bold text-lg text-primary shrink-0" onClick={() => setIsSheetOpen(false)}> {/* Added shrink-0 */}
                      <Leaf className="h-6 w-6 text-primary" />
                      <span className="font-display tracking-tight">GreenVolution.bio</span>
                   </Link>
                   {/* Explicit Close Button */}
                   <SheetClose asChild>
-                    <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
-                      <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
+                    <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
+                      <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                       <span className="sr-only">Fechar</span>
                     </Button>
                   </SheetClose>
                </div>
-              <nav className="flex-grow space-y-1.5 sm:space-y-2 p-3 sm:p-4"> {/* Responsive spacing and padding */}
+              <nav className="flex-grow space-y-1.5 sm:space-y-2 p-3 sm:p-4 overflow-y-auto"> {/* Added overflow-y-auto */}
                 {navItems.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
                      className={cn(
-                        "block text-base font-medium rounded-md px-3 py-2 sm:px-4 sm:py-2.5 transition-colors duration-200", // Responsive padding
+                        "block text-sm sm:text-base font-medium rounded-md px-3 py-2 sm:px-4 sm:py-2.5 transition-colors duration-200", // Responsive padding and text size
                          activeSection === item.href ? "bg-accent/10 text-accent font-semibold" : "text-foreground hover:bg-muted hover:text-primary"
                      )}
                     onClick={(e) => {
@@ -197,7 +197,7 @@ export function MainNavbar() {
                 ))}
               </nav>
                {/* Footer inside sheet */}
-               <div className="p-4 border-t mt-auto text-center text-xs text-muted-foreground">
+               <div className="p-4 border-t mt-auto text-center text-xs text-muted-foreground shrink-0"> {/* Added shrink-0 */}
                    © {new Date().getFullYear()} GreenVolution.bio
                </div>
             </SheetContent>
@@ -208,11 +208,12 @@ export function MainNavbar() {
   );
 }
 
-// Helper function for smooth scrolling with offset - Updated to accept navbarHeight
+// Helper function for smooth scrolling with offset - Updated to accept navbarHeight and optional behavior
 export const scrollToSection = (
     id: string,
     event?: React.MouseEvent<HTMLAnchorElement, MouseEvent>,
-    navbarHeight: number = 64 // Provide default height
+    navbarHeight: number = 64, // Provide default height
+    behavior: ScrollBehavior = 'smooth' // Add behavior option
 ) => {
   if (event) {
     event.preventDefault();
@@ -225,10 +226,10 @@ export const scrollToSection = (
        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
        const offsetPosition = elementPosition - navbarHeight - 24; // Add 24px padding below navbar
 
-       // This already uses the browser's native smooth scrolling
+       // Use the specified scroll behavior
        window.scrollTo({
           top: offsetPosition,
-          behavior: 'smooth'
+          behavior: behavior
        });
 
        // Optional: Update URL hash without full navigation (improves accessibility)
@@ -242,4 +243,3 @@ export const scrollToSection = (
       console.error(`Invalid selector for scroll target: ${validId}`, e);
   }
 };
-

@@ -161,7 +161,7 @@ function LifeCycleTimeline({ steps, groupId }: { steps: LifeCycleStep[], groupId
                                 index === visibleStep
                                     ? 'scale-105 opacity-100 shadow-lg border-primary/90'
                                     // Inactive state: Normal scale, reduced opacity, subtle border, full opacity on hover
-                                    : 'scale-100 opacity-90 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40', // Changed scale-98 to scale-100, opacity-85 to opacity-90
+                                    : 'scale-100 opacity-90 border-border/40 hover:opacity-100 hover:shadow-md hover:border-primary/40', // Changed scale-98 to scale-100, opacity-90 to opacity-90
                                 // Change cursor only on non-active steps to indicate clickability
                                 index !== visibleStep ? 'cursor-pointer' : 'cursor-default',
                             )}
@@ -272,13 +272,13 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Introduction */}
         <TabsContent value="introducao">
           <Card className="border-primary/30 bg-card animate-fade-in">
-             <CardHeader>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><BookOpen size={18}/> Introdução Detalhada</CardTitle>
-                <CardDescription className="italic">{group.scientificName}</CardDescription>
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><BookOpen size={16} className="sm:size-18"/> Introdução Detalhada</CardTitle> {/* Responsive text and icon */}
+                <CardDescription className="italic text-xs sm:text-sm">{group.scientificName}</CardDescription> {/* Responsive text */}
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
+             <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5 prose prose-sm sm:prose-base dark:prose-invert max-w-none"> {/* Responsive padding */}
                 {group.details.introduction.split('\n').map((paragraph, index) => (
-                  paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                  paragraph.trim() ? <p key={index} className="mb-2 sm:mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null // Adjusted margin
                 ))}
              </CardContent>
           </Card>
@@ -287,17 +287,17 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Reproduction & Life Cycle */}
         <TabsContent value="reproducao">
           <Card className="border-primary/30 bg-card animate-fade-in">
-             <CardHeader>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Recycle size={18}/> Reprodução e Ciclo de Vida</CardTitle>
-                <CardDescription>Visualize as etapas do ciclo de vida de {group.commonName}. Clique, arraste ou use scroll horizontal para navegar.</CardDescription> {/* Updated description */}
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><Recycle size={16} className="sm:size-18"/> Reprodução e Ciclo de Vida</CardTitle> {/* Responsive text and icon */}
+                <CardDescription className="text-xs sm:text-sm">Visualize as etapas do ciclo de vida de {group.commonName}. Clique, arraste ou use scroll horizontal para navegar.</CardDescription> {/* Responsive text */}
              </CardHeader>
-             <CardContent>
+             <CardContent className="px-0 pt-2 pb-4 sm:px-0 sm:pt-3 sm:pb-5"> {/* Removed horizontal padding for timeline */}
                 <LifeCycleTimeline steps={group.details.lifeCycleSteps} groupId={group.id} /> {/* Pass groupId */}
-                 <details className="mt-4 sm:mt-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-                    <summary className="cursor-pointer text-primary hover:underline font-medium">Ver Descrição Detalhada do Ciclo</summary>
+                 <details className="mt-4 sm:mt-6 px-4 sm:px-6 prose prose-sm sm:prose-base dark:prose-invert max-w-none"> {/* Added padding back for details */}
+                    <summary className="cursor-pointer text-primary hover:underline font-medium text-xs sm:text-sm">Ver Descrição Detalhada do Ciclo</summary> {/* Responsive text */}
                     <div className="mt-2 sm:mt-3 space-y-2 sm:space-y-3 border-l-2 border-border pl-3 sm:pl-4">
                         {group.details.reproduction.split('\n').map((paragraph, index) => (
-                            paragraph.trim() ? <p key={index} className="mb-2 sm:mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
+                            paragraph.trim() ? <p key={index} className="mb-2 sm:mb-3 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null // Adjusted margin
                          ))}
                     </div>
                  </details>
@@ -308,10 +308,10 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Morphology */}
         <TabsContent value="morfologia">
           <Card className="border-primary/30 bg-card animate-fade-in">
-            <CardHeader>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Dna size={18}/> Anatomia & Morfologia</CardTitle>
+            <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><Dna size={16} className="sm:size-18"/> Anatomia & Morfologia</CardTitle> {/* Responsive text and icon */}
             </CardHeader>
-            <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4">
+            <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5 prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4"> {/* Responsive padding and spacing */}
                  {group.details.anatomy.split('\n').map((paragraph, index) => (
                     paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                  ))}
@@ -322,17 +322,17 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Ecology */}
         <TabsContent value="ecologia">
           <Card className="border-primary/30 bg-card animate-fade-in">
-             <CardHeader>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><MapPin size={18}/> Ecologia e Distribuição</CardTitle>
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><MapPin size={16} className="sm:size-18"/> Ecologia e Distribuição</CardTitle> {/* Responsive text and icon */}
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4 sm:space-y-6">
+             <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5 prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-4 sm:space-y-6"> {/* Responsive padding and spacing */}
                  <div>
-                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5"><MapPin size={16} className="text-muted-foreground"/> Distribuição:</h5>
-                    <p className="ml-1" dangerouslySetInnerHTML={{ __html: formatText(group.details.ecology.distribution) }} />
+                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base"><MapPin size={14} className="sm:size-16 text-muted-foreground"/> Distribuição:</h5> {/* Responsive text and icon */}
+                    <p className="ml-1 text-sm sm:text-base" dangerouslySetInnerHTML={{ __html: formatText(group.details.ecology.distribution) }} /> {/* Responsive text */}
                  </div>
                 <div>
-                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5"><Leaf size={16} className="text-muted-foreground"/> Funções Ecológicas:</h5>
-                    <ul className="list-disc list-outside space-y-1.5 sm:space-y-2 pl-5 sm:pl-6">
+                    <h5 className="font-semibold text-foreground mb-1.5 sm:mb-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base"><Leaf size={14} className="sm:size-16 text-muted-foreground"/> Funções Ecológicas:</h5> {/* Responsive text and icon */}
+                    <ul className="list-disc list-outside space-y-1.5 sm:space-y-2 pl-5 sm:pl-6 text-sm sm:text-base"> {/* Responsive text and spacing */}
                         {group.details.ecology.ecologicalFunctions.map((func, index) => (
                              func.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(func) }} /> : null
                         ))}
@@ -345,10 +345,10 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
          {/* Importance */}
         <TabsContent value="importancia">
           <Card className="border-primary/30 bg-card animate-fade-in">
-             <CardHeader>
-                 <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Users size={18}/> Importância Biológica e Cultural</CardTitle>
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                 <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><Users size={16} className="sm:size-18"/> Importância Biológica e Cultural</CardTitle> {/* Responsive text and icon */}
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4">
+             <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5 prose prose-sm sm:prose-base dark:prose-invert max-w-none space-y-3 sm:space-y-4"> {/* Responsive padding and spacing */}
                   {group.details.importance.split('\n').map((paragraph, index) => (
                     paragraph.trim() ? <p key={index} className="mb-3 sm:mb-4 last:mb-0" dangerouslySetInnerHTML={{ __html: formatText(paragraph) }} /> : null
                   ))}
@@ -359,11 +359,11 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Curiosities */}
         <TabsContent value="curiosidades">
           <Card className="border-primary/30 bg-card animate-fade-in">
-             <CardHeader>
-                 <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-primary flex items-center gap-2"><Lightbulb size={18}/> Curiosidades e Fatos Rápidos</CardTitle>
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                 <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-primary flex items-center gap-1.5 sm:gap-2"><Lightbulb size={16} className="sm:size-18"/> Curiosidades e Fatos Rápidos</CardTitle> {/* Responsive text and icon */}
              </CardHeader>
-             <CardContent className="prose prose-sm sm:prose-base dark:prose-invert max-w-none">
-                 <ul className="list-disc list-outside space-y-2 sm:space-y-3 pl-5 sm:pl-6">
+             <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5 prose prose-sm sm:prose-base dark:prose-invert max-w-none"> {/* Responsive padding */}
+                 <ul className="list-disc list-outside space-y-2 sm:space-y-3 pl-5 sm:pl-6"> {/* Responsive spacing */}
                     {group.details.curiosities.map((fact, index) => (
                          fact.trim() ? <li key={index} dangerouslySetInnerHTML={{ __html: formatText(fact) }} /> : null
                     ))}
@@ -375,21 +375,21 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
         {/* Quiz */}
         <TabsContent value="quiz">
           <Card className="border-accent/50 bg-card animate-fade-in">
-             <CardHeader>
-                <CardTitle as="h4" className="text-lg sm:text-xl font-semibold text-accent flex items-center gap-2"><HelpCircle size={18}/> MiniQuiz Interativo</CardTitle>
-                <CardDescription>Teste seus conhecimentos sobre <strong className="font-semibold">{group.commonName}</strong>!</CardDescription>
+             <CardHeader className="px-4 pt-4 pb-2 sm:px-6 sm:pt-5 sm:pb-3"> {/* Responsive padding */}
+                <CardTitle as="h4" className="text-base sm:text-lg md:text-xl font-semibold text-accent flex items-center gap-1.5 sm:gap-2"><HelpCircle size={16} className="sm:size-18"/> MiniQuiz Interativo</CardTitle> {/* Responsive text and icon */}
+                <CardDescription className="text-xs sm:text-sm">Teste seus conhecimentos sobre <strong className="font-semibold">{group.commonName}</strong>!</CardDescription> {/* Responsive text */}
              </CardHeader>
-            <CardContent>
+            <CardContent className="px-4 pt-2 pb-4 sm:px-6 sm:pt-3 sm:pb-5"> {/* Responsive padding */}
               {!quizComplete && currentQuestion ? (
                 <div className="space-y-4 sm:space-y-5">
-                  <p className="font-medium text-base" dangerouslySetInnerHTML={{ __html: `${currentQuestionIndex + 1}. ${formatText(currentQuestion.question)}`}}/>
+                  <p className="font-medium text-sm sm:text-base" dangerouslySetInnerHTML={{ __html: `${currentQuestionIndex + 1}. ${formatText(currentQuestion.question)}`}}/> {/* Responsive text */}
                   <div className="space-y-2 sm:space-y-2.5">
                     {currentQuestion.options.map((option) => (
                       <Button
                         key={option}
                         variant={"outline"}
                         className={cn(
-                            "w-full justify-start text-left h-auto py-2.5 px-3 sm:py-3 sm:px-4 text-sm", // Responsive padding
+                            "w-full justify-start text-left h-auto py-2 px-3 sm:py-2.5 sm:px-4 text-xs sm:text-sm", // Responsive padding and text
                             "transition-all duration-150 ease-in-out",
                             "border-border hover:border-primary/50 hover:bg-primary/5",
                             selectedAnswer === option && !showFeedback && "border-primary bg-primary/10 text-primary ring-1 ring-primary",
@@ -401,10 +401,10 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                         disabled={showFeedback || isLoading}
                         aria-pressed={selectedAnswer === option}
                       >
-                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0 text-green-700 dark:text-green-400"/>}
-                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400"/>}
+                         {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-green-700 dark:text-green-400"/>} {/* Responsive icon and margin */}
+                         {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 text-red-700 dark:text-red-400"/>} {/* Responsive icon and margin */}
                          {/* Use a placeholder div for consistent alignment when no icon is shown */}
-                         {!showFeedback && <div className="mr-2 sm:mr-2.5 h-4 w-4 shrink-0" />}
+                         {!showFeedback && <div className="mr-1.5 sm:mr-2.5 h-3.5 w-3.5 sm:h-4 w-4 shrink-0" />} {/* Responsive placeholder */}
 
                         <span dangerouslySetInnerHTML={{ __html: formatText(option) }}/>
                       </Button>
@@ -412,24 +412,24 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
                   </div>
                   {showFeedback && (
                     <div className={cn(
-                      "text-sm p-3 sm:p-3.5 rounded-md border mt-4 sm:mt-5 flex flex-col gap-1 sm:gap-1.5 animate-fade-in", // Responsive padding and margin
+                      "text-xs sm:text-sm p-3 sm:p-3.5 rounded-md border mt-4 sm:mt-5 flex flex-col gap-1 sm:gap-1.5 animate-fade-in", // Responsive padding, margin, and text
                       isCorrect ? "bg-green-50 border-green-200 text-green-800 dark:bg-green-900/20 dark:border-green-800 dark:text-green-300"
                                 : "bg-red-50 border-red-200 text-red-800 dark:bg-red-900/20 dark:border-red-800 dark:text-red-300"
                     )}>
                        <p className="font-medium">
                            {isCorrect ? <strong className="font-semibold">Correto!</strong> : <> <strong className="font-semibold">Incorreto.</strong> A resposta correta é: <em className="text-current/90 font-medium not-italic" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.correctAnswer) }}/></>} {/* Use <em> with not-italic */}
                        </p>
-                       {currentQuestion.explanation && <p className="text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }}/>}
+                       {currentQuestion.explanation && <p className="text-[10px] sm:text-xs opacity-90" dangerouslySetInnerHTML={{ __html: formatText(currentQuestion.explanation) }}/>} {/* Responsive text */}
                     </div>
                   )}
                 </div>
               ) : (
                 <div className="text-center space-y-4 sm:space-y-5 py-6 sm:py-8 animate-fade-in"> {/* Responsive padding and spacing */}
-                  <CheckCircle className="w-12 h-12 sm:w-14 sm:h-14 text-green-500 mx-auto"/> {/* Responsive icon */}
-                  <p className="text-lg sm:text-xl font-semibold">Quiz Completo!</p>
-                  <p className="text-muted-foreground">Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{group.details.quiz.length}</strong> perguntas.</p>
+                  <CheckCircle className="w-10 h-10 sm:w-12 sm:h-12 text-green-500 mx-auto"/> {/* Responsive icon */}
+                  <p className="text-base sm:text-lg font-semibold">Quiz Completo!</p> {/* Responsive text */}
+                  <p className="text-xs sm:text-sm text-muted-foreground">Você acertou <strong className="font-semibold text-foreground">{score}</strong> de <strong className="font-semibold text-foreground">{group.details.quiz.length}</strong> perguntas.</p> {/* Responsive text */}
                   <Button onClick={resetQuiz} variant="outline" size="sm">
-                      <Recycle className="mr-2 h-4 w-4"/>
+                      <Recycle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4"/> {/* Responsive icon and margin */}
                       Tentar Novamente
                   </Button>
                 </div>
@@ -437,20 +437,20 @@ export function PlantGroupDetails({ group }: PlantGroupDetailsProps) {
             </CardContent>
              <CardFooter className="flex justify-end border-t pt-3 sm:pt-4 mt-3 sm:mt-4 min-h-[50px] sm:min-h-[60px] bg-muted/30 p-3 sm:p-4"> {/* Responsive padding, margin, height */}
                 {!quizComplete && !showFeedback && (
-                    <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[100px] sm:min-w-[120px]" size="sm"> {/* Responsive min-width */}
-                       {isLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin"/> : <CheckCircle className="mr-2 h-4 w-4"/>}
+                    <Button onClick={checkAnswer} disabled={!selectedAnswer || isLoading} className="min-w-[90px] sm:min-w-[120px]" size="sm"> {/* Responsive min-width */}
+                       {isLoading ? <Loader2 className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 animate-spin"/> : <CheckCircle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4"/>} {/* Responsive icon and margin */}
                         Verificar
                     </Button>
                 )}
                 {!quizComplete && showFeedback && (
-                     <Button onClick={nextQuestion} className="min-w-[100px] sm:min-w-[120px]" variant="secondary" size="sm"> {/* Responsive min-width */}
+                     <Button onClick={nextQuestion} className="min-w-[90px] sm:min-w-[120px]" variant="secondary" size="sm"> {/* Responsive min-width */}
                          {currentQuestionIndex < group.details.quiz.length - 1 ? "Próxima Pergunta" : "Ver Resultado"}
-                         <Milestone className="ml-2 h-4 w-4"/>
+                         <Milestone className="ml-1.5 sm:ml-2 h-3.5 w-3.5 sm:h-4 sm:w-4"/> {/* Responsive icon and margin */}
                      </Button>
                 )}
                  {quizComplete && (
                     <Button onClick={resetQuiz} variant="outline" size="sm">
-                        <Recycle className="mr-2 h-4 w-4"/>
+                        <Recycle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4"/> {/* Responsive icon and margin */}
                         Tentar Novamente
                     </Button>
                  )}

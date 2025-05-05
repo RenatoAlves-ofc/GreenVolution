@@ -54,17 +54,17 @@ const renderFeature = (label: string, icon: React.ElementType, value: boolean | 
     } else {
         // Wrap long habitat text
         const isLongText = label === featuresMap.habitat.label && value.length > 15; // Adjusted length check
-        displayValue = <Badge variant="secondary" className={cn("text-[11px] sm:text-xs leading-tight", isLongText ? "whitespace-normal text-right" : "whitespace-nowrap")}>{value}</Badge>; // Adjusted text size and leading
+        displayValue = <Badge variant="secondary" className={cn("text-[11px] sm:text-xs leading-tight h-auto py-0.5 px-1.5", isLongText ? "whitespace-normal text-right" : "whitespace-nowrap")}>{value}</Badge>; // Adjusted padding, leading, height
         valueColor = 'text-foreground/80';
     }
 
     return (
         <div key={label} className={cn(
-            "grid grid-cols-[auto,1fr,auto] items-center gap-x-2 sm:gap-x-3 py-1.5 px-2 sm:px-2.5 rounded-md", // Responsive padding and gap
+            "grid grid-cols-[auto,1fr,auto] items-center gap-x-2 sm:gap-x-3 py-1 sm:py-1.5 px-2 sm:px-2.5 rounded-md", // Responsive padding and gap
             "hover:bg-muted/60 transition-colors duration-150" // Subtle hover effect
         )}>
             <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground justify-self-center" /> {/* Responsive icon size */}
-            <span className="text-xs sm:text-sm text-foreground/90">{label}</span> {/* Responsive text size */}
+            <span className="text-[11px] xs:text-xs sm:text-sm text-foreground/90">{label}</span> {/* Responsive text size */}
             <div className={cn("text-xs sm:text-sm font-medium", valueColor, valueAlignment)}> {/* Responsive text size */}
                 {displayValue}
             </div>
@@ -112,7 +112,7 @@ export function PlantGroups() {
       )}
     >
       <div className="container px-4 md:px-6">
-        <div className="max-w-3xl mx-auto text-center mb-12 md:mb-16"> {/* Adjusted bottom margin */}
+        <div className="max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16"> {/* Adjusted bottom margin */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-primary animate-fade-in"> {/* Responsive heading */}
             Explore os <span className="underline decoration-accent decoration-2 underline-offset-4">Grandes Grupos Vegetais</span>
           </h2>
@@ -133,11 +133,11 @@ export function PlantGroups() {
               style={{ animationDelay: isVisible ? `${150 + index * 150}ms` : '0ms' }} // Adjusted stagger card animation delay
             >
               <CardHeader className="pb-3 sm:pb-4 pt-4 sm:pt-5 px-4 sm:px-6"> {/* Responsive padding */}
-                <CardTitle className="text-xl sm:text-2xl font-bold text-primary">{group.commonName}</CardTitle>
-                <CardDescription className="italic text-muted-foreground text-sm sm:text-base">{group.scientificName}</CardDescription> {/* Responsive text */}
+                <CardTitle className="text-lg sm:text-xl md:text-2xl font-bold text-primary">{group.commonName}</CardTitle> {/* Responsive text */}
+                <CardDescription className="italic text-muted-foreground text-xs sm:text-sm md:text-base">{group.scientificName}</CardDescription> {/* Responsive text */}
               </CardHeader>
               <CardContent className="flex-grow space-y-4 sm:space-y-5 px-4 sm:px-6 pb-4 sm:pb-5 pt-0"> {/* Responsive spacing & padding */}
-                 <div className="relative aspect-[16/11] sm:aspect-[16/10] w-full overflow-hidden rounded-lg shadow-inner border mb-4 sm:mb-5"> {/* Adjusted aspect ratio & margin */}
+                 <div className="relative aspect-[16/10] xs:aspect-[16/9] sm:aspect-[16/10] w-full overflow-hidden rounded-lg shadow-inner border mb-4 sm:mb-5"> {/* Adjusted aspect ratio & margin */}
                     <Image
                       src={group.image}
                       alt={`Imagem representativa de ${group.commonName}`}
@@ -149,12 +149,12 @@ export function PlantGroups() {
                       priority={['briofitas', 'pteridofitas'].includes(group.id)}
                     />
                  </div>
-                 <div className="text-sm sm:text-base text-foreground/90 prose prose-sm dark:prose-invert max-w-none leading-relaxed" dangerouslySetInnerHTML={{ __html: group.description }} /> {/* Adjusted prose size */}
+                 <div className="text-sm sm:text-base text-foreground/90 prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed" dangerouslySetInnerHTML={{ __html: group.description }} /> {/* Adjusted prose size */}
 
-                <Separator className="my-4 sm:my-5" /> {/* Responsive margin */}
+                <Separator className="my-3 sm:my-4 md:my-5" /> {/* Responsive margin */}
 
                 <div className="space-y-1 sm:space-y-1.5"> {/* Responsive space */}
-                   <h4 className="text-xs sm:text-sm font-semibold text-muted-foreground mb-2 sm:mb-2.5 flex items-center gap-1 sm:gap-1.5 pl-2 sm:pl-2.5"><Info size={14}/> Características Chave:</h4> {/* Responsive margin, padding, gap */}
+                   <h4 className="text-xs sm:text-sm font-semibold text-muted-foreground mb-1.5 sm:mb-2 md:mb-2.5 flex items-center gap-1 sm:gap-1.5 pl-2 sm:pl-2.5"><Info size={12} className="sm:size-14"/> Características Chave:</h4> {/* Responsive margin, padding, gap, icon size */}
                     {Object.entries(featuresMap)
                         .filter(([key]) => key !== 'dominantPhase' && key !== 'habitat' && key !== 'reproductionType') // Filter out manually rendered ones initially
                         .map(([key, { label, icon }]) =>
@@ -175,16 +175,16 @@ export function PlantGroups() {
                        Saiba Mais sobre {group.commonName}
                      </Button>
                    </DialogTrigger>
-                   <DialogContent className="sm:max-w-3xl lg:max-w-5xl max-h-[90svh] flex flex-col p-0"> {/* Slightly larger max-width */}
+                   <DialogContent className="w-[95vw] sm:max-w-3xl lg:max-w-5xl max-h-[90svh] flex flex-col p-0"> {/* Responsive width, slightly larger max-width */}
                      <DialogHeader className="p-4 sm:p-6 pb-3 sm:pb-4 border-b sticky top-0 bg-background z-10 flex flex-row justify-between items-center"> {/* Responsive padding */}
                         <div>
-                           <DialogTitle className="text-lg sm:text-2xl text-primary">{group.commonName}</DialogTitle> {/* Responsive text size */}
+                           <DialogTitle className="text-base sm:text-lg md:text-2xl text-primary">{group.commonName}</DialogTitle> {/* Responsive text size */}
                            <DialogDescription className="italic mt-0.5 sm:mt-1 text-xs sm:text-sm">{group.scientificName}</DialogDescription> {/* Responsive text size and margin */}
                         </div>
                         {/* Explicit Close Button */}
                         <DialogClose asChild>
-                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8"> {/* Responsive size */}
-                            <XCircle className="h-4 w-4 sm:h-5 sm:w-5" /> {/* Responsive icon size */}
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:w-8 shrink-0"> {/* Responsive size, Added shrink-0 */}
+                            <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
                         </DialogClose>
