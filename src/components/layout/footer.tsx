@@ -134,10 +134,12 @@ export function Footer() {
                         fgColor="#000000"
                      />
                    </div>
-                   {/* Display the URL below the QR code */}
-                   <p className="text-[10px] sm:text-xs text-muted-foreground mt-3 sm:mt-4 text-center break-all max-w-full px-2"> {/* Adjusted text size and margin */}
+                   {/* Removed the URL display from the dialog */}
+                   {/*
+                   <p className="text-[10px] sm:text-xs text-muted-foreground mt-3 sm:mt-4 text-center break-all max-w-full px-2">
                        {currentUrl}
                    </p>
+                   */}
                    {/* Explicit Close button at the bottom */}
                    <DialogClose asChild>
                        <Button variant="outline" size="sm" className="mt-4 sm:mt-5 w-full sm:w-auto"> {/* Responsive size and margin */}
