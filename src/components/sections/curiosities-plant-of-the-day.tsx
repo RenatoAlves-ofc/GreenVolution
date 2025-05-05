@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -26,7 +25,7 @@ function formatText(text: string): string {
   if (!text) return '';
   return text
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold text-foreground">$1</strong>')
-    .replace(/\*(.*?)\*/g, '<i class="text-foreground/90">$1</i>')
+    .replace(/\*(.*?)\*/g, '<em class="text-foreground/90">$1</em>') // Use <em> for italics
     .replace(/__(.*?)__/g, '<u class="decoration-accent decoration-1 underline-offset-2">$1</u>');
 }
 
@@ -249,14 +248,14 @@ export function CuriositiesPlantOfTheDay() {
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground animate-fade-in" style={{ animationDelay: isVisible ? '450ms' : '0ms' }}> {/* Use foreground */}
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/80 dark:text-foreground/85 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text */}
-            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/75">inspiração</i> na planta do dia!
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90 animate-fade-in" style={{ animationDelay: isVisible ? '550ms' : '0ms' }}> {/* Responsive text, adjusted opacity */}
+            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
         <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '650ms' : '0ms' }}> {/* Adjusted delay and margin */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin */}
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin, ensure text-foreground */}
              <CalendarHeart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
           {currentPlant ? (
@@ -266,7 +265,7 @@ export function CuriositiesPlantOfTheDay() {
                 <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription> {/* Responsive text */}
                 {/* Use prose for better text formatting */}
                 <div
-                    className="text-sm sm:text-base text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Responsive prose
+                    className="text-sm sm:text-base text-foreground/90 dark:text-foreground/90 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Responsive prose, adjusted opacity
                     dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
                 />
               </div>
@@ -286,7 +285,7 @@ export function CuriositiesPlantOfTheDay() {
         {/* Curiosities Grid */}
         <div className={cn("transition-all duration-700 ease-out", isVisible ? "animate-fade-in" : "opacity-0")} style={{ animationDelay: isVisible ? '850ms' : '0ms' }}> {/* Adjusted delay */}
           <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text */}
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text, ensure text-foreground */}
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
              <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing}> {/* Responsive size */}
@@ -309,7 +308,7 @@ export function CuriositiesPlantOfTheDay() {
                     </CardHeader>
                     <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4"> {/* Responsive padding */}
                       {/* Use prose for better text formatting */}
-                      <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/85 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/> {/* Responsive prose */}
+                      <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/> {/* Responsive prose, adjusted opacity */}
                     </CardContent>
                 </Card>
                 ))

@@ -1,4 +1,3 @@
-
 'use client';
 
 import React from 'react';
@@ -136,7 +135,7 @@ export function EvolutionTimeline() {
                 "max-w-3xl mx-auto text-center mb-10 md:mb-12 lg:mb-16 transition-opacity duration-700 ease-out", // Adjusted margin
                  isVisible ? "opacity-100" : "opacity-0"
              )}
-             style={{ transitionDelay: isVisible ? '50ms' : '0ms' }}
+             style={{ transitionDelay: isVisible ? '100ms' : '0ms' }} // Adjusted section fade-in delay
         >
            <Dna className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-primary mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size */}
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Responsive heading */}
@@ -197,7 +196,7 @@ export function EvolutionTimeline() {
                                         "flex-grow text-center", // Default center align text
                                         isLeft ? "md:text-right" : "md:text-left" // Align text left/right on desktop
                                         )}>
-                                        {/* Ensure title has good contrast in dark mode */}
+                                        {/* Use foreground directly for CardTitle */}
                                         <CardTitle as="h4" className="text-sm sm:text-base md:text-lg font-semibold text-foreground">{event.title}</CardTitle> {/* Responsive text size, use foreground */}
                                         <CardDescription className="text-[11px] sm:text-xs italic text-muted-foreground">{event.group}</CardDescription> {/* Responsive text size */}
                                     </div>
@@ -208,7 +207,7 @@ export function EvolutionTimeline() {
                                       "text-center" // Default center for mobile
                                 )}>
                                     {/* Adjust prose size for responsiveness */}
-                                    <div className="text-[11px] xs:text-xs sm:text-sm text-foreground/85 dark:text-foreground/80 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Adjusted text size */}
+                                    <div className="text-[11px] xs:text-xs sm:text-sm text-foreground/85 dark:text-foreground/85 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(event.description) }}/> {/* Adjusted text size */}
                                 </CardContent>
                             </Card>
                         </div>
