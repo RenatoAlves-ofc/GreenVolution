@@ -4,7 +4,8 @@ import { Inter, Poppins, Playfair_Display, JetBrains_Mono, IBM_Plex_Mono } from 
 import './globals.css';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
-// Removed import: import { FixedThemeToggle } from '@/components/layout/fixed-theme-toggle';
+import { MainNavbar } from '@/components/layout/main-navbar'; // Ensure MainNavbar is imported if used globally here
+import { Footer } from '@/components/layout/footer'; // Ensure Footer is imported if used globally here
 import { cn } from '@/lib/utils';
 
 // Font definitions
@@ -49,23 +50,27 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
+        suppressHydrationWarning={true} // Add suppressHydrationWarning here
         className={cn(
           inter.variable,
           poppins.variable,
           playfairDisplay.variable,
           jetbrainsMono.variable,
           ibmPlexMono.variable,
-          'antialiased font-sans' // Use 'font-sans' which maps to Inter via Tailwind config potentially, or explicitly use 'font-inter'
+          'antialiased font-sans'
         )}
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="light" // Set default to light or dark
-          disableTransitionOnChange // Keeps transition smoother based on CSS variables
+          defaultTheme="light"
+          disableTransitionOnChange
         >
-          {/* Base layout structure */}
-          {children}
-          {/* Removed FixedThemeToggle */}
+          {/* If MainNavbar and Footer are part of every page, place them here */}
+          {/* <MainNavbar /> */}
+          <div className="flex flex-col min-h-screen">
+             <main className="flex-grow">{children}</main>
+             {/* <Footer /> */}
+          </div>
           <Toaster />
         </ThemeProvider>
       </body>
