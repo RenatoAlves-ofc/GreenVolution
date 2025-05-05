@@ -70,7 +70,7 @@ export function Header() {
       <div className="z-10 space-y-6 sm:space-y-8 max-w-xl md:max-w-2xl lg:max-w-4xl"> {/* Adjusted max-width and spacing */}
         <h1
           className={cn(
-              "text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-primary-foreground animate-fade-in" // Use primary-foreground for dark mode heading
+              "text-3xl xs:text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight font-display leading-tight text-primary dark:text-foreground animate-fade-in" // Changed dark mode color to foreground
           )}
           style={{ animationDelay: '100ms', '--fade-in-duration': '0.7s' } as React.CSSProperties} // Adjusted delay
         >
