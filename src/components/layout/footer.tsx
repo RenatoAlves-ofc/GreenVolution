@@ -5,7 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Leaf, Share2, Copy, QrCode, Check, Expand } from "lucide-react";
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'; // Added Dialog imports
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogClose } from '@/components/ui/dialog'; // Added DialogClose
 import QRCode from 'qrcode.react';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
@@ -14,7 +14,7 @@ export function Footer() {
   // Set the URL directly to the hardcoded link
   const [currentUrl, setCurrentUrl] = useState('https://9000-idx-studio-1746356218109.cluster-vpxjqdstfzgs6qeiaf7rdlsqrc.cloudworkstations.dev');
   const [copied, setCopied] = useState(false);
-  const [isQrVisible, setIsQrVisible] = useState(false);
+  const [isQrVisible, setIsQrVisible] = useState(false); // Controls visibility in popover
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [qrDialogOpen, setQrDialogOpen] = useState(false); // State for QR Dialog
   const { toast } = useToast();
@@ -43,6 +43,18 @@ export function Footer() {
       });
     }
   };
+
+  // Toggle QR code visibility in popover
+  const toggleQrVisibility = () => {
+      setIsQrVisible(prev => !prev);
+  }
+
+  // Open the QR code dialog and close the popover
+  const openQrDialog = () => {
+      setPopoverOpen(false); // Close popover first
+      setQrDialogOpen(true); // Then open dialog
+      setIsQrVisible(false); // Hide QR in popover when dialog opens
+  }
 
   return (
     <footer className="py-6 md:py-8 border-t bg-muted/40">
@@ -73,45 +85,60 @@ export function Footer() {
                  <Button
                    variant="ghost"
                    className="w-full justify-start h-9"
-                   onClick={() => setIsQrVisible(!isQrVisible)}
+                   onClick={toggleQrVisibility} // Toggle visibility in popover
                  >
                    <QrCode className="mr-2 h-4 w-4" />
                    {isQrVisible ? 'Esconder QR Code' : 'Mostrar QR Code'}
                  </Button>
+                 {/* QR Code displayed inside the Popover */}
                  {isQrVisible && currentUrl && (
-                  <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
-                    <DialogTrigger asChild>
-                      <div className="relative p-2 bg-background rounded-md flex justify-center items-center border cursor-pointer group">
-                        <QRCode
-                          value={currentUrl}
-                          size={96} // Smaller size in popover
-                          level={"H"}
-                          includeMargin={false}
-                        />
-                        <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md">
-                          <Expand className="h-6 w-6 text-white" />
-                        </div>
-                        <span className="sr-only">Ampliar QR Code</span>
-                      </div>
-                    </DialogTrigger>
-                    <DialogContent className="sm:max-w-[300px] p-6 flex flex-col items-center">
-                       <DialogHeader className="mb-4">
-                          <DialogTitle className="text-center">QR Code da Página</DialogTitle>
-                       </DialogHeader>
-                       <div className="p-4 bg-white rounded-lg border shadow-md">
-                         <QRCode
-                            value={currentUrl}
-                            size={256} // Larger size in dialog
-                            level={"H"}
-                            includeMargin={true}
-                         />
+                     <div className="relative p-2 bg-background rounded-md flex justify-center items-center border cursor-pointer group" onClick={openQrDialog}>
+                       <QRCode
+                         value={currentUrl}
+                         size={96} // Smaller size in popover
+                         level={"H"}
+                         includeMargin={false}
+                       />
+                       {/* Overlay with Expand Icon */}
+                       <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 rounded-md">
+                         <Expand className="h-6 w-6 text-white" />
                        </div>
-                       <p className="text-xs text-muted-foreground mt-4 text-center break-all">{currentUrl}</p>
-                    </DialogContent>
-                  </Dialog>
+                       <span className="sr-only">Ampliar QR Code</span>
+                     </div>
                  )}
               </PopoverContent>
             </Popover>
+
+             {/* QR Code Dialog - Triggered manually */}
+              <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
+                {/* DialogTrigger is not needed here as we open it programmatically */}
+                <DialogContent className="sm:max-w-[300px] p-6 flex flex-col items-center">
+                   <DialogHeader className="mb-4 w-full"> {/* Added w-full for centering title */}
+                      <DialogTitle className="text-center text-lg sm:text-xl">QR Code da Página</DialogTitle> {/* Responsive title */}
+                   </DialogHeader>
+                   {/* Nicely padded white background for the QR code */}
+                   <div className="p-4 bg-white rounded-lg border border-border shadow-md">
+                     <QRCode
+                        value={currentUrl || ''} // Ensure value is not null/undefined
+                        size={220} // Slightly smaller for better padding
+                        level={"H"}
+                        includeMargin={true}
+                        bgColor="#ffffff"
+                        fgColor="#000000"
+                     />
+                   </div>
+                   {/* Display the URL below the QR code */}
+                   <p className="text-xs text-muted-foreground mt-4 text-center break-all max-w-full px-2">
+                       {currentUrl}
+                   </p>
+                   {/* Explicit Close button at the bottom */}
+                   <DialogClose asChild>
+                       <Button variant="outline" className="mt-5 w-full sm:w-auto">
+                           Fechar
+                       </Button>
+                   </DialogClose>
+                </DialogContent>
+              </Dialog>
 
         </div>
         <p className="text-sm text-muted-foreground text-center md:text-right">
