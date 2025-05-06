@@ -147,7 +147,7 @@ const plantOfTheDayData: PlantOfTheDay[] = [
     scientificName: 'Bryophyta',
     message: 'Pequeno mas <strong class="font-semibold">resiliente</strong>, o musgo prospera onde outros não conseguem. Encontre força na __humildade e adaptabilidade__.',
    },
-    {
+   {
     name: 'Ginkgo Biloba',
     scientificName: 'Ginkgo biloba',
     message: 'Como o Ginkgo, um fóssil vivo, <strong class="font-semibold">conecte-se com sua história</strong> e resista às mudanças. Sua __herança é sua força__.',
@@ -304,7 +304,7 @@ export function CuriositiesPlantOfTheDay() {
         {/* Curiosities Grid */}
         <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}>
           <div className="flex items-center justify-center gap-2 mb-6 md:mb-8">
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
              <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing || !hasMounted}>
