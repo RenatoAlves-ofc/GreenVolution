@@ -195,10 +195,11 @@ export function CuriositiesPlantOfTheDay() {
 
     // Initial setup on mount
     useEffect(() => {
-      setHasMounted(true);
+      setHasMounted(true); // Moved this to the top to ensure it's set before other logic that might depend on it
+
       const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
       setCurrentPlantIndex(randomIndex);
-      setCurrentPlant(plantOfTheDayData[randomIndex]); // Set initial plant
+      // setCurrentPlant will be set by the other useEffect that watches currentPlantIndex and hasMounted
 
       // Initial shuffle and set visible curiosities directly
       const initiallyShuffledCuriosities = shuffleArray([...allCuriositiesData]);
@@ -239,12 +240,13 @@ export function CuriositiesPlantOfTheDay() {
            if (currentPlantIndex >= 0 && currentPlantIndex < plantOfTheDayData.length) {
                 setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
            } else {
-               const newIndex = 0; // Fallback to 0
+               // Fallback if index is out of bounds (should ideally not happen with correct randomization)
+               const newIndex = 0;
                setCurrentPlantIndex(newIndex);
                setCurrentPlant(plantOfTheDayData[newIndex]);
            }
         }
-    }, [currentPlantIndex, hasMounted]);
+    }, [currentPlantIndex, hasMounted]); // Dependencies: currentPlantIndex and hasMounted
 
 
   return (
@@ -269,7 +271,7 @@ export function CuriositiesPlantOfTheDay() {
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
           <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90">
-            Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
+            Descubra <strong className="font-semibold text-foreground dark:text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
           </p>
         </div>
 
@@ -303,7 +305,7 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Curiosities Grid */}
         <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}>
-          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8">
+          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Ensured items-center for vertical alignment */}
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
@@ -351,3 +353,4 @@ export function CuriositiesPlantOfTheDay() {
     </section>
   );
 }
+
