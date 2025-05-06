@@ -131,8 +131,8 @@ export function InteractiveGames() {
                          <DialogDescription className="mt-1 text-xs sm:text-sm truncate">Teste seus conhecimentos!</DialogDescription> {/* Responsive text size and margin, Added truncate */}
                        </div>
                        {/* Explicit Close Button */}
-                       <DialogClose asChild className="ml-2 shrink-0"> {/* Added margin left and shrink-0 */}
-                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8"> {/* Responsive size */}
+                       <DialogClose asChild>
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8 ml-2 shrink-0">
                             <XCircle className="h-4 w-4 sm:h-5 sm:h-5" /> {/* Responsive icon size */}
                             <span className="sr-only">Fechar</span>
                           </Button>
@@ -168,3 +168,4 @@ export function InteractiveGames() {
     </section>
   );
 }
+

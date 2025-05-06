@@ -187,7 +187,7 @@ export function PlantGroups() {
                         </div>
                         {/* Explicit Close Button */}
                         <DialogClose asChild>
-                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8 ml-2 shrink-0"> {/* Moved className here */}
+                          <Button variant="ghost" size="icon" className="rounded-full h-7 w-7 sm:h-8 sm:h-8 ml-2 shrink-0">
                             <CircleX className="h-4 w-4 sm:h-5 sm:h-5" />
                             <span className="sr-only">Fechar</span>
                           </Button>
