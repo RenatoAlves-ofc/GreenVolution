@@ -165,21 +165,12 @@ export function CuriositiesPlantOfTheDay() {
     const [currentPlantIndex, setCurrentPlantIndex] = useState(0);
     const [currentPlant, setCurrentPlant] = useState<PlantOfTheDay | null>(null);
     const [visibleCuriosities, setVisibleCuriosities] = useState<Curiosity[]>([]);
-    const [shuffledCuriosities, setShuffledCuriosities] = useState([...allCuriositiesData]);
     const [isRefreshing, setIsRefreshing] = useState(false); // State for refresh animation
     const [isVisible, setIsVisible] = useState(false);
     const sectionRef = React.useRef<HTMLDivElement>(null);
     const [hasMounted, setHasMounted] = useState(false); // Track client mount
 
-    // Ensure randomization happens only client-side
-    useEffect(() => {
-      setHasMounted(true);
-      const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
-      setCurrentPlantIndex(randomIndex);
-      // setCurrentPlant is handled by the next useEffect based on currentPlantIndex and hasMounted
-      refreshCuriosities(); // Initial shuffle on mount
-    }, []); // Empty dependency array ensures this runs only once on mount
-
+    // Shuffle array function
     const shuffleArray = (array: any[]) => {
         let currentIndex = array.length, randomIndex;
         while (currentIndex !== 0) {
@@ -191,18 +182,32 @@ export function CuriositiesPlantOfTheDay() {
         return array;
     };
 
+    // Function to refresh curiosities
     const refreshCuriosities = () => {
-      if (!hasMounted) return; // Don't run shuffle on server
-      setIsRefreshing(true); // Start animation
-      // Add a small delay for visual feedback before changing content
+      if (!hasMounted) return;
+      setIsRefreshing(true);
       setTimeout(() => {
           const newlyShuffled = shuffleArray([...allCuriositiesData]);
-          setShuffledCuriosities(newlyShuffled);
           setVisibleCuriosities(newlyShuffled.slice(0, NUMBER_OF_VISIBLE_CURIOSITIES));
-          setIsRefreshing(false); // End animation
-      }, 300); // 300ms delay
+          setIsRefreshing(false);
+      }, 300);
     };
 
+    // Initial setup on mount
+    useEffect(() => {
+      setHasMounted(true);
+      const randomIndex = Math.floor(Math.random() * plantOfTheDayData.length);
+      setCurrentPlantIndex(randomIndex);
+      setCurrentPlant(plantOfTheDayData[randomIndex]); // Set initial plant
+
+      // Initial shuffle and set visible curiosities directly
+      const initiallyShuffledCuriosities = shuffleArray([...allCuriositiesData]);
+      setVisibleCuriosities(initiallyShuffledCuriosities.slice(0, NUMBER_OF_VISIBLE_CURIOSITIES));
+
+    }, []); // Empty dependency array ensures this runs only once on mount
+
+
+    // Observer for section visibility
     useEffect(() => {
         const observer = new IntersectionObserver(
             (entries) => {
@@ -213,7 +218,7 @@ export function CuriositiesPlantOfTheDay() {
                     }
                 });
             },
-            { threshold: 0.1 } // Trigger when 10% is visible
+            { threshold: 0.1 }
         );
 
         const currentRef = sectionRef.current;
@@ -228,20 +233,18 @@ export function CuriositiesPlantOfTheDay() {
         };
     }, []);
 
-    // Update currentPlant when index changes or when component mounts client-side
+    // Update currentPlant when index changes (if needed by other logic, not strictly for initial random)
     useEffect(() => {
-        if (hasMounted) {
-           // Ensure index is valid before accessing data
+        if (hasMounted && plantOfTheDayData.length > 0) { // Check if data is available
            if (currentPlantIndex >= 0 && currentPlantIndex < plantOfTheDayData.length) {
                 setCurrentPlant(plantOfTheDayData[currentPlantIndex]);
            } else {
-               // Handle invalid index, perhaps reset to 0 or log error
-               console.warn("Invalid plant index:", currentPlantIndex);
-               setCurrentPlantIndex(0); // Reset to 0 as a fallback
-               setCurrentPlant(plantOfTheDayData[0]);
+               const newIndex = 0; // Fallback to 0
+               setCurrentPlantIndex(newIndex);
+               setCurrentPlant(plantOfTheDayData[newIndex]);
            }
         }
-    }, [currentPlantIndex, hasMounted]); // Dependency array includes hasMounted
+    }, [currentPlantIndex, hasMounted]);
 
 
   return (
@@ -249,10 +252,10 @@ export function CuriositiesPlantOfTheDay() {
       id="curiosities"
       ref={sectionRef}
       className={cn(
-          "py-12 md:py-20 lg:py-24 bg-background transition-opacity duration-1000 ease-out", // Adjusted padding
-           isVisible ? "opacity-100" : "opacity-0" // Apply fade-in based on visibility
+          "py-12 md:py-20 lg:py-24 bg-background transition-opacity duration-1000 ease-out",
+           isVisible ? "opacity-100" : "opacity-0"
       )}
-      style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties} // Section fade-in delay, using transitionDelay
+      style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}
     >
       <div className="container px-4 md:px-6">
         <div className={cn(
@@ -260,37 +263,35 @@ export function CuriositiesPlantOfTheDay() {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
            )}
            style={{ transitionDelay: isVisible ? '100ms' : '0ms' } as React.CSSProperties}
-        > {/* Adjusted margin, conditional animation */}
-           {/* Simplified Heading */}
-           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4"/> {/* Responsive size, removed animation class */}
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground"> {/* Use foreground */}
+        >
+           <Lightbulb className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 mx-auto text-accent mb-2 md:mb-3 lg:mb-4"/>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-display text-foreground">
             <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Inspiração</span> e <span className="heading-accent underline decoration-accent decoration-2 underline-offset-4">Curiosidades</span> Vegetais
           </h2>
-          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90"> {/* Responsive text, adjusted opacity */}
+          <p className="mt-3 sm:mt-4 text-lg sm:text-xl text-foreground/85 dark:text-foreground/90">
             Descubra <strong className="font-semibold text-foreground">fatos incríveis</strong> e encontre <i className="text-foreground/90 dark:text-foreground/85">inspiração</i> na planta do dia!
           </p>
         </div>
 
         {/* Plant of the Day */}
-        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '200ms' : '0ms' } as React.CSSProperties}> {/* Adjusted delay and margin, conditional animation */}
-          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground"> {/* Responsive text and margin, ensure text-foreground */}
+        <div className={cn("mb-12 md:mb-16 lg:mb-20 transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '200ms' : '0ms' } as React.CSSProperties}>
+          <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center mb-6 md:mb-8 flex items-center justify-center gap-2 text-foreground">
              <CalendarHeart className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-accent"/> <strong className="font-semibold text-foreground dark:text-foreground">Planta Inspiradora do Dia</strong>
           </h3>
-           {hasMounted && currentPlant ? ( // Render only after mount and if currentPlant is available
-            <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]"> {/* Added hover scale */}
-              <div className="p-5 sm:p-6 md:p-8"> {/* Increased padding */}
-                <CardTitle as="h4" className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-1.5 text-foreground">{currentPlant.name}</CardTitle> {/* Responsive text */}
-                <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription> {/* Responsive text */}
-                {/* Use prose for better text formatting */}
+           {hasMounted && currentPlant ? (
+            <Card className="max-w-2xl mx-auto overflow-hidden shadow-lg border-accent/50 border bg-gradient-to-br from-card via-card to-accent/5 transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 hover:scale-[1.02]">
+              <div className="p-5 sm:p-6 md:p-8">
+                <CardTitle as="h4" className="text-lg sm:text-xl md:text-2xl font-bold mb-1 sm:mb-1.5 text-foreground">{currentPlant.name}</CardTitle>
+                <CardDescription className="text-xs sm:text-sm italic text-muted-foreground mb-3 sm:mb-4">{currentPlant.scientificName}</CardDescription>
                 <div
-                    className="text-base text-foreground/90 dark:text-foreground/95 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none" // Adjusted opacity, ensured dark mode has better contrast
+                    className="text-base text-foreground/90 dark:text-foreground/95 leading-relaxed prose prose-sm sm:prose-base dark:prose-invert max-w-none"
                     dangerouslySetInnerHTML={{ __html: formatText(currentPlant.message) }}
                 />
               </div>
             </Card>
           ) : (
              <Card className="max-w-2xl mx-auto animate-pulse bg-muted/50">
-                <div className="p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4"> {/* Responsive padding and spacing */}
+                <div className="p-5 sm:p-6 md:p-8 space-y-3 sm:space-y-4">
                     <Skeleton className="h-6 bg-muted rounded w-3/4"/>
                     <Skeleton className="h-4 bg-muted rounded w-1/2"/>
                     <Skeleton className="h-4 bg-muted rounded w-full"/>
@@ -301,45 +302,42 @@ export function CuriositiesPlantOfTheDay() {
         </div>
 
         {/* Curiosities Grid */}
-        <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}> {/* Adjusted delay, conditional animation */}
-           <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Use items-center for vertical alignment */}
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground"> {/* Responsive text, ensure text-foreground */}
+        <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}>
+          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-center text-foreground">
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>
-             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing || !hasMounted}> {/* Responsive size, disable until mounted */}
-                <RefreshCw className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground", isRefreshing && "animate-spin")} /> {/* Responsive icon size */}
+             <Button variant="ghost" size="icon" onClick={refreshCuriosities} className="rounded-full hover:bg-accent/10 transition-colors h-7 w-7 sm:h-8 sm:w-8" aria-label="Recarregar Curiosidades" disabled={isRefreshing || !hasMounted}>
+                <RefreshCw className={cn("w-3.5 h-3.5 sm:w-4 sm:h-4 text-muted-foreground", isRefreshing && "animate-spin")} />
              </Button>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto"> {/* Responsive gap */}
-            {hasMounted && visibleCuriosities.length > 0 ? ( // Render only after mount
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-6xl mx-auto">
+            {hasMounted && visibleCuriosities.length > 0 ? (
                 visibleCuriosities.map((curiosity, index) => (
                 <Card key={`${curiosity.title}-${index}`} className={cn(
-                    "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card hover:scale-[1.03]", // Added hover scale
-                     // Apply staggered fade-in to curiosity cards once section is visible
+                    "overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 ease-in-out flex flex-col group hover:-translate-y-1 bg-card hover:scale-[1.03]",
                      "transition-opacity-transform duration-700 ease-out",
                      isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
                    )}
-                   style={{ transitionDelay: isVisible ? `${350 + index * 100}ms` : '0ms' } as React.CSSProperties} // Adjusted stagger animation delay
+                   style={{ transitionDelay: isVisible ? `${350 + index * 100}ms` : '0ms' } as React.CSSProperties}
                 >
-                    <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
-                      <curiosity.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary transition-colors duration-300 group-hover:text-accent shrink-0" /> {/* Responsive icon size, Added shrink-0 */}
-                      <CardTitle as="h4" className="text-sm sm:text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-foreground">{curiosity.title}</CardTitle> {/* Responsive text size */}
+                    <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4">
+                      <curiosity.icon className="w-4 h-4 sm:w-5 sm:h-5 text-primary transition-colors duration-300 group-hover:text-accent shrink-0" />
+                      <CardTitle as="h4" className="text-sm sm:text-base font-semibold text-foreground transition-colors duration-300 group-hover:text-foreground">{curiosity.title}</CardTitle>
                     </CardHeader>
-                    <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4"> {/* Responsive padding */}
-                      {/* Use prose for better text formatting */}
-                      <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/> {/* Responsive prose, adjusted opacity */}
+                    <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4">
+                      <div className="text-xs sm:text-sm text-foreground/90 dark:text-foreground/90 leading-relaxed prose prose-xs sm:prose-sm dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: formatText(curiosity.fact) }}/>
                     </CardContent>
                 </Card>
                 ))
             ) : (
-                // Loading skeletons (can show these before mount too)
                 Array.from({ length: NUMBER_OF_VISIBLE_CURIOSITIES }).map((_, index) => (
                     <Card key={`skeleton-${index}`} className="overflow-hidden shadow-md flex flex-col animate-pulse bg-muted/50">
-                        <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4"> {/* Responsive padding and gap */}
+                        <CardHeader className="pb-1.5 sm:pb-2 pt-3 sm:pt-4 flex flex-row items-center gap-2 sm:gap-3 px-3 sm:px-4">
                             <Skeleton className="w-5 h-5 rounded-full"/>
                             <Skeleton className="h-5 w-3/4"/>
                         </CardHeader>
-                        <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4 space-y-1.5 sm:space-y-2"> {/* Responsive padding and space */}
+                        <CardContent className="flex-grow pt-0 pb-3 sm:pb-4 px-3 sm:px-4 space-y-1.5 sm:space-y-2">
                             <Skeleton className="h-4 w-full"/>
                             <Skeleton className="h-4 w-5/6"/>
                         </CardContent>
