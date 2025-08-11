@@ -142,7 +142,7 @@ const plantOfTheDayData: PlantOfTheDay[] = [
     scientificName: 'Cactaceae',
     message: '<strong class="font-semibold">Conserve sua energia</strong>, como o Cacto no deserto. __Use seus recursos com sabedoria!__',
    },
-    {
+   {
     name: 'Musgo (Bryophyta)',
     scientificName: 'Bryophyta',
     message: 'Pequeno mas <strong class="font-semibold">resiliente</strong>, o musgo prospera onde outros não conseguem. Encontre força na __humildade e adaptabilidade__.',
@@ -305,7 +305,7 @@ export function CuriositiesPlantOfTheDay() {
 
         {/* Curiosities Grid */}
         <div className={cn("transition-opacity-transform duration-700 ease-out", isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4")} style={{ transitionDelay: isVisible ? '300ms' : '0ms' } as React.CSSProperties}>
-          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8"> {/* Ensured items-center for vertical alignment */}
+          <div className="flex items-center justify-center gap-2 mb-6 md:mb-8">
             <h3 className="text-xl sm:text-2xl md:text-3xl font-semibold tracking-tight text-foreground">
               <strong className="font-semibold text-foreground dark:text-foreground">Fatos Curiosos</strong>
             </h3>

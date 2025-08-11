@@ -11,8 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
 
 export function Footer() {
-  // Set the URL directly to the hardcoded link
-  const [currentUrl, setCurrentUrl] = useState('https://9000-idx-studio-1746356218109.cluster-vpxjqdstfzgs6qeiaf7rdlsqrc.cloudworkstations.dev');
+  const [currentUrl, setCurrentUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [isQrVisible, setIsQrVisible] = useState(false); // Controls visibility in popover
   const [popoverOpen, setPopoverOpen] = useState(false);
@@ -20,8 +19,9 @@ export function Footer() {
   const { toast } = useToast();
   const [currentYear, setCurrentYear] = useState<number | null>(null);
 
-  // Set currentYear only on client side after mount
+  // Set currentUrl and currentYear only on client side after mount
   useEffect(() => {
+    setCurrentUrl(window.location.href);
     setCurrentYear(new Date().getFullYear());
   }, []);
 
@@ -135,7 +135,6 @@ export function Footer() {
                         fgColor="#000000"
                      />
                    </div>
-                   {/* Removed the URL display from the dialog */}
                    {/* Explicit Close button at the bottom */}
                    <DialogClose asChild>
                        <Button variant="outline" size="sm" className="mt-4 sm:mt-5 w-full sm:w-auto"> {/* Responsive size and margin */}

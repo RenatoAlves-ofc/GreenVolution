@@ -46,12 +46,12 @@ export function Header() {
 
       // Sequence of sections to scroll to, adjusted delays
       const sequence = [
-        { id: '#plant-groups', delay: 8000, behavior: 'smooth' as ScrollBehavior },
-        { id: '#evolution', delay: 8000, behavior: 'smooth' as ScrollBehavior },
-        { id: '#curiosities', delay: 8000, behavior: 'smooth' as ScrollBehavior },
-        { id: '#games', delay: 8000, behavior: 'smooth' as ScrollBehavior },
-        { id: '#chatbot', delay: 8000, behavior: 'smooth' as ScrollBehavior },
-        { id: '#introduction', delay: 8000, behavior: 'smooth' as ScrollBehavior }
+        { id: '#plant-groups', delay: 3000, behavior: 'smooth' as ScrollBehavior },
+        { id: '#evolution', delay: 3000, behavior: 'smooth' as ScrollBehavior },
+        { id: '#curiosities', delay: 3000, behavior: 'smooth' as ScrollBehavior },
+        { id: '#games', delay: 3000, behavior: 'smooth' as ScrollBehavior },
+        { id: '#chatbot', delay: 3000, behavior: 'smooth' as ScrollBehavior },
+        { id: '#introduction', delay: 3000, behavior: 'smooth' as ScrollBehavior }
       ];
 
       let cumulativeDelay = 0;
