@@ -144,7 +144,10 @@ export function GeneralQuiz() {
                     {showFeedback && option === currentQuestion.correctAnswer && <CheckCircle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-green-700 dark:text-green-400 shrink-0" />} {/* Responsive icon */}
                     {showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer && <XCircle className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-red-700 dark:text-red-400 shrink-0" />} {/* Responsive icon */}
                     {!showFeedback && selectedAnswer === option && <Brain className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary/70 shrink-0" />} {/* Responsive icon */}
-                    {!showFeedback && selectedAnswer !== option && <div className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 w-4 opacity-0 shrink-0"></div>} {/* Responsive placeholder */}
+                    {/* Placeholder for alignment */}
+                    {!showFeedback && selectedAnswer !== option && !((showFeedback && option === currentQuestion.correctAnswer) || (showFeedback && option === selectedAnswer && option !== currentQuestion.correctAnswer)) && (
+                        <div className="mr-1.5 sm:mr-2 h-3.5 w-3.5 sm:h-4 w-4 shrink-0"></div>
+                    )}
                     <span dangerouslySetInnerHTML={{ __html: formatText(option) }}/>
                   </Button>
                 ))}
