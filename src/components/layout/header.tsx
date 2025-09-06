@@ -55,7 +55,6 @@ export function Header() {
       ];
 
       let cumulativeDelay = 0;
-      const totalScrollDuration = sequence.reduce((sum, item) => sum + item.delay, 0);
 
       sequence.forEach(item => {
         setTimeout(() => {
@@ -64,19 +63,10 @@ export function Header() {
         cumulativeDelay += item.delay;
       });
 
+      // Set a timeout to reset the animation state after the full sequence
       setTimeout(() => {
          setIsAnimating(false);
-       }, totalScrollDuration + 1000);
-
-      setTimeout(() => {
-         setIsAnimating(current => {
-            if (current) {
-              console.log("Forcing scroll animation stop via backup timeout.");
-              return false;
-            }
-            return current;
-          });
-       }, totalScrollDuration + 5000);
+       }, cumulativeDelay);
 
     });
   };
